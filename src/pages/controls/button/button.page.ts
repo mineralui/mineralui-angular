@@ -7,6 +7,7 @@ import buttonIcons from '@generated/examples/controls/button/button-icons'
 import buttonLinks from '@generated/examples/controls/button/button-links'
 import buttonStates from '@generated/examples/controls/button/button-states'
 import buttonVariants from '@generated/examples/controls/button/button-variants'
+import buttonTokens from '@generated/examples/controls/button/button-tokens'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, selectControl} from '@kit/doc-playground/playground-controls'
@@ -98,6 +99,13 @@ type Hidden = (typeof HIDDEN)[number]
                 <doc-preview [example]="examples.buttonLinks" />
             </doc-section>
 
+            <doc-section
+                title="CSS tokens"
+                description='Opt-in since react-pro 2.9 — unset, the component looks as before. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-filled-text is the text and icon colour of variant="filled" (white when unset) — dark text for light fills such as warning or light.'
+            >
+                <doc-preview [example]="examples.buttonTokens" />
+            </doc-section>
+
             <doc-section title="API">
                 <doc-props-table api="MButton" />
             </doc-section>
@@ -106,7 +114,7 @@ type Hidden = (typeof HIDDEN)[number]
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ButtonPage {
-    protected readonly examples = {buttonIcons, buttonLinks, buttonStates, buttonVariants}
+    protected readonly examples = {buttonIcons, buttonLinks, buttonStates, buttonVariants, buttonTokens}
     protected readonly searchIcon = mSearchIcon
 
     protected readonly variant = signal<MButtonVariant>('filled')

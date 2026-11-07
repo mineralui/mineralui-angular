@@ -16,6 +16,7 @@ import dataTableRange from '@generated/examples/data/data-table/data-table-range
 import dataTableSelection from '@generated/examples/data/data-table/data-table-selection'
 import dataTableServer from '@generated/examples/data/data-table/data-table-server'
 import dataTableSticky from '@generated/examples/data/data-table/data-table-sticky'
+import dataTableTokens from '@generated/examples/data/data-table/data-table-tokens'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, sliderControl} from '@kit/doc-playground/playground-controls'
@@ -193,6 +194,13 @@ const USERS: readonly User[] = [
                 description="Columns have no render function — cells are ng-template mCell. filterable (search field) is searchable, filterPlaceholder is searchPlaceholder, a column's filterable: false is searchable: false; the filter and sort popovers show when filterKeys / sortKeys are given. useMTable + manual* flags become [source] (injectMDataSource): all server-side or all in memory. The sort is a list of MSort {key, direction} keys (React: one {key, dir} or null). The search is applied after a short pause (at once on Enter). New: label, rowHeader, the mixed header checkbox, externalMDataSource, expandable rows, Shift range selection, rowClick, data-key, maxHeight, a header that stays visible while the page scrolls, multi-key sort (Shift+click), rowClick='activate' with (rowActivate), rowClass, bordered, pageSizeOptions and paginationRange, groupBy with mRowGroup, cardsBelow with mRowCard, toolbarCollapseBelow, a column hint and sortFirst. The toolbar is the public MDataToolbar."
             />
 
+            <doc-section
+                title="CSS tokens"
+                description="Opt-in since react-pro 2.9 — unset, the component looks as before. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-table-head-bg paints the header row and the hover of sortable headers, --mineral-table-head-text the header text and the sort arrows, --mineral-table-body-bg the area behind the rows (both backgrounds take a gradient). Unset, each theme keeps its own colours."
+            >
+                <doc-preview [example]="examples.dataTableTokens" />
+            </doc-section>
+
             <doc-section title="API">
                 <m-stack>
                     <doc-props-table api="MDataTable" />
@@ -231,6 +239,7 @@ export class DataTablePage {
         detail: dataTableDetail,
         range: dataTableRange,
         sticky: dataTableSticky,
+        dataTableTokens,
     }
     protected readonly users = USERS
     protected readonly columns: readonly MDataTableColumn[] = [

@@ -16,6 +16,7 @@ import {MCode} from '@banzamel/mineralui-angular/typography/code'
 import {MList, MListItem} from '@banzamel/mineralui-angular/typography/list'
 import {MText} from '@banzamel/mineralui-angular/typography/text'
 import sidebarMobile from '@generated/examples/navigation/sidebar/sidebar-mobile'
+import sidebarTokens from '@generated/examples/navigation/sidebar/sidebar-tokens'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, selectControl} from '@kit/doc-playground/playground-controls'
@@ -138,6 +139,13 @@ const MODES: readonly MSidebarMode[] = ['expanded', 'collapsed']
                 </ul>
             </doc-section>
 
+            <doc-section
+                title="CSS tokens"
+                description="Opt-in since react-pro 2.9 — unset, the component looks as before. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-sidebar-bg replaces the tone colour and the gleam (a gradient works), --mineral-sidebar-text the text; --mineral-sidebar-item-hover-bg / -text and --mineral-sidebar-item-active-bg / -text style the rows, the group titles and the icon of a collapsed group; --mineral-sidebar-item-size sets the row height, --mineral-sidebar-icon-size the icons. The floating mobile button sits at --mineral-sidebar-hamburger-top (unset: just below --mineral-navbar-height); --mineral-sidebar-hamburger-offset (defined on :root) is the room it takes at the screen edge — e.g. padding-inline-start of a mobile header."
+            >
+                <doc-preview [example]="examples.sidebarTokens" />
+            </doc-section>
+
             <doc-section title="API">
                 <doc-props-table api="MSidebar" />
                 <doc-props-table api="MSidebarHeader" />
@@ -164,7 +172,7 @@ const MODES: readonly MSidebarMode[] = ['expanded', 'collapsed']
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SidebarPage {
-    protected readonly examples = {sidebarMobile}
+    protected readonly examples = {sidebarMobile, sidebarTokens}
     protected readonly icons = {
         dashboard: mDashboardIcon,
         users: mUsersIcon,

@@ -2,9 +2,11 @@ import {ChangeDetectionStrategy, Component, computed, signal} from '@angular/cor
 import {MCardWidget} from '@banzamel/mineralui-angular/cards/card-widget'
 import {MIcon, mWalletIcon} from '@banzamel/mineralui-angular/icons'
 import type {MColor} from '@banzamel/mineralui-angular/theme'
+import cardWidgetTokens from '@generated/examples/cards/card-widget/card-widget-tokens'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, selectControl} from '@kit/doc-playground/playground-controls'
+import {DocPreview} from '@kit/doc-preview/doc-preview'
 import {DocPropsTable} from '@kit/doc-props-table/doc-props-table'
 
 const COLORS: readonly MColor[] = ['primary', 'neutral', 'success', 'error', 'warning', 'info', 'light', 'dark', 'news']
@@ -13,7 +15,7 @@ const MODES = ['surface', 'interactive', 'link'] as const
 
 @Component({
     selector: 'doc-card-widget-page',
-    imports: [DocArticle, DocSection, DocPlayground, DocPropsTable, MCardWidget, MIcon],
+    imports: [DocArticle, DocSection, DocPlayground, DocPreview, DocPropsTable, MCardWidget, MIcon],
     template: `
         <doc-article
             title="MCardWidget"
@@ -64,6 +66,13 @@ const MODES = ['surface', 'interactive', 'link'] as const
                 description="title is renamed heading (ADR 0004) and the icon is the [mCardWidgetIcon] slot. component / href / to / onClick become a[mCardWidget] with your href or routerLink; a clickable div is not offered (ADR 0016)."
             />
 
+            <doc-section
+                title="CSS tokens"
+                description="Opt-in since react-pro 2.9 — unset, the component looks as before. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-card-widget-bg replaces the tinted gradient over var(--mineral-surface); a gradient works."
+            >
+                <doc-preview [example]="examples.cardWidgetTokens" />
+            </doc-section>
+
             <doc-section title="MCardWidget API">
                 <doc-props-table api="MCardWidget" />
             </doc-section>
@@ -77,6 +86,7 @@ const MODES = ['surface', 'interactive', 'link'] as const
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardWidgetPage {
+    protected readonly examples = {cardWidgetTokens}
     protected readonly walletIcon = mWalletIcon
 
     protected readonly mode = signal<(typeof MODES)[number]>('surface')

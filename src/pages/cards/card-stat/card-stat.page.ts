@@ -5,6 +5,7 @@ import {MIcon, mUsersIcon} from '@banzamel/mineralui-angular/icons'
 import type {MColor} from '@banzamel/mineralui-angular/theme'
 import cardStatFooter from '@generated/examples/cards/card-stat/card-stat-footer'
 import cardStatGrid from '@generated/examples/cards/card-stat/card-stat-grid'
+import cardStatTokens from '@generated/examples/cards/card-stat/card-stat-tokens'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, selectControl} from '@kit/doc-playground/playground-controls'
@@ -87,6 +88,13 @@ const MODES = ['surface', 'link'] as const
                 description="label and value are strings; icon and badge are slots ([mCardStatIcon], [mCardStatBadge]). href / to / onClick become a[mCardStat] with your href or routerLink (ADR 0016). padded is on by default, as in React, and can be switched off. The trend direction is also announced, not only shown by the arrow color."
             />
 
+            <doc-section
+                title="CSS tokens"
+                description="Opt-in since react-pro 2.9 — unset, the component looks as before. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-stat-value-size (clamp(1.5rem, 1.6vw, 2rem)), --mineral-stat-value-color (the heading colour), --mineral-stat-icon-bg (a 14% tint of color) and --mineral-stat-icon-color (color)."
+            >
+                <doc-preview [example]="examples.cardStatTokens" />
+            </doc-section>
+
             <doc-section title="MCardStat API">
                 <doc-props-table api="MCardStat" />
             </doc-section>
@@ -100,7 +108,7 @@ const MODES = ['surface', 'link'] as const
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardStatPage {
-    protected readonly examples = {footer: cardStatFooter, grid: cardStatGrid}
+    protected readonly examples = {footer: cardStatFooter, grid: cardStatGrid, cardStatTokens}
     protected readonly usersIcon = mUsersIcon
 
     protected readonly mode = signal<(typeof MODES)[number]>('surface')

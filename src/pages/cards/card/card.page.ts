@@ -8,6 +8,7 @@ import {MHeading} from '@banzamel/mineralui-angular/typography/heading'
 import {MText} from '@banzamel/mineralui-angular/typography/text'
 import cardGrid from '@generated/examples/cards/card/card-grid'
 import cardLinks from '@generated/examples/cards/card/card-links'
+import cardTokens from '@generated/examples/cards/card/card-tokens'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, selectControl} from '@kit/doc-playground/playground-controls'
@@ -86,6 +87,13 @@ const TONES: readonly MSurfaceTone[] = ['raised', 'default', 'subtle', 'inverse'
                 description="href, to and component are replaced by a[mCard] with your own href or routerLink. A card cannot be a button and has no onClick: for a clickable region that does not navigate, place a button[mCardActionArea] inside the card. interactive only adds the hover lift and the ripple — the card gets no role, focus or click handling. The skeleton state also sets aria-busy on the card, and a link card shows a focus ring."
             />
 
+            <doc-section
+                title="CSS tokens"
+                description="Opt-in since react-pro 2.9 — unset, the component looks as before. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-card-bg replaces the tone colour and the gleam (a gradient works); --mineral-card-border and --mineral-card-shadow set the frame (the interactive hover still tints the border); --mineral-card-header-bg and --mineral-card-header-min-height style m-card-header (the height includes its padding)."
+            >
+                <doc-preview [example]="examples.cardTokens" />
+            </doc-section>
+
             <doc-section title="MCard API">
                 <doc-props-table api="MCard" />
             </doc-section>
@@ -109,7 +117,7 @@ const TONES: readonly MSurfaceTone[] = ['raised', 'default', 'subtle', 'inverse'
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardPage {
-    protected readonly examples = {cardGrid, cardLinks}
+    protected readonly examples = {cardGrid, cardLinks, cardTokens}
 
     protected readonly tone = signal<MSurfaceTone>('raised')
     protected readonly color = signal<MColor>('primary')

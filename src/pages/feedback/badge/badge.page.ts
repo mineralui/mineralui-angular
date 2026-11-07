@@ -5,6 +5,7 @@ import type {MTagVariant} from '@banzamel/mineralui-angular/feedback/tag'
 import type {MColor, MSize} from '@banzamel/mineralui-angular/theme'
 import badgeIcons from '@generated/examples/feedback/badge/badge-icons'
 import tagRemovable from '@generated/examples/feedback/badge/tag-removable'
+import badgeTokens from '@generated/examples/feedback/badge/badge-tokens'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, selectControl} from '@kit/doc-playground/playground-controls'
@@ -67,6 +68,13 @@ const VARIANTS: readonly MTagVariant[] = ['solid', 'outlined']
                 <doc-preview [example]="examples.tagRemovable" />
             </doc-section>
 
+            <doc-section
+                title="CSS tokens"
+                description="Opt-in since react-pro 2.9 — unset, the component looks as before. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-badge-bg-opacity (0.14) sets the tint of every colour; --mineral-badge-text-primary, -neutral, -success, -error, -warning, -info, -light, -dark and -news set the text of one colour — unset, every colour shares var(--mineral-primary-dark)."
+            >
+                <doc-preview [example]="examples.badgeTokens" />
+            </doc-section>
+
             <doc-section title="MBadge API">
                 <doc-props-table api="MBadge" />
             </doc-section>
@@ -79,7 +87,7 @@ const VARIANTS: readonly MTagVariant[] = ['solid', 'outlined']
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BadgePage {
-    protected readonly examples = {badgeIcons, tagRemovable}
+    protected readonly examples = {badgeIcons, tagRemovable, badgeTokens}
 
     protected readonly badgeColor = signal<MColor>('primary')
     protected readonly badgeSize = signal<MSize>('md')

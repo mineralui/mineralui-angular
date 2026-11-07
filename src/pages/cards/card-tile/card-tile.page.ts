@@ -5,6 +5,7 @@ import {mEditIcon, MIcon, mPaletteIcon, mShareIcon, mTrashIcon} from '@banzamel/
 import {mOfficeIllustration, MIllustration} from '@banzamel/mineralui-angular/illustrations'
 import type {MColor} from '@banzamel/mineralui-angular/theme'
 import cardTileLinks from '@generated/examples/cards/card-tile/card-tile-links'
+import cardTileTokens from '@generated/examples/cards/card-tile/card-tile-tokens'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, selectControl} from '@kit/doc-playground/playground-controls'
@@ -75,6 +76,13 @@ const MENU: readonly MCardMenuItem[] = [
                 description="React renders the tile link with the buttons inside; here the link is stretched (ADR 0016) — href for plain links, the [mCardTileLink] slot for routerLink or a button (onClick). title is renamed heading (ADR 0004); icon and illustration are slots ([mStart], [mCardTileMedia]). favorite + onFavorite become [(favorite)] (the toggle shows when bound); menuItems are plain data with (menuSelect) (ADR 0008)."
             />
 
+            <doc-section
+                title="CSS tokens"
+                description="Opt-in since react-pro 2.9 — unset, the component looks as before. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-card-tile-bg replaces var(--mineral-surface); a gradient works."
+            >
+                <doc-preview [example]="examples.cardTileTokens" />
+            </doc-section>
+
             <doc-section title="MCardTile API">
                 <doc-props-table api="MCardTile" />
             </doc-section>
@@ -94,7 +102,7 @@ const MENU: readonly MCardMenuItem[] = [
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardTilePage {
-    protected readonly examples = {links: cardTileLinks}
+    protected readonly examples = {links: cardTileLinks, cardTileTokens}
     protected readonly cover = 'https://picsum.photos/seed/tile-cover/680/425'
     protected readonly menu = MENU
     protected readonly paletteIcon = mPaletteIcon

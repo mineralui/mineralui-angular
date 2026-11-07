@@ -9,6 +9,7 @@ import tabsItems from '@generated/examples/navigation/tabs/tabs-items'
 import tabsLazy from '@generated/examples/navigation/tabs/tabs-lazy'
 import tabsOverflow from '@generated/examples/navigation/tabs/tabs-overflow'
 import tabsPanels from '@generated/examples/navigation/tabs/tabs-panels'
+import tabsTokens from '@generated/examples/navigation/tabs/tabs-tokens'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, selectControl} from '@kit/doc-playground/playground-controls'
@@ -96,6 +97,13 @@ const EFFECTS = ['ripple', 'none'] as const
                 description="The triggers form an APG tablist with one Tab stop: the active tab. The arrow keys along the orientation (left / right, or up / down when vertical) select the next enabled tab and wrap around; Home and End jump to the first and last. In a right-to-left layout the horizontal arrows follow the reading direction. Arrows with Alt, Ctrl or Meta are left to the browser. Each panel is a tabpanel labelled by its tab and focusable, so the next Tab moves into the content; aria-controls is set only when the panel exists."
             />
 
+            <doc-section
+                title="CSS tokens"
+                description="Opt-in since react-pro 2.9 — unset, the component looks as before. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-tabs-accent-rgb (an RGB triplet) recolours the active tab, hover, focus, the underline, the pills and the ripple; unset, they follow --mineral-primary-rgb."
+            >
+                <doc-preview [example]="examples.tabsTokens" />
+            </doc-section>
+
             <doc-section title="API">
                 <doc-props-table api="MTabs" />
                 <doc-props-table api="MTab" />
@@ -111,7 +119,7 @@ const EFFECTS = ['ripple', 'none'] as const
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TabsPage {
-    protected readonly examples = {tabsBadge, tabsItems, tabsLazy, tabsOverflow, tabsPanels}
+    protected readonly examples = {tabsBadge, tabsItems, tabsLazy, tabsOverflow, tabsPanels, tabsTokens}
     protected readonly docIcon = mDocIcon
     protected readonly paletteIcon = mPaletteIcon
     protected readonly dashboardIcon = mDashboardIcon

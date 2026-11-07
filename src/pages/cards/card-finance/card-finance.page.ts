@@ -5,6 +5,7 @@ import type {MSparklineType} from '@banzamel/mineralui-angular/data/sparkline'
 import {MIcon, mWalletIcon} from '@banzamel/mineralui-angular/icons'
 import type {MColor} from '@banzamel/mineralui-angular/theme'
 import cardFinanceTrends from '@generated/examples/cards/card-finance/card-finance-trends'
+import cardFinanceTokens from '@generated/examples/cards/card-finance/card-finance-tokens'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocProNotice} from '@kit/doc-pro-notice/doc-pro-notice'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
@@ -90,6 +91,13 @@ const MODES = ['surface', 'link'] as const
                 description="value is a string or number; icon is a slot ([mCardFinanceIcon]). href / to / onClick become a[mCardFinance] with your href or routerLink (ADR 0016). The change direction is also announced, not only colored. changeType uses the MCardTrendType of MCardStat (React: MCardFinanceChangeType, same values)."
             />
 
+            <doc-section
+                title="CSS tokens"
+                description="Opt-in since react-pro 2.9 — unset, the component looks as before. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-card-finance-bg replaces the tinted gradient over var(--mineral-surface); a gradient works."
+            >
+                <doc-preview [example]="examples.cardFinanceTokens" />
+            </doc-section>
+
             <doc-section title="MCardFinance API">
                 <doc-props-table api="MCardFinance" />
             </doc-section>
@@ -103,7 +111,7 @@ const MODES = ['surface', 'link'] as const
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardFinancePage {
-    protected readonly examples = {trends: cardFinanceTrends}
+    protected readonly examples = {trends: cardFinanceTrends, cardFinanceTokens}
     protected readonly walletIcon = mWalletIcon
     protected readonly sparkline = [12, 15, 13, 18, 22, 20, 24, 28, 26, 31]
 

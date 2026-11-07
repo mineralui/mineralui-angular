@@ -7,6 +7,7 @@ import {MNavs} from '@banzamel/mineralui-angular/layout/navs'
 import {MText} from '@banzamel/mineralui-angular/typography/text'
 import navbarMobile from '@generated/examples/navigation/navbar/navbar-mobile'
 import navbarProduct from '@generated/examples/navigation/navbar/navbar-product'
+import navbarTokens from '@generated/examples/navigation/navbar/navbar-tokens'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, selectControl, sliderControl} from '@kit/doc-playground/playground-controls'
@@ -80,6 +81,13 @@ const MOBILE_MENUS: readonly MNavbarMobileMenu[] = ['dropdown', 'drawer']
                 <doc-preview [example]="examples.navbarMobile" />
             </doc-section>
 
+            <doc-section
+                title="CSS tokens"
+                description="Opt-in since react-pro 2.9 — unset, the component looks as before. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-navbar-bg replaces the background of every tone (a gradient works), --mineral-navbar-text colours the bar, its links (current and hover too) and the default burger, --mineral-navbar-shadow replaces the shell shadow. The mobile menu keeps --mineral-navbar-menu-bg."
+            >
+                <doc-preview [example]="examples.navbarTokens" />
+            </doc-section>
+
             <doc-section title="API">
                 <doc-props-table api="MNavbar" />
             </doc-section>
@@ -94,7 +102,7 @@ const MOBILE_MENUS: readonly MNavbarMobileMenu[] = ['dropdown', 'drawer']
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NavbarPage {
-    protected readonly examples = {navbarMobile, navbarProduct}
+    protected readonly examples = {navbarMobile, navbarProduct, navbarTokens}
     protected readonly links = [
         {href: '#overview', label: 'Overview', current: true},
         {href: '#components', label: 'Components'},
