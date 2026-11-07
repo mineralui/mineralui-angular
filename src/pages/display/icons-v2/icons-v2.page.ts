@@ -2,6 +2,7 @@ import {ChangeDetectionStrategy, Component, computed, signal} from '@angular/cor
 import type {MIconColor} from '@banzamel/mineralui-angular/icons'
 import * as icons from '@banzamel/mineralui-angular/icons/v2'
 import {MIcon} from '@banzamel/mineralui-angular/icons'
+import iconV2FlagFit from '@generated/examples/display/icons-v2/icon-v2-flag-fit'
 import iconV2Shell from '@generated/examples/display/icons-v2/icon-v2-shell'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
@@ -51,6 +52,7 @@ export class IconsV2Page {
         0
     )
     protected readonly iconV2Shell = iconV2Shell
+    protected readonly iconV2FlagFit = iconV2FlagFit
 
     protected readonly iconName = signal<PlaygroundIcon>('mHomeIconV2')
     protected readonly color = signal<MIconColor>('primary')

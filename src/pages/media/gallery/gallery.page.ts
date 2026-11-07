@@ -3,12 +3,14 @@ import {MGallery} from '@banzamel/mineralui-angular/media/gallery'
 import type {
     MGalleryColumns,
     MGalleryFit,
+    MGalleryRatio,
     MGalleryItem,
     MGalleryTileBackground,
 } from '@banzamel/mineralui-angular/media/gallery'
 import type {MMediaHoverEffect} from '@banzamel/mineralui-angular/media/image'
 import type {MClickEffectMode} from '@banzamel/mineralui-angular/utils'
 import galleryActions from '@generated/examples/media/gallery/gallery-actions'
+import galleryRatio from '@generated/examples/media/gallery/gallery-ratio'
 import galleryLogos from '@generated/examples/media/gallery/gallery-logos'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
@@ -20,6 +22,7 @@ const COLUMNS = ['2', '3', '4', '5', '6'] as const
 const HOVER: readonly MMediaHoverEffect[] = ['none', 'zoom', 'dim', 'zoom-dim']
 const CLICK: readonly MClickEffectMode[] = ['ripple', 'none']
 const FITS: readonly MGalleryFit[] = ['cover', 'contain']
+const RATIOS: readonly MGalleryRatio[] = ['1:1', 'auto', '16:9', '9:16', '4:3', '3:2']
 const BACKGROUNDS: readonly MGalleryTileBackground[] = ['none', 'surface', 'checkerboard']
 const MIN_WIDTHS = ['none', '8rem', '12rem'] as const
 
@@ -58,6 +61,7 @@ const PHOTOS: readonly MGalleryItem[] = [
                         [hoverEffect]="hoverEffect()"
                         [clickEffect]="clickEffect()"
                         [fit]="fit()"
+                        [ratio]="ratio()"
                         [tileBackground]="tileBackground()"
                         [minColumnWidth]="minColumnWidth()"
                     />
@@ -65,8 +69,15 @@ const PHOTOS: readonly MGalleryItem[] = [
             </doc-section>
 
             <doc-section
+                title="Ratio and fit"
+                description='ratio sets the frame of every tile: 1:1 (default), 16:9, 9:16, 4:3, 3:2, or auto to keep the proportions of each image. fit="contain" shows each image whole on a faint tint of the text color — over a tileBackground too, which it darkens slightly.'
+            >
+                <doc-preview [example]="examples.ratio" />
+            </doc-section>
+
+            <doc-section
                 title="Logos: fit, tile background and responsive columns"
-                description='All opt-in, the default look stays as in React. fit="contain" shows the whole image inside the square tile instead of cropping it; tileBackground fills the tile — "surface" or a transparency "checkerboard" mixed from the theme colors (light and dark). minColumnWidth replaces the fixed columns with as many as fit, each at least that wide (a CSS length, a number is pixels) — repeat(auto-fill, minmax(…, 1fr)). Not in MineralUI for React.'
+                description='All opt-in, the default look stays as in React. fit="contain" shows the whole image inside the tile instead of cropping it; tileBackground fills the tile — "surface" or a transparency "checkerboard" mixed from the theme colors (light and dark). minColumnWidth replaces the fixed columns with as many as fit, each at least that wide (a CSS length, a number is pixels) — repeat(auto-fill, minmax(…, 1fr)). tileBackground and minColumnWidth are not in MineralUI for React.'
             >
                 <doc-preview [example]="examples.logos" />
             </doc-section>
@@ -97,7 +108,7 @@ const PHOTOS: readonly MGalleryItem[] = [
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GalleryPage {
-    protected readonly examples = {actions: galleryActions, logos: galleryLogos}
+    protected readonly examples = {actions: galleryActions, logos: galleryLogos, ratio: galleryRatio}
     protected readonly columns = signal<(typeof COLUMNS)[number]>('3')
     protected readonly hoverEffect = signal<MMediaHoverEffect>('zoom')
     protected readonly clickEffect = signal<MClickEffectMode>('ripple')
@@ -105,12 +116,14 @@ export class GalleryPage {
     protected readonly preview = signal(true)
     protected readonly captions = signal(true)
     protected readonly fit = signal<MGalleryFit>('cover')
+    protected readonly ratio = signal<MGalleryRatio>('1:1')
     protected readonly tileBackground = signal<MGalleryTileBackground>('none')
     protected readonly minWidth = signal<(typeof MIN_WIDTHS)[number]>('none')
     protected readonly controls = [
         selectControl('columns', this.columns, COLUMNS),
         selectControl('hoverEffect', this.hoverEffect, HOVER),
         selectControl('clickEffect', this.clickEffect, CLICK),
+        selectControl('ratio', this.ratio, RATIOS),
         selectControl('fit', this.fit, FITS),
         selectControl('tileBackground', this.tileBackground, BACKGROUNDS),
         selectControl('minColumnWidth', this.minWidth, MIN_WIDTHS),
@@ -133,6 +146,7 @@ export class GalleryPage {
             '[items]="photos"',
             this.columns() !== '3' && this.minWidth() === 'none' && `[columns]="${this.columns()}"`,
             this.minWidth() !== 'none' && `minColumnWidth="${this.minWidth()}"`,
+            this.ratio() !== '1:1' && `ratio="${this.ratio()}"`,
             this.fit() !== 'cover' && `fit="${this.fit()}"`,
             this.tileBackground() !== 'none' && `tileBackground="${this.tileBackground()}"`,
             !this.rounded() && '[rounded]="false"',

@@ -37,6 +37,13 @@
         </m-stack>
     </doc-section>
 
+    <doc-section
+        title="Responsive columns"
+        description="An object sets the columns per breakpoint, mobile-first: base below 640 px, then sm 640, md 768, lg 1024, xl 1280 and xxl 1536 px (the MCardGrid breakpoints). A missing step keeps the one below; values under 1 are ignored. The object has no built-in steps down — a fixed count 3–4 drops to 2 at 1024 px and to 1 at 720 px, an object does exactly what it says. minItemWidth still caps the columns."
+    >
+        <doc-preview [example]="examples.responsive" />
+    </doc-section>
+
     <doc-section title="API">
         <doc-props-table api="MSimpleGrid" />
     </doc-section>

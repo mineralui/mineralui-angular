@@ -4,6 +4,7 @@ import type {MCardMenuItem, MCardTileOverlayPosition} from '@banzamel/mineralui-
 import {mEditIcon, MIcon, mPaletteIcon, mShareIcon, mTrashIcon} from '@banzamel/mineralui-angular/icons'
 import {mOfficeIllustration, MIllustration} from '@banzamel/mineralui-angular/illustrations'
 import type {MColor} from '@banzamel/mineralui-angular/theme'
+import cardTileMedia from '@generated/examples/cards/card-tile/card-tile-media'
 import cardTileLinks from '@generated/examples/cards/card-tile/card-tile-links'
 import cardTileTokens from '@generated/examples/cards/card-tile/card-tile-tokens'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
@@ -67,13 +68,20 @@ const MENU: readonly MCardMenuItem[] = [
             </doc-section>
 
             <doc-section
+                title="Media tiles, ratio, badge and ribbon"
+                description='variant="media" drops the frame: the media carries the tile and the heading sits under it as a caption; an interactive tile outlines the media in its color and zooms the image on hover. ratio sets the media frame (1:1, 4:3, 3:2, 16:9, 16:10, 3:4, 2:3, 9:16; default 16:10). badge puts a dark pill in the bottom-right corner, ribbon a diagonal band across the top-left one ({label, color} for its own color); the [mCardTileBadge] and [mCardTileRibbon] slots take your own content. Without media both sit on the tile. Their colors are variables: --card-tile-badge-bg, --card-tile-badge-text and --card-tile-ribbon-text (default: --mineral-filled-text, else white).'
+            >
+                <doc-preview [example]="examples.media" />
+            </doc-section>
+
+            <doc-section
                 title="Accessibility"
                 description="The tile is not a link itself: one stretched link (the stretched link pattern) covers it, named by the heading (href) or by its own text (slot), so the corner buttons are separate controls instead of buttons nested in a link. A keyboard-focused link draws the focus ring around the whole tile. The favorite toggle has aria-pressed; the menu is a WAI-ARIA menu button (MDropdownMenu). Media is decorative."
             />
 
             <doc-section
                 title="Differences from MineralUI for React"
-                description="React renders the tile link with the buttons inside; here the link is stretched (ADR 0016) — href for plain links, the [mCardTileLink] slot for routerLink or a button (onClick). title is renamed heading (ADR 0004); icon and illustration are slots ([mStart], [mCardTileMedia]). favorite + onFavorite become [(favorite)] (the toggle shows when bound); menuItems are plain data with (menuSelect) (ADR 0008)."
+                description="React renders the tile link with the buttons inside; here the link is stretched (ADR 0016) — href for plain links, the [mCardTileLink] slot for routerLink or a button (onClick). title is renamed heading (ADR 0004); icon and illustration are slots ([mStart], [mCardTileMedia]). favorite + onFavorite become [(favorite)] (the toggle shows when bound); menuItems are plain data with (menuSelect) (ADR 0008). badge and ribbon take text (ribbon also {label, color}); rich content goes into the [mCardTileBadge] / [mCardTileRibbon] slots. Their colors are variables instead of fixed white / black, and a light ribbon gets dark text also when the color comes from the tile."
             />
 
             <doc-section
@@ -102,7 +110,7 @@ const MENU: readonly MCardMenuItem[] = [
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardTilePage {
-    protected readonly examples = {links: cardTileLinks, cardTileTokens}
+    protected readonly examples = {links: cardTileLinks, media: cardTileMedia, cardTileTokens}
     protected readonly cover = 'https://picsum.photos/seed/tile-cover/680/425'
     protected readonly menu = MENU
     protected readonly paletteIcon = mPaletteIcon

@@ -58,6 +58,11 @@ const DURATIONS = ['0.2', '0.46', '0.8', '1.2'] as const
             </doc-section>
 
             <doc-section
+                title="When it reveals"
+                description='With revealTrigger="view" an element reveals at 20% visible, or once it crosses the centre line of the viewport, so sections taller than five viewports still show. A tall element in a scroller shorter than half the viewport still cannot reveal — use revealTrigger="mount" there. After the entrance the element has no transform, so position: fixed descendants stay fixed to the viewport.'
+            />
+
+            <doc-section
                 title="Server rendering"
                 description="The server never hides anything, so a prerendered page reads fine without JavaScript. While the page hydrates, elements already on screen stay as they are and only those below the fold animate in; after client-side navigation everything animates as usual. prefers-reduced-motion shows the element without motion."
             />

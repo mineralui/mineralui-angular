@@ -1,8 +1,15 @@
 import {ChangeDetectionStrategy, Component, computed, signal} from '@angular/core'
 import {MButton} from '@banzamel/mineralui-angular/controls/button'
-import type {MButtonShape, MButtonVariant} from '@banzamel/mineralui-angular/controls/button'
+import type {
+    MButtonIconPosition,
+    MButtonShape,
+    MButtonSize,
+    MButtonVariant,
+} from '@banzamel/mineralui-angular/controls/button'
 import {MIcon, mSearchIcon} from '@banzamel/mineralui-angular/icons'
-import type {MBreakpoint, MColor, MSize} from '@banzamel/mineralui-angular/theme'
+import type {MBreakpoint, MColor} from '@banzamel/mineralui-angular/theme'
+import buttonGradient from '@generated/examples/controls/button/button-gradient'
+import buttonIconTop from '@generated/examples/controls/button/button-icon-top'
 import buttonIcons from '@generated/examples/controls/button/button-icons'
 import buttonLinks from '@generated/examples/controls/button/button-links'
 import buttonStates from '@generated/examples/controls/button/button-states'
@@ -14,8 +21,9 @@ import {booleanControl, selectControl} from '@kit/doc-playground/playground-cont
 import {DocPreview} from '@kit/doc-preview/doc-preview'
 import {DocPropsTable} from '@kit/doc-props-table/doc-props-table'
 
-const VARIANTS: readonly MButtonVariant[] = ['filled', 'secondary', 'outlined', 'ghost', 'link', 'icon']
-const SIZES: readonly MSize[] = ['xs', 'sm', 'md', 'lg', 'xl']
+const VARIANTS: readonly MButtonVariant[] = ['filled', 'secondary', 'outlined', 'ghost', 'link', 'icon', 'gradient']
+const SIZES: readonly MButtonSize[] = ['xs', 'sm', 'md', 'lg', 'xl', '2xl']
+const ICON_POSITIONS: readonly MButtonIconPosition[] = ['start', 'top']
 const COLORS: readonly MColor[] = ['primary', 'neutral', 'success', 'error', 'warning', 'info', 'light', 'dark', 'news']
 const SHAPES: readonly MButtonShape[] = ['default', 'circle']
 const EFFECTS = ['ripple', 'none'] as const
@@ -40,6 +48,7 @@ type Hidden = (typeof HIDDEN)[number]
                         [size]="size()"
                         [color]="color()"
                         [shape]="shape()"
+                        [iconPosition]="iconPosition()"
                         [clickEffect]="clickEffect()"
                         [loading]="loading()"
                         [active]="active()"
@@ -73,7 +82,7 @@ type Hidden = (typeof HIDDEN)[number]
 
             <doc-section
                 title="Variants"
-                description="Six visual styles. filled is the default; the link and icon variants drop the border and background."
+                description="Six visual styles, plus gradient for a hero CTA (below). filled is the default; the link and icon variants drop the border and background."
             >
                 <doc-preview [example]="examples.buttonVariants" />
             </doc-section>
@@ -83,6 +92,20 @@ type Hidden = (typeof HIDDEN)[number]
                 description="Project icons into the mStart / mEnd slots. iconOnly squares the button — give it an aria-label, since there is no visible text."
             >
                 <doc-preview [example]="examples.buttonIcons" />
+            </doc-section>
+
+            <doc-section
+                title="Icon above the label"
+                description='iconPosition="top" stacks the [mStart] content above the label in a centred column; the button grows with its content. Useful for tool palettes and quick-action grids.'
+            >
+                <doc-preview [example]="examples.buttonIconTop" />
+            </doc-section>
+
+            <doc-section
+                title="Hero CTA — gradient and 2xl"
+                description='variant="gradient" and size="2xl" (64 px) cover the big call to action of a landing page. --mineral-button-gradient replaces the fill (default: color towards the news accent) and --mineral-button-glow adds a halo; neither is set on :root. The size type is the button-only MButtonSize (MSize | "2xl") — the shared MSize is not widened.'
+            >
+                <doc-preview [example]="examples.buttonGradient" />
             </doc-section>
 
             <doc-section
@@ -114,13 +137,22 @@ type Hidden = (typeof HIDDEN)[number]
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ButtonPage {
-    protected readonly examples = {buttonIcons, buttonLinks, buttonStates, buttonVariants, buttonTokens}
+    protected readonly examples = {
+        buttonGradient,
+        buttonIconTop,
+        buttonIcons,
+        buttonLinks,
+        buttonStates,
+        buttonVariants,
+        buttonTokens,
+    }
     protected readonly searchIcon = mSearchIcon
 
     protected readonly variant = signal<MButtonVariant>('filled')
-    protected readonly size = signal<MSize>('md')
+    protected readonly size = signal<MButtonSize>('md')
     protected readonly color = signal<MColor>('primary')
     protected readonly shape = signal<MButtonShape>('default')
+    protected readonly iconPosition = signal<MButtonIconPosition>('start')
     protected readonly clickEffect = signal<(typeof EFFECTS)[number]>('ripple')
     protected readonly loading = signal(false)
     protected readonly active = signal(false)
@@ -141,6 +173,7 @@ export class ButtonPage {
         selectControl('size', this.size, SIZES),
         selectControl('color', this.color, COLORS),
         selectControl('shape', this.shape, SHAPES),
+        selectControl('iconPosition', this.iconPosition, ICON_POSITIONS),
         selectControl('clickEffect', this.clickEffect, EFFECTS),
         selectControl('badge', this.badge, BADGES),
         selectControl('badgeColor', this.badgeColor, COLORS),
@@ -174,6 +207,7 @@ export class ButtonPage {
             this.size() !== 'md' && `size="${this.size()}"`,
             this.color() !== 'primary' && `color="${this.color()}"`,
             this.shape() !== 'default' && `shape="${this.shape()}"`,
+            this.iconPosition() !== 'start' && `iconPosition="${this.iconPosition()}"`,
             this.clickEffect() !== 'ripple' && `clickEffect="${this.clickEffect()}"`,
             this.loading() && 'loading',
             this.active() && 'active',

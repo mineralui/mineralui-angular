@@ -6,6 +6,7 @@ import type {MColor} from '@banzamel/mineralui-angular/theme'
 import {MCode} from '@banzamel/mineralui-angular/typography/code'
 import {MHeading} from '@banzamel/mineralui-angular/typography/heading'
 import {MText} from '@banzamel/mineralui-angular/typography/text'
+import cardHeaderAction from '@generated/examples/cards/card/card-header-action'
 import cardGrid from '@generated/examples/cards/card/card-grid'
 import cardLinks from '@generated/examples/cards/card/card-links'
 import cardTokens from '@generated/examples/cards/card/card-tokens'
@@ -78,6 +79,13 @@ const TONES: readonly MSurfaceTone[] = ['raised', 'default', 'subtle', 'inverse'
             </doc-section>
 
             <doc-section
+                title="Header with an action"
+                description="Mark trailing content of m-card-header with mCardHeaderAction (import MCardHeaderAction): the header becomes a row — the rest on the left in .m-card-header-content, the action on the right in .m-card-header-action. Without it the header stays a plain block with no wrappers. React: the action prop of MCardHeader."
+            >
+                <doc-preview [example]="examples.cardHeaderAction" />
+            </doc-section>
+
+            <doc-section
                 title="Printing"
                 description="In print every card — MCard and the components built on it (MCardStat, MCardDaySchedule, MCardDocumentTree, MCodeBlock, MMasonryItem) — becomes a thin dark frame on white: no shadow, gleam or tinted background, in either theme. A card that fits on a page is not split between pages. Your own unlayered CSS in @media print overrides it, e.g. m-card { break-inside: auto } for cards taller than most pages. Angular-only."
             />
@@ -101,7 +109,8 @@ const TONES: readonly MSurfaceTone[] = ['raised', 'default', 'subtle', 'inverse'
             <doc-section title="Sections">
                 <p mText tone="muted" size="sm">
                     <code mCode>&lt;m-card-header&gt;</code>, <code mCode>&lt;m-card-body&gt;</code> and
-                    <code mCode>&lt;m-card-footer&gt;</code> have no inputs — they only lay out and pad their content.
+                    <code mCode>&lt;m-card-footer&gt;</code> have no inputs — they only lay out and pad their content;
+                    <code mCode>[mCardHeaderAction]</code> marks the trailing content of the header.
                 </p>
                 <doc-props-table api="MCardHeader" />
                 <doc-props-table api="MCardBody" />
@@ -117,7 +126,7 @@ const TONES: readonly MSurfaceTone[] = ['raised', 'default', 'subtle', 'inverse'
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardPage {
-    protected readonly examples = {cardGrid, cardLinks, cardTokens}
+    protected readonly examples = {cardGrid, cardHeaderAction, cardLinks, cardTokens}
 
     protected readonly tone = signal<MSurfaceTone>('raised')
     protected readonly color = signal<MColor>('primary')

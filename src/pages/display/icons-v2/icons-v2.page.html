@@ -27,6 +27,13 @@
     </doc-section>
 
     <doc-section
+        title="Flags that fill the icon"
+        description='fit="flag" crops the viewBox to the 3:2 flag rectangle, so the flag fills the icon instead of about half of it: size becomes the height, the width follows at 3:2, and no shell is drawn. Meant for the mFlag*IconV2 glyphs (language switchers, country lists); other glyphs are just cropped. fit is an input of m-icon itself.'
+    >
+        <doc-preview [example]="iconV2FlagFit" />
+    </doc-section>
+
+    <doc-section
         [title]="'Available set (' + count + ')'"
         description="App icons, flags and brands in separate v2 categories. Each card copies the export name on click."
     >

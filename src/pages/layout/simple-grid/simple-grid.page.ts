@@ -5,10 +5,12 @@ import {MStack} from '@banzamel/mineralui-angular/layout/stack'
 import {MSurface} from '@banzamel/mineralui-angular/layout/surface'
 import {MCode} from '@banzamel/mineralui-angular/typography/code'
 import {MText} from '@banzamel/mineralui-angular/typography/text'
+import simpleGridResponsive from '@generated/examples/layout/simple-grid/simple-grid-responsive'
 import {CodeBlock} from '@kit/code-block/code-block'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {selectControl} from '@kit/doc-playground/playground-controls'
+import {DocPreview} from '@kit/doc-preview/doc-preview'
 import {DocPropsTable} from '@kit/doc-props-table/doc-props-table'
 
 const COLUMNS = mSimpleGridColumnValues.map(String)
@@ -31,6 +33,7 @@ const isColumns = (value: number): value is MSimpleGridColumns =>
         DocArticle,
         DocSection,
         DocPlayground,
+        DocPreview,
         DocPropsTable,
         MCode,
         MSimpleGrid,
@@ -43,6 +46,7 @@ const isColumns = (value: number): value is MSimpleGridColumns =>
 })
 export class SimpleGridPage {
     protected readonly tiles = TILES
+    protected readonly examples = {responsive: simpleGridResponsive}
     protected readonly usage = [
         '<m-simple-grid [columns]="3">',
         '    @for (card of cards; track card.id) {',

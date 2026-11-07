@@ -4,6 +4,7 @@ import {MTag} from '@banzamel/mineralui-angular/feedback/tag'
 import type {MTagVariant} from '@banzamel/mineralui-angular/feedback/tag'
 import type {MColor, MSize} from '@banzamel/mineralui-angular/theme'
 import badgeIcons from '@generated/examples/feedback/badge/badge-icons'
+import tagDot from '@generated/examples/feedback/badge/tag-dot'
 import tagRemovable from '@generated/examples/feedback/badge/tag-removable'
 import badgeTokens from '@generated/examples/feedback/badge/badge-tokens'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
@@ -14,7 +15,7 @@ import {DocPropsTable} from '@kit/doc-props-table/doc-props-table'
 
 const COLORS: readonly MColor[] = ['primary', 'neutral', 'success', 'error', 'warning', 'info', 'light', 'dark', 'news']
 const SIZES: readonly MSize[] = ['xs', 'sm', 'md', 'lg', 'xl']
-const VARIANTS: readonly MTagVariant[] = ['solid', 'outlined']
+const VARIANTS: readonly MTagVariant[] = ['solid', 'outlined', 'dot']
 
 @Component({
     selector: 'doc-badge-page',
@@ -62,6 +63,13 @@ const VARIANTS: readonly MTagVariant[] = ['solid', 'outlined']
             </doc-section>
 
             <doc-section
+                title="Status tags"
+                description='variant="dot" is a neutral tag (transparent, a border) with a small dot in its color before the label. The dot is decorative (aria-hidden) — the label carries the meaning; it is a one-dot MDots that scales with the tag size.'
+            >
+                <doc-preview [example]="examples.tagDot" />
+            </doc-section>
+
+            <doc-section
                 title="Removable tags"
                 description="closable adds a labelled remove button; (closed) tells you which tag to drop from your list. The click does not reach the tag's parent."
             >
@@ -87,7 +95,7 @@ const VARIANTS: readonly MTagVariant[] = ['solid', 'outlined']
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BadgePage {
-    protected readonly examples = {badgeIcons, tagRemovable, badgeTokens}
+    protected readonly examples = {badgeIcons, tagDot, tagRemovable, badgeTokens}
 
     protected readonly badgeColor = signal<MColor>('primary')
     protected readonly badgeSize = signal<MSize>('md')
