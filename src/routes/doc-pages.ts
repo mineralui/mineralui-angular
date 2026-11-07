@@ -109,6 +109,7 @@ export const DOC_PAGES: Readonly<Record<string, () => Promise<Type<unknown>>>> =
     toast: () => import('@pages/feedback/toast/toast.page').then((m) => m.ToastPage),
 
     // Navigation
+    'bottom-nav': () => import('@pages/navigation/bottom-nav/bottom-nav.page').then((m) => m.BottomNavPage),
     breadcrumb: () => import('@pages/navigation/breadcrumb/breadcrumb.page').then((m) => m.BreadcrumbPage),
     'header-footer': () => import('@pages/navigation/header-footer/header-footer.page').then((m) => m.HeaderFooterPage),
     navbar: () => import('@pages/navigation/navbar/navbar.page').then((m) => m.NavbarPage),

@@ -122,6 +122,14 @@
                 <code mCode>mAppShellSidebar</code>. Put a <code mCode>&lt;main&gt;</code> inside
                 <code mCode>m-body</code> for the page's main landmark.
             </p>
+            <p mText tone="muted" size="sm">
+                Since react-pro 2.7 – 2.9: <code mCode>&lt;m-sidebar side=&quot;right&quot;&gt;</code> docks after the
+                main column; a sidebar wrapped in your own component goes in through
+                <code mCode>mAppShellSidebar</code> (before) or <code mCode>mAppShellAside</code> (after) on the
+                wrapper. <code mCode>nav[mBottomNav]</code> — or a wrapper marked
+                <code mCode>mAppShellBottomNav</code> — renders outside the main column, which it pads by its height. In
+                development a sidebar or bottom bar left inside the main column logs a warning.
+            </p>
         </m-stack>
     </doc-section>
 

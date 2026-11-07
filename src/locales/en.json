@@ -486,6 +486,11 @@
             "collapsible": true,
             "items": [
                 {
+                    "id": "bottom-nav",
+                    "title": "Bottom Nav",
+                    "description": "Fixed app navigation bar for phones with badges and a current item."
+                },
+                {
                     "id": "breadcrumb",
                     "title": "Breadcrumb",
                     "description": "Page hierarchy trail with separators."

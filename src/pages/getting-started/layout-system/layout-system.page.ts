@@ -55,10 +55,12 @@ export class LayoutSystemPage {
     protected readonly structure = [
         'm-app-shell           /* flex row, min-height: 100vh */',
         '├── m-sidebar         /* optional; or any element with mAppShellSidebar */',
-        '└── .m-app-shell-main /* wraps every other child */',
-        '    ├── header[mHeader]',
-        '    ├── m-body         /* flex: 1, padded */',
-        '    └── footer[mFooter]',
+        '├── .m-app-shell-main /* wraps every other child; bottom padding = --mineral-bottom-nav-height */',
+        '│   ├── header[mHeader]',
+        '│   ├── m-body         /* flex: 1, padded */',
+        '│   └── footer[mFooter]',
+        '├── [mAppShellAside]  /* optional; a wrapped right sidebar (m-sidebar side="right" docks here too) */',
+        '└── nav[mBottomNav]   /* optional; or any element with mAppShellBottomNav — fixed, outside the column */',
     ].join('\n')
 
     protected readonly options: Record<Breakpoint, WritableSignal<SpanOption>> = {
