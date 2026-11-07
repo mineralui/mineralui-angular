@@ -4,6 +4,7 @@ import type {MCardTrendType} from '@banzamel/mineralui-angular/cards/card-stat'
 import type {MSparklineType} from '@banzamel/mineralui-angular/data/sparkline'
 import {MIcon, mWalletIcon} from '@banzamel/mineralui-angular/icons'
 import type {MColor} from '@banzamel/mineralui-angular/theme'
+import cardFinanceBrand from '@generated/examples/cards/card-finance/card-finance-brand'
 import cardFinanceTrends from '@generated/examples/cards/card-finance/card-finance-trends'
 import cardFinanceTokens from '@generated/examples/cards/card-finance/card-finance-tokens'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
@@ -82,6 +83,13 @@ const MODES = ['surface', 'link'] as const
             </doc-section>
 
             <doc-section
+                title="Brand tone"
+                description='tone="brand" fills the card with its color, darkened for 4.5 : 1 text contrast in both themes, and draws the label, value, change, icon and sparkline in the on-colour (MSurface tone="brand"); no frame, the sparkline reaches the edges. Set --mineral-surface-brand-bg / --mineral-surface-brand-on-rgb for your own fill and check its contrast yourself.'
+            >
+                <doc-preview [example]="examples.brand" />
+            </doc-section>
+
+            <doc-section
                 title="Accessibility"
                 description="The arrow is decorative; the direction is read as a hidden word before the change ('Increase +12.5% vs last month', mineralui.common.increase / decrease). The sparkline is decorative — the value and the change are the text. On an anchor the whole card is one link with a focus ring."
             />
@@ -111,7 +119,7 @@ const MODES = ['surface', 'link'] as const
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardFinancePage {
-    protected readonly examples = {trends: cardFinanceTrends, cardFinanceTokens}
+    protected readonly examples = {trends: cardFinanceTrends, brand: cardFinanceBrand, cardFinanceTokens}
     protected readonly walletIcon = mWalletIcon
     protected readonly sparkline = [12, 15, 13, 18, 22, 20, 24, 28, 26, 31]
 

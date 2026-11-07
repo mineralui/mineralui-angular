@@ -17,6 +17,8 @@ import {MText} from '@banzamel/mineralui-angular/typography/text'
 import containerWideToken from '@generated/examples/layout/layout-primitives/container-wide-token'
 import stackBasics from '@generated/examples/layout/layout-primitives/stack-basics'
 import stackGap from '@generated/examples/layout/layout-primitives/stack-gap'
+import surfaceBrand from '@generated/examples/layout/layout-primitives/surface-brand'
+import surfaceBrandFields from '@generated/examples/layout/layout-primitives/surface-brand-fields'
 import surfaceLink from '@generated/examples/layout/layout-primitives/surface-link'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
@@ -25,7 +27,7 @@ import {DocPreview} from '@kit/doc-preview/doc-preview'
 import {DocPropsTable} from '@kit/doc-props-table/doc-props-table'
 
 const SIZES: readonly MContainerSize[] = ['content', 'wide', 'full']
-const TONES: readonly MSurfaceTone[] = ['default', 'subtle', 'raised', 'inverse']
+const TONES: readonly MSurfaceTone[] = ['default', 'subtle', 'raised', 'inverse', 'brand']
 const ALIGNS: readonly MStackAlign[] = ['stretch', 'start', 'center', 'end']
 const JUSTIFIES: readonly MInlineJustify[] = ['start', 'center', 'end', 'between']
 const WRAPS: readonly MInlineWrap[] = ['wrap', 'nowrap']
@@ -61,7 +63,14 @@ const SECTION_SPACINGS: readonly MSectionSpacing[] = ['sm', 'md', 'lg', 'xl']
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LayoutPrimitivesPage {
-    protected readonly examples = {containerWideToken, stackBasics, stackGap, surfaceLink}
+    protected readonly examples = {
+        containerWideToken,
+        stackBasics,
+        stackGap,
+        surfaceBrand,
+        surfaceBrandFields,
+        surfaceLink,
+    }
     protected readonly tiles = ['Sidebar', 'Main content', 'Actions'] as const
 
     protected readonly containerSize = signal<MContainerSize>('content')

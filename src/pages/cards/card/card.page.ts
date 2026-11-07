@@ -6,6 +6,7 @@ import type {MColor} from '@banzamel/mineralui-angular/theme'
 import {MCode} from '@banzamel/mineralui-angular/typography/code'
 import {MHeading} from '@banzamel/mineralui-angular/typography/heading'
 import {MText} from '@banzamel/mineralui-angular/typography/text'
+import cardBrand from '@generated/examples/cards/card/card-brand'
 import cardHeaderAction from '@generated/examples/cards/card/card-header-action'
 import cardGrid from '@generated/examples/cards/card/card-grid'
 import cardLinks from '@generated/examples/cards/card/card-links'
@@ -86,6 +87,13 @@ const TONES: readonly MSurfaceTone[] = ['raised', 'default', 'subtle', 'inverse'
             </doc-section>
 
             <doc-section
+                title="Brand tone"
+                description='tone="brand" fills the card with its color and switches the content to the on-colour, as on MSurface: buttons, badges, fields and data tables follow; the footer gets a shade over the fill and the frame is off unless [outlined]="true". The default fill is the color darkened for 4.5 : 1 text contrast in both themes; --mineral-card-bg does not cover it — use --mineral-surface-brand-bg, and check the contrast of your own fill. A brand link card keeps the page focus ring. Menus and dialogs opened from the card keep the theme.'
+            >
+                <doc-preview [example]="examples.cardBrand" />
+            </doc-section>
+
+            <doc-section
                 title="Printing"
                 description="In print every card — MCard and the components built on it (MCardStat, MCardDaySchedule, MCardDocumentTree, MCodeBlock, MMasonryItem) — becomes a thin dark frame on white: no shadow, gleam or tinted background, in either theme. A card that fits on a page is not split between pages. Your own unlayered CSS in @media print overrides it, e.g. m-card { break-inside: auto } for cards taller than most pages. Angular-only."
             />
@@ -126,7 +134,7 @@ const TONES: readonly MSurfaceTone[] = ['raised', 'default', 'subtle', 'inverse'
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardPage {
-    protected readonly examples = {cardGrid, cardHeaderAction, cardLinks, cardTokens}
+    protected readonly examples = {cardBrand, cardGrid, cardHeaderAction, cardLinks, cardTokens}
 
     protected readonly tone = signal<MSurfaceTone>('raised')
     protected readonly color = signal<MColor>('primary')

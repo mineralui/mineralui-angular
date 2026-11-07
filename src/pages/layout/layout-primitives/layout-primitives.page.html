@@ -110,6 +110,25 @@
     </doc-section>
 
     <doc-section
+        title="Brand tone"
+        description='tone="brand" fills the surface with its accent — primary, or the m-color-* class on the surface — and switches everything inside to the on-colour: text, headings, borders, focus rings, buttons, badges, avatars. The frame is off by default ([outlined]="true" brings it back). The default fill is the accent darkened with 45% black, so white text — muted and small text too — reaches 4.5 : 1 in both themes (MineralUI for React paints the plain accent, 2.8 : 1 with the default primary). The tokens are shared with React: --mineral-surface-brand-bg (a colour or a gradient), --mineral-surface-brand-on-rgb, --mineral-surface-brand-action-bg / -text for the filled button. With your own fill, checking the contrast of the on-colour against it is up to you.'
+    >
+        <doc-preview [example]="examples.surfaceBrand" />
+    </doc-section>
+
+    <doc-section
+        title="Brand tone with form fields"
+        description="Fields inside a brand surface take the on-colour: values, labels, placeholders, frames, focus rings, ticks and knobs. Popovers, menus, tooltips and dialogs opened from the scope keep the theme colours: in Angular they stay in the DOM next to their trigger (top layer), so the library restores the theme tokens on each of them (MineralUI for React portals them out of the scope)."
+    >
+        <doc-preview [example]="examples.surfaceBrandFields" />
+    </doc-section>
+
+    <doc-section
+        title="padded and px / py"
+        description='padded (on by default) wins over px / py / padding on every tone, as in MineralUI for React — set [padded]="false" to pad the surface with the spacing utilities instead.'
+    />
+
+    <doc-section
         title="CSS tokens"
         description='Opt-in since react-pro 2.9 — unset, the component looks as before. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-container-wide caps size="wide" (1360px when unset).'
     >
