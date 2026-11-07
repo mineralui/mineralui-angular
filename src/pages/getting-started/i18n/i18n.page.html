@@ -31,6 +31,27 @@
         <doc-code-block [snippet]="snippets.greetingComponentTs" />
     </doc-section>
 
+    <doc-section
+        title="Values in translations"
+        description="Pass values to fill {name} placeholders: t(key, values) or t(key, fallback, values) in code, 'key' | mT: values or 'key' | mT: 'Fallback' : values in templates."
+    >
+        <ul mList>
+            <li mListItem>
+                Placeholders are replaced only when values are passed — without them the text is returned as it is.
+            </li>
+            <li mListItem>
+                A placeholder without a value stays in the text; every occurrence of a placeholder is replaced. Values
+                are strings or numbers (<code mCode>MI18nVars</code>).
+            </li>
+            <li mListItem>The fallback is interpolated too when the key is missing. No plural rules or ICU syntax.</li>
+            <li mListItem>
+                <code mCode>availableLocales()</code> lists the keys of <code mCode>locales</code> in declaration order
+                — build a language picker from it.
+            </li>
+        </ul>
+        <doc-preview [example]="interpolation" [injector]="demoInjector" />
+    </doc-section>
+
     <doc-section title="provideMineralI18n() options">
         <doc-props-table api="MI18nConfig" />
     </doc-section>

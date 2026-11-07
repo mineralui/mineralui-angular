@@ -41,8 +41,12 @@
             As in React 2.5.3+, all framework CSS sits in the cascade layer <code mCode>mineral</code>, so your
             overrides need no extra specificity. React injects its style tag first in <code mCode>&lt;head&gt;</code>;
             in Angular the order comes from <code mCode>angular.json</code> — keep the library's
-            <code mCode>styles.css</code> first in <code mCode>styles</code>
-            (<a mLink tone="accent" underline="always" class="doc-prose-link" routerLink="/docs/installation"
+            <code mCode>styles.css</code> first in <code mCode>styles</code> (<a
+                mLink
+                tone="accent"
+                underline="always"
+                class="doc-prose-link"
+                routerLink="/docs/installation"
                 >Installation</a
             >).
         </p>
@@ -158,10 +162,11 @@
     >
         <p mText>
             Services expose signals (<code mCode>mode</code>, <code mCode>resolvedMode</code>,
-            <code mCode>locale</code>, <code mCode>dict</code>); templates translate with the
-            <code mCode>mT</code> pipe. A scoped theme (<code mCode>scope="wrapper"</code>) is the
-            <code mCode>[mTheme]</code> directive, not persisted by default. <code mCode>mineralui.*</code> keys are the
-            same as in React; texts hard-coded in React have new keys and overriding inputs. See
+            <code mCode>locale</code>, <code mCode>dict</code>, <code mCode>availableLocales</code>); templates
+            translate with the <code mCode>mT</code> pipe, values included (<code mCode>t(key, values)</code> works as
+            in React). A scoped theme (<code mCode>scope="wrapper"</code>) is the <code mCode>[mTheme]</code> directive,
+            not persisted by default. <code mCode>mineralui.*</code> keys are the same as in React; texts hard-coded in
+            React have new keys and overriding inputs. See
             <a mLink tone="accent" underline="always" class="doc-prose-link" routerLink="/docs/theming">Theming</a>,
             <a mLink tone="accent" underline="always" class="doc-prose-link" routerLink="/docs/i18n"
                 >Languages (i18n)</a

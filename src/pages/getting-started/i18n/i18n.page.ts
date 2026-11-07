@@ -8,6 +8,7 @@ import {
     inject,
 } from '@angular/core'
 import {MI18nService, provideMineralI18n} from '@banzamel/mineralui-angular/i18n'
+import interpolation from '@generated/examples/getting-started/i18n/interpolation'
 import languageSwitcher from '@generated/examples/getting-started/i18n/language-switcher'
 import * as snippets from '@generated/snippets/getting-started/i18n'
 import {CodeBlock} from '@kit/code-block/code-block'
@@ -38,6 +39,7 @@ import {MList, MListItem} from '@banzamel/mineralui-angular/typography/list'
 export class I18nPage {
     protected readonly snippets = snippets
     protected readonly languageSwitcher = languageSwitcher
+    protected readonly interpolation = interpolation
 
     /** The live demo gets its own MI18nService with the snippet's locales (the docs themselves are English-only). */
     protected readonly demoInjector = createEnvironmentInjector(

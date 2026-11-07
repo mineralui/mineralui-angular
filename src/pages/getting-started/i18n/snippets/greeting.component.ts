@@ -23,5 +23,8 @@ export class Greeting {
         this.i18n.t('actions.save'), // 'Save'
         this.i18n.t('missing.key', 'Default'), // 'Default'
         this.i18n.t('missing.key'), // 'missing.key'
+        this.i18n.t('welcome', {name: 'Ada', count: 3}), // 'Welcome, Ada! You have 3 new messages.'
+        this.i18n.t('missing.key', 'Hi {name}', {name: 'Ada'}), // 'Hi Ada'
+        this.i18n.t('welcome'), // placeholders stay: 'Welcome, {name}! You have {count} new messages.'
     ]
 }
