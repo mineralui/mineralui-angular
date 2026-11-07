@@ -176,6 +176,16 @@
                     "description": "Side-rail wrapper: sticky position, viewport-relative height, hidden scrollbar and drag-to-scroll."
                 },
                 {
+                    "id": "floating-panel",
+                    "title": "Floating Panel",
+                    "description": "Non-modal panel over a map or canvas scene: collapsible, frosted glass, absolute or fixed."
+                },
+                {
+                    "id": "hero",
+                    "title": "Hero",
+                    "description": "Landing-page hero: gradient, background image with scrim or a tilted screenshot."
+                },
+                {
                     "id": "responsive-hidden",
                     "title": "Responsive Hidden",
                     "description": "Shared hiddenUpTo / hiddenAbove inputs and the mHidden directive."

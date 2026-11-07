@@ -35,6 +35,8 @@ export const DOC_PAGES: Readonly<Record<string, () => Promise<Type<unknown>>>> =
         import('@pages/layout/responsive-hidden/responsive-hidden.page').then((m) => m.ResponsiveHiddenPage),
     utilities: () => import('@pages/layout/utilities/utilities.page').then((m) => m.UtilitiesPage),
     'sticky-panel': () => import('@pages/layout/sticky-panel/sticky-panel.page').then((m) => m.StickyPanelPage),
+    'floating-panel': () => import('@pages/layout/floating-panel/floating-panel.page').then((m) => m.FloatingPanelPage),
+    hero: () => import('@pages/layout/hero/hero.page').then((m) => m.HeroPage),
 
     // Controls
     button: () => import('@pages/controls/button/button.page').then((m) => m.ButtonPage),
