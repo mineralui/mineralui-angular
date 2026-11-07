@@ -166,10 +166,17 @@
             translate with the <code mCode>mT</code> pipe, values included (<code mCode>t(key, values)</code> works as
             in React). A scoped theme (<code mCode>scope="wrapper"</code>) is the <code mCode>[mTheme]</code> directive,
             not persisted by default. <code mCode>mineralui.*</code> keys are the same as in React; texts hard-coded in
-            React have new keys and overriding inputs. See
+            React have new keys and overriding inputs. <code mCode>MLanguageSwitch</code> (Pro) keeps the React props —
+            <code mCode>value</code> / <code mCode>onChange</code> become <code mCode>[(value)]</code>,
+            <code mCode>flags</code> / <code mCode>option.flag</code> take V2 flag constants (<code mCode
+                >mFlagUsIconV2</code
+            >) instead of elements — adds <code mCode>disabledLocales</code>, names languages in their own language and
+            keeps the visible code in the accessible name. See
             <a mLink tone="accent" underline="always" class="doc-prose-link" routerLink="/docs/theming">Theming</a>,
-            <a mLink tone="accent" underline="always" class="doc-prose-link" routerLink="/docs/i18n"
-                >Languages (i18n)</a
+            <a mLink tone="accent" underline="always" class="doc-prose-link" routerLink="/docs/i18n">Languages (i18n)</a
+            >,
+            <a mLink tone="accent" underline="always" class="doc-prose-link" routerLink="/docs/language-switch"
+                >Language Switch</a
             >
             and <a mLink tone="accent" underline="always" class="doc-prose-link" routerLink="/docs/toast">Toast</a>.
         </p>

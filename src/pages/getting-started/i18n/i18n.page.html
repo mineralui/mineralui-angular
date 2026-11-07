@@ -48,6 +48,14 @@
                 <code mCode>availableLocales()</code> lists the keys of <code mCode>locales</code> in declaration order
                 — build a language picker from it.
             </li>
+            <li mListItem>
+                Ready-made picker (Pro): <code mCode>&lt;m-language-switch /&gt;</code> reads
+                <code mCode>availableLocales()</code> and calls <code mCode>setLocale()</code> — flags, codes, a radio
+                group or a flag button with a menu. See
+                <a mLink tone="accent" underline="always" class="doc-prose-link" routerLink="/docs/language-switch"
+                    >Language Switch</a
+                >.
+            </li>
         </ul>
         <doc-preview [example]="interpolation" [injector]="demoInjector" />
     </doc-section>

@@ -7,6 +7,7 @@ import {
     EnvironmentInjector,
     inject,
 } from '@angular/core'
+import {RouterLink} from '@angular/router'
 import {MI18nService, provideMineralI18n} from '@banzamel/mineralui-angular/i18n'
 import interpolation from '@generated/examples/getting-started/i18n/interpolation'
 import languageSwitcher from '@generated/examples/getting-started/i18n/language-switcher'
@@ -18,6 +19,7 @@ import {DocPropsTable} from '@kit/doc-props-table/doc-props-table'
 import {FrameworkTextsTable} from './framework-texts-table'
 import {locales} from './snippets/locales'
 import {MCode} from '@banzamel/mineralui-angular/typography/code'
+import {MLink} from '@banzamel/mineralui-angular/typography/link'
 import {MList, MListItem} from '@banzamel/mineralui-angular/typography/list'
 
 @Component({
@@ -30,8 +32,10 @@ import {MList, MListItem} from '@banzamel/mineralui-angular/typography/list'
         DocPropsTable,
         FrameworkTextsTable,
         MCode,
+        MLink,
         MList,
         MListItem,
+        RouterLink,
     ],
     templateUrl: './i18n.page.html',
     changeDetection: ChangeDetectionStrategy.OnPush,

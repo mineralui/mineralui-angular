@@ -228,9 +228,9 @@
                     "description": "Filter chips — toggle buttons with a string[] value, counts and hints."
                 },
                 {
-                    "id": "language-switcher",
-                    "title": "Language Switcher",
-                    "description": "Menu button or segmented control that switches the MI18nService locale."
+                    "id": "language-switch",
+                    "title": "Language Switch",
+                    "description": "Flags and codes in a radio group or one button that switches the MI18nService locale (Pro)."
                 },
                 {
                     "id": "radio",

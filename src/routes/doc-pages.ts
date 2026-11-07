@@ -45,8 +45,8 @@ export const DOC_PAGES: Readonly<Record<string, () => Promise<Type<unknown>>>> =
     'checkbox-group': () =>
         import('@pages/controls/checkbox-group/checkbox-group.page').then((m) => m.CheckboxGroupPage),
     'chip-group': () => import('@pages/controls/chip-group/chip-group.page').then((m) => m.ChipGroupPage),
-    'language-switcher': () =>
-        import('@pages/controls/language-switcher/language-switcher.page').then((m) => m.LanguageSwitcherPage),
+    'language-switch': () =>
+        import('@pages/controls/language-switch/language-switch.page').then((m) => m.LanguageSwitchPage),
     'load-more': () => import('@pages/controls/load-more/load-more.page').then((m) => m.LoadMorePage),
     'quick-actions': () => import('@pages/controls/quick-actions/quick-actions.page').then((m) => m.QuickActionsPage),
     radio: () => import('@pages/controls/radio/radio.page').then((m) => m.RadioPage),
