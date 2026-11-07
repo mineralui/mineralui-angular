@@ -15,19 +15,24 @@ import {MText} from '@banzamel/mineralui-angular/typography/text'
                     <p mText tone="muted" size="sm">Current: {{ section() }}</p>
                 </m-body>
                 <!-- In an app: routerLink="/inbox" routerLinkActive #inbox="routerLinkActive" [active]="inbox.isActive" -->
+                <!-- A ul of li entries (optional) lets screen readers announce the number of entries. -->
                 <nav mBottomNav label="Demo navigation">
-                    @for (link of links; track link.id) {
-                        <a
-                            mBottomNavLink
-                            [href]="'#' + link.id"
-                            [active]="section() === link.id"
-                            [badge]="link.badge"
-                            [badgeLabel]="link.badgeLabel"
-                            (click)="go($event, link.id)"
-                        >
-                            <m-icon mStart [icon]="link.icon" />{{ link.label }}
-                        </a>
-                    }
+                    <ul>
+                        @for (link of links; track link.id) {
+                            <li>
+                                <a
+                                    mBottomNavLink
+                                    [href]="'#' + link.id"
+                                    [active]="section() === link.id"
+                                    [badge]="link.badge"
+                                    [badgeLabel]="link.badgeLabel"
+                                    (click)="go($event, link.id)"
+                                >
+                                    <m-icon mStart [icon]="link.icon" />{{ link.label }}
+                                </a>
+                            </li>
+                        }
+                    </ul>
                 </nav>
             </m-app-shell>
         </div>

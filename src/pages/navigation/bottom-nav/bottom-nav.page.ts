@@ -94,7 +94,7 @@ const INITIAL = ['home', 'alerts', 'none'] as const
 
             <doc-section
                 title="Router links"
-                description="Project mBottomNavLink entries for routerLink and bind [active] from routerLinkActive (or give each entry a value and bind the bar's [(value)]). [items] takes plain href links only, like the other link lists."
+                description="Project mBottomNavLink entries for routerLink and bind [active] from routerLinkActive (or give each entry a value and bind the bar's [(value)]). [items] takes plain href links only, like the other link lists. [items] renders a ul of li, so screen readers announce the number of entries; with projection wrap the entries in your own ul / li for the same — a ul as the only child becomes the row."
             >
                 <doc-preview [example]="examples.bottomNavRouter" />
             </doc-section>
@@ -272,9 +272,13 @@ export class BottomNavPage {
         '    <m-body>…</m-body>',
         '    <!-- Direct child, or <app-bottom-bar mAppShellBottomNav /> for your own wrapper -->',
         '    <nav mBottomNav hiddenAbove="md">',
-        '        <a mBottomNavLink routerLink="/" routerLinkActive #home="routerLinkActive" [active]="home.isActive">',
-        '            <m-icon mStart [icon]="homeIcon" />Home',
-        '        </a>',
+        '        <ul>',
+        '            <li>',
+        '                <a mBottomNavLink routerLink="/" routerLinkActive #home="routerLinkActive" [active]="home.isActive">',
+        '                    <m-icon mStart [icon]="homeIcon" />Home',
+        '                </a>',
+        '            </li>',
+        '        </ul>',
         '    </nav>',
         '</m-app-shell>',
     ].join('\n')
