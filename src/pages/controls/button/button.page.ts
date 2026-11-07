@@ -19,6 +19,8 @@ import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, selectControl} from '@kit/doc-playground/playground-controls'
 import {DocPreview} from '@kit/doc-preview/doc-preview'
+import {BUTTON_TOKENS} from '@kit/doc-tokens-table/component-tokens'
+import {DocTokensTable} from '@kit/doc-tokens-table/doc-tokens-table'
 import {DocPropsTable} from '@kit/doc-props-table/doc-props-table'
 
 const VARIANTS: readonly MButtonVariant[] = ['filled', 'secondary', 'outlined', 'ghost', 'link', 'icon', 'gradient']
@@ -34,7 +36,7 @@ type Hidden = (typeof HIDDEN)[number]
 
 @Component({
     selector: 'doc-button-page',
-    imports: [DocArticle, DocSection, DocPlayground, DocPreview, DocPropsTable, MButton, MIcon],
+    imports: [DocArticle, DocSection, DocPlayground, DocPreview, DocTokensTable, DocPropsTable, MButton, MIcon],
     template: `
         <doc-article
             title="MButton"
@@ -127,6 +129,7 @@ type Hidden = (typeof HIDDEN)[number]
                 description='Opt-in since react-pro 2.9 — unset, the component looks as before. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-filled-text is the text and icon colour of variant="filled" (white when unset) — dark text for light fills such as warning or light.'
             >
                 <doc-preview [example]="examples.buttonTokens" />
+                <doc-tokens-table [tokens]="tokens" />
             </doc-section>
 
             <doc-section title="API">
@@ -137,6 +140,7 @@ type Hidden = (typeof HIDDEN)[number]
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ButtonPage {
+    protected readonly tokens = BUTTON_TOKENS
     protected readonly examples = {
         buttonGradient,
         buttonIconTop,

@@ -10,6 +10,8 @@ import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, selectControl} from '@kit/doc-playground/playground-controls'
 import {DocPreview} from '@kit/doc-preview/doc-preview'
+import {STAT_TOKENS} from '@kit/doc-tokens-table/component-tokens'
+import {DocTokensTable} from '@kit/doc-tokens-table/doc-tokens-table'
 import {DocPropsTable} from '@kit/doc-props-table/doc-props-table'
 
 const COLORS: readonly MColor[] = ['primary', 'neutral', 'success', 'error', 'warning', 'info', 'light', 'dark', 'news']
@@ -18,7 +20,17 @@ const MODES = ['surface', 'link'] as const
 
 @Component({
     selector: 'doc-card-stat-page',
-    imports: [DocArticle, DocSection, DocPlayground, DocPreview, DocPropsTable, MBadge, MCardStat, MIcon],
+    imports: [
+        DocArticle,
+        DocSection,
+        DocPlayground,
+        DocPreview,
+        DocTokensTable,
+        DocPropsTable,
+        MBadge,
+        MCardStat,
+        MIcon,
+    ],
     template: `
         <doc-article
             title="MCardStat"
@@ -93,6 +105,7 @@ const MODES = ['surface', 'link'] as const
                 description="Opt-in since react-pro 2.9 — unset, the component looks as before. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-stat-value-size (clamp(1.5rem, 1.6vw, 2rem)), --mineral-stat-value-color (the heading colour), --mineral-stat-icon-bg (a 14% tint of color) and --mineral-stat-icon-color (color)."
             >
                 <doc-preview [example]="examples.cardStatTokens" />
+                <doc-tokens-table [tokens]="tokens" />
             </doc-section>
 
             <doc-section title="MCardStat API">
@@ -108,6 +121,7 @@ const MODES = ['surface', 'link'] as const
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardStatPage {
+    protected readonly tokens = STAT_TOKENS
     protected readonly examples = {footer: cardStatFooter, grid: cardStatGrid, cardStatTokens}
     protected readonly usersIcon = mUsersIcon
 

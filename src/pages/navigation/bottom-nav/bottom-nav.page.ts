@@ -24,6 +24,8 @@ import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, selectControl, sliderControl} from '@kit/doc-playground/playground-controls'
 import {DocPreview} from '@kit/doc-preview/doc-preview'
+import {BOTTOM_NAV_TOKENS} from '@kit/doc-tokens-table/component-tokens'
+import {DocTokensTable} from '@kit/doc-tokens-table/doc-tokens-table'
 import {DocPropsTable} from '@kit/doc-props-table/doc-props-table'
 
 const DEMO_ITEMS: readonly (MBottomNavItem & {readonly iconName: string})[] = [
@@ -45,6 +47,7 @@ const INITIAL = ['home', 'alerts', 'none'] as const
         DocArticle,
         DocPlayground,
         DocPreview,
+        DocTokensTable,
         DocPropsTable,
         DocSection,
         MAppShell,
@@ -136,6 +139,7 @@ const INITIAL = ['home', 'alerts', 'none'] as const
                 description="Opt-in since react-pro 2.9.1 — unset, the bar uses the shell surface and the primary colour: --mineral-bottom-nav-bg (a gradient works), -text, -border, -shadow, -z, -item-min-width, -item-active-bg, -item-active-text. --mineral-bottom-nav-height is not for you to set: the bar writes it on the shell."
             >
                 <doc-preview [example]="examples.bottomNavTokens" />
+                <doc-tokens-table [tokens]="tokens" />
             </doc-section>
 
             <doc-section title="Accessibility">
@@ -188,6 +192,7 @@ const INITIAL = ['home', 'alerts', 'none'] as const
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BottomNavPage {
+    protected readonly tokens = BOTTOM_NAV_TOKENS
     protected readonly examples = {bottomNavRouter, bottomNavTokens}
 
     protected readonly count = signal(4)

@@ -28,6 +28,8 @@ import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, selectControl} from '@kit/doc-playground/playground-controls'
 import {DocPreview} from '@kit/doc-preview/doc-preview'
+import {SIDEBAR_TOKENS} from '@kit/doc-tokens-table/component-tokens'
+import {DocTokensTable} from '@kit/doc-tokens-table/doc-tokens-table'
 import {DocPropsTable} from '@kit/doc-props-table/doc-props-table'
 
 const TONES: readonly MSidebarTone[] = ['subtle', 'default', 'surface', 'inverse']
@@ -41,6 +43,7 @@ const INDICATORS: readonly MSidebarIndicator[] = ['background', 'bar']
         DocArticle,
         DocPlayground,
         DocPreview,
+        DocTokensTable,
         DocPropsTable,
         DocSection,
         MAppShell,
@@ -168,6 +171,7 @@ const INDICATORS: readonly MSidebarIndicator[] = ['background', 'bar']
                 description="Opt-in since react-pro 2.9 — unset, the component looks as before. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-sidebar-bg replaces the tone colour and the gleam (a gradient works), --mineral-sidebar-text the text; --mineral-sidebar-item-hover-bg / -text and --mineral-sidebar-item-active-bg / -text style the rows, the group titles and the icon of a collapsed group; --mineral-sidebar-item-size sets the row height, --mineral-sidebar-icon-size the icons. The floating mobile button sits at --mineral-sidebar-hamburger-top (unset: just below --mineral-navbar-height); --mineral-sidebar-hamburger-offset (defined on :root) is the room it takes at the screen edge — e.g. padding-inline-start of a mobile header."
             >
                 <doc-preview [example]="examples.sidebarTokens" />
+                <doc-tokens-table [tokens]="tokens" />
             </doc-section>
 
             <doc-section title="API">
@@ -197,6 +201,7 @@ const INDICATORS: readonly MSidebarIndicator[] = ['background', 'bar']
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SidebarPage {
+    protected readonly tokens = SIDEBAR_TOKENS
     protected readonly examples = {sidebarMobile, sidebarRight, sidebarToggle, sidebarTokens}
     protected readonly icons = {
         dashboard: mDashboardIcon,

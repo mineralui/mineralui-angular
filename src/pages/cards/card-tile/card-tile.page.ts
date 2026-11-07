@@ -11,6 +11,8 @@ import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, selectControl} from '@kit/doc-playground/playground-controls'
 import {DocPreview} from '@kit/doc-preview/doc-preview'
+import {CARD_TILE_TOKENS} from '@kit/doc-tokens-table/component-tokens'
+import {DocTokensTable} from '@kit/doc-tokens-table/doc-tokens-table'
 import {DocPropsTable} from '@kit/doc-props-table/doc-props-table'
 
 const COLORS: readonly MColor[] = ['primary', 'neutral', 'success', 'error', 'warning', 'info', 'light', 'dark', 'news']
@@ -24,7 +26,17 @@ const MENU: readonly MCardMenuItem[] = [
 
 @Component({
     selector: 'doc-card-tile-page',
-    imports: [DocArticle, DocSection, DocPlayground, DocPreview, DocPropsTable, MCardTile, MIcon, MIllustration],
+    imports: [
+        DocArticle,
+        DocSection,
+        DocPlayground,
+        DocPreview,
+        DocTokensTable,
+        DocPropsTable,
+        MCardTile,
+        MIcon,
+        MIllustration,
+    ],
     template: `
         <doc-article
             title="MCardTile"
@@ -89,6 +101,7 @@ const MENU: readonly MCardMenuItem[] = [
                 description="Opt-in since react-pro 2.9 — unset, the component looks as before. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-card-tile-bg replaces var(--mineral-surface); a gradient works."
             >
                 <doc-preview [example]="examples.cardTileTokens" />
+                <doc-tokens-table [tokens]="tokens" />
             </doc-section>
 
             <doc-section title="MCardTile API">
@@ -110,6 +123,7 @@ const MENU: readonly MCardMenuItem[] = [
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardTilePage {
+    protected readonly tokens = CARD_TILE_TOKENS
     protected readonly examples = {links: cardTileLinks, media: cardTileMedia, cardTileTokens}
     protected readonly cover = 'https://picsum.photos/seed/tile-cover/680/425'
     protected readonly menu = MENU

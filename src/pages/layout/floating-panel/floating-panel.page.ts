@@ -12,6 +12,8 @@ import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, selectControl, sliderControl} from '@kit/doc-playground/playground-controls'
 import {DocPreview} from '@kit/doc-preview/doc-preview'
+import {FLOATING_PANEL_TOKENS} from '@kit/doc-tokens-table/component-tokens'
+import {DocTokensTable} from '@kit/doc-tokens-table/doc-tokens-table'
 import {DocPropsTable} from '@kit/doc-props-table/doc-props-table'
 
 const SIDES = ['left', 'right'] as const satisfies readonly MFloatingPanelSide[]
@@ -24,6 +26,7 @@ const BLURS = ['true', 'false', '4', '24'] as const
         DocArticle,
         DocPlayground,
         DocPreview,
+        DocTokensTable,
         DocPropsTable,
         DocSection,
         MCode,
@@ -95,6 +98,7 @@ const BLURS = ['true', 'false', '4', '24'] as const
                 description="The z-index comes from --mineral-floating-panel-z (default 20). The toggle and region names read mineralui.floatingPanel.collapse / .expand / .label (Hide panel, Show panel, Panel) from MI18nService."
             >
                 <doc-code-block [code]="tokenCode" language="css" title="editor.css" />
+                <doc-tokens-table [tokens]="tokens" />
             </doc-section>
 
             <doc-section title="Coming from React">
@@ -132,6 +136,7 @@ const BLURS = ['true', 'false', '4', '24'] as const
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FloatingPanelPage {
+    protected readonly tokens = FLOATING_PANEL_TOKENS
     protected readonly examples = {floatingPanelScene, floatingPanelControlled}
 
     protected readonly side = signal<MFloatingPanelSide>('left')

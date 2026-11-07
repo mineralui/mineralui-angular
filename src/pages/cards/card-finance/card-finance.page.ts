@@ -12,6 +12,8 @@ import {DocProNotice} from '@kit/doc-pro-notice/doc-pro-notice'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, selectControl, sliderControl} from '@kit/doc-playground/playground-controls'
 import {DocPreview} from '@kit/doc-preview/doc-preview'
+import {CARD_FINANCE_TOKENS} from '@kit/doc-tokens-table/component-tokens'
+import {DocTokensTable} from '@kit/doc-tokens-table/doc-tokens-table'
 import {DocPropsTable} from '@kit/doc-props-table/doc-props-table'
 
 const COLORS: readonly MColor[] = ['primary', 'neutral', 'success', 'error', 'warning', 'info', 'light', 'dark', 'news']
@@ -21,7 +23,17 @@ const MODES = ['surface', 'link'] as const
 
 @Component({
     selector: 'doc-card-finance-page',
-    imports: [DocArticle, DocProNotice, DocSection, DocPlayground, DocPreview, DocPropsTable, MCardFinance, MIcon],
+    imports: [
+        DocArticle,
+        DocProNotice,
+        DocSection,
+        DocPlayground,
+        DocPreview,
+        DocTokensTable,
+        DocPropsTable,
+        MCardFinance,
+        MIcon,
+    ],
     template: `
         <doc-article
             title="MCardFinance"
@@ -104,6 +116,7 @@ const MODES = ['surface', 'link'] as const
                 description="Opt-in since react-pro 2.9 — unset, the component looks as before. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-card-finance-bg replaces the tinted gradient over var(--mineral-surface); a gradient works."
             >
                 <doc-preview [example]="examples.cardFinanceTokens" />
+                <doc-tokens-table [tokens]="tokens" />
             </doc-section>
 
             <doc-section title="MCardFinance API">
@@ -119,6 +132,7 @@ const MODES = ['surface', 'link'] as const
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardFinancePage {
+    protected readonly tokens = CARD_FINANCE_TOKENS
     protected readonly examples = {trends: cardFinanceTrends, brand: cardFinanceBrand, cardFinanceTokens}
     protected readonly walletIcon = mWalletIcon
     protected readonly sparkline = [12, 15, 13, 18, 22, 20, 24, 28, 26, 31]

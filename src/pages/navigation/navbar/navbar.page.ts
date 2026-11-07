@@ -12,6 +12,8 @@ import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, selectControl, sliderControl} from '@kit/doc-playground/playground-controls'
 import {DocPreview} from '@kit/doc-preview/doc-preview'
+import {NAVBAR_TOKENS} from '@kit/doc-tokens-table/component-tokens'
+import {DocTokensTable} from '@kit/doc-tokens-table/doc-tokens-table'
 import {DocPropsTable} from '@kit/doc-props-table/doc-props-table'
 
 const CONTAINERS: readonly MContainerSize[] = ['content', 'wide', 'full']
@@ -26,6 +28,7 @@ const MOBILE_MENUS: readonly MNavbarMobileMenu[] = ['dropdown', 'drawer']
         DocSection,
         DocPlayground,
         DocPreview,
+        DocTokensTable,
         DocPropsTable,
         MButton,
         MNavbar,
@@ -86,6 +89,7 @@ const MOBILE_MENUS: readonly MNavbarMobileMenu[] = ['dropdown', 'drawer']
                 description="Opt-in since react-pro 2.9 — unset, the component looks as before. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-navbar-bg replaces the background of every tone (a gradient works), --mineral-navbar-text colours the bar, its links (current and hover too) and the default burger, --mineral-navbar-shadow replaces the shell shadow. The mobile menu keeps --mineral-navbar-menu-bg."
             >
                 <doc-preview [example]="examples.navbarTokens" />
+                <doc-tokens-table [tokens]="tokens" />
             </doc-section>
 
             <doc-section title="API">
@@ -102,6 +106,7 @@ const MOBILE_MENUS: readonly MNavbarMobileMenu[] = ['dropdown', 'drawer']
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NavbarPage {
+    protected readonly tokens = NAVBAR_TOKENS
     protected readonly examples = {navbarMobile, navbarProduct, navbarTokens}
     protected readonly links = [
         {href: '#overview', label: 'Overview', current: true},

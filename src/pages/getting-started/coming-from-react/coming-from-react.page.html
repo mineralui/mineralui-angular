@@ -1,6 +1,6 @@
 <doc-article
     title="Coming from React"
-    description="MineralUI for Angular has the components, tokens, themes, icons and translation keys of MineralUI for React 2.5.2 — the API follows Angular. Each section shows React first, then Angular."
+    description="MineralUI for Angular has the components, tokens, themes, icons and translation keys of MineralUI for React 2.9.2 — the API follows Angular. Each section shows React first, then Angular."
 >
     <doc-section
         title="Setup and providers"
@@ -210,6 +210,56 @@
             <a mLink tone="accent" underline="always" class="doc-prose-link" routerLink="/docs/primitives">Primitives</a
             >.
         </p>
+    </doc-section>
+
+    <doc-section
+        title="Additions of React 2.7–2.9"
+        description="The API of react-pro 2.7.0–2.9.2 in Angular terms. Component tokens are the same — see Theming."
+    >
+        <ul mList>
+            <li mListItem>
+                <code mCode>MSidebarToggle</code> → <code mCode>button[mSidebarToggle]</code> on your own
+                <code mCode>mButton</code> (the library adds <code mCode>aria-expanded</code>,
+                <code mCode>aria-controls</code> and <code mCode>aria-haspopup</code>; the button is
+                <code mCode>hidden</code> outside the mobile drawer mode). Mounted sidebars live in the root
+                <code mCode>MSidebarRegistry</code>, not a module singleton. <code mCode>hamburger="none"</code> →
+                <code mCode>[mobileTrigger]="false"</code>.
+            </li>
+            <li mListItem>
+                <code mCode>MBottomNav</code> → <code mCode>nav[mBottomNav]</code> with
+                <code mCode>[items]</code> (<code mCode>href</code> only) and <code mCode>[(value)]</code>, or projected
+                <code mCode>a[mBottomNavLink] routerLink</code>; a dot badge gets a screen-reader text (<code mCode
+                    >badgeLabel</code
+                >, default “New”). <code mCode>MAppShell</code> slots <code mCode>aside</code> /
+                <code mCode>bottomNav</code> → <code mCode>[mAppShellAside]</code>, <code mCode>nav[mBottomNav]</code>.
+            </li>
+            <li mListItem>
+                <code mCode>MHero</code> → <code mCode>section[mHero]</code> (also <code mCode>header</code> /
+                <code mCode>div</code>): <code mCode>image</code> takes a URL rendered by <code mCode>m-image</code>, an
+                element goes in the <code mCode>[mHeroImage]</code> slot; scrims are darker than in React (4.5 : 1).
+                <code mCode>MFloatingPanel</code> → <code mCode>&lt;m-floating-panel&gt;</code>:
+                <code mCode>title</code> → <code mCode>heading</code>, <code mCode>actions</code> → the
+                <code mCode>[mFloatingPanelActions]</code> slot, <code mCode>[(collapsed)]</code>.
+            </li>
+            <li mListItem>
+                <code mCode>ReactNode</code> props of 2.9 are slots: <code mCode>MCardTile</code>
+                <code mCode>[mCardTileBadge]</code> / <code mCode>[mCardTileRibbon]</code> (strings stay inputs),
+                <code mCode>MCardHeader action</code> → <code mCode>[mCardHeaderAction]</code>.
+                <code mCode>MCardDaySchedule titleLevel</code> → <code mCode>headingLevel</code>;
+                <code mCode>MIconV2 fit</code> → <code mCode>fit</code> on <code mCode>m-icon</code>.
+                <code mCode>MButton size="2xl"</code> has the class <code mCode>m-xxl</code>.
+            </li>
+            <li mListItem>
+                <code mCode>tone="brand"</code> keeps the React tokens, but the default fill is the accent darkened for
+                4.5 : 1, and popovers opened in the scope keep the theme (they stay in the DOM on the top layer instead
+                of a portal).
+            </li>
+            <li mListItem>
+                <code mCode>MLanguageSwitch</code> (Pro) replaces the Angular-only
+                <code mCode>MLanguageSwitcher</code> (see Theme, translations and toasts above);
+                <code mCode>useMI18n().availableLocales</code> → <code mCode>availableLocales()</code>.
+            </li>
+        </ul>
     </doc-section>
 
     <doc-section

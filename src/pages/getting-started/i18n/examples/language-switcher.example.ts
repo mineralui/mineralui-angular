@@ -9,7 +9,7 @@ import {MI18nService, MTranslatePipe} from '@banzamel/mineralui-angular/i18n'
     imports: [MButton, MButtonGroup, MInline, MTranslatePipe],
     template: `
         <m-button-group variant="outlined" color="neutral" size="sm" aria-label="Language">
-            @for (locale of i18n.locales; track locale) {
+            @for (locale of i18n.availableLocales(); track locale) {
                 <button
                     mButton
                     [active]="i18n.locale() === locale"

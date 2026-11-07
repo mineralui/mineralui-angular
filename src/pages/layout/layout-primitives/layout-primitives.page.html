@@ -114,6 +114,7 @@
         description='tone="brand" fills the surface with its accent — primary, or the m-color-* class on the surface — and switches everything inside to the on-colour: text, headings, borders, focus rings, buttons, badges, avatars. The frame is off by default ([outlined]="true" brings it back). The default fill is the accent darkened with 45% black, so white text — muted and small text too — reaches 4.5 : 1 in both themes (MineralUI for React paints the plain accent, 2.8 : 1 with the default primary). The tokens are shared with React: --mineral-surface-brand-bg (a colour or a gradient), --mineral-surface-brand-on-rgb, --mineral-surface-brand-action-bg / -text for the filled button. With your own fill, checking the contrast of the on-colour against it is up to you.'
     >
         <doc-preview [example]="examples.surfaceBrand" />
+        <doc-tokens-table [tokens]="brandTokens" label="Brand tone tokens" />
     </doc-section>
 
     <doc-section
@@ -133,6 +134,7 @@
         description='Opt-in since react-pro 2.9 — unset, the component looks as before. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-container-wide caps size="wide" (1360px when unset).'
     >
         <doc-preview [example]="examples.containerWideToken" />
+        <doc-tokens-table [tokens]="containerTokens" />
     </doc-section>
 
     <doc-section title="API">

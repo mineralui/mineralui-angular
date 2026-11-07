@@ -15,6 +15,8 @@ import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, selectControl} from '@kit/doc-playground/playground-controls'
 import {DocPreview} from '@kit/doc-preview/doc-preview'
+import {CARD_TOKENS} from '@kit/doc-tokens-table/component-tokens'
+import {DocTokensTable} from '@kit/doc-tokens-table/doc-tokens-table'
 import {DocPropsTable} from '@kit/doc-props-table/doc-props-table'
 
 const COLORS: readonly MColor[] = ['primary', 'neutral', 'success', 'error', 'warning', 'info', 'light', 'dark', 'news']
@@ -27,6 +29,7 @@ const TONES: readonly MSurfaceTone[] = ['raised', 'default', 'subtle', 'inverse'
         DocSection,
         DocPlayground,
         DocPreview,
+        DocTokensTable,
         DocPropsTable,
         MCard,
         MCardHeader,
@@ -108,6 +111,7 @@ const TONES: readonly MSurfaceTone[] = ['raised', 'default', 'subtle', 'inverse'
                 description="Opt-in since react-pro 2.9 — unset, the component looks as before. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-card-bg replaces the tone colour and the gleam (a gradient works); --mineral-card-border and --mineral-card-shadow set the frame (the interactive hover still tints the border); --mineral-card-header-bg and --mineral-card-header-min-height style m-card-header (the height includes its padding)."
             >
                 <doc-preview [example]="examples.cardTokens" />
+                <doc-tokens-table [tokens]="tokens" />
             </doc-section>
 
             <doc-section title="MCard API">
@@ -134,6 +138,7 @@ const TONES: readonly MSurfaceTone[] = ['raised', 'default', 'subtle', 'inverse'
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardPage {
+    protected readonly tokens = CARD_TOKENS
     protected readonly examples = {cardBrand, cardGrid, cardHeaderAction, cardLinks, cardTokens}
 
     protected readonly tone = signal<MSurfaceTone>('raised')

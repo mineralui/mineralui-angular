@@ -11,6 +11,8 @@ import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, selectControl} from '@kit/doc-playground/playground-controls'
 import {DocPreview} from '@kit/doc-preview/doc-preview'
+import {BADGE_TOKENS} from '@kit/doc-tokens-table/component-tokens'
+import {DocTokensTable} from '@kit/doc-tokens-table/doc-tokens-table'
 import {DocPropsTable} from '@kit/doc-props-table/doc-props-table'
 
 const COLORS: readonly MColor[] = ['primary', 'neutral', 'success', 'error', 'warning', 'info', 'light', 'dark', 'news']
@@ -19,7 +21,7 @@ const VARIANTS: readonly MTagVariant[] = ['solid', 'outlined', 'dot']
 
 @Component({
     selector: 'doc-badge-page',
-    imports: [DocArticle, DocSection, DocPlayground, DocPreview, DocPropsTable, MBadge, MTag],
+    imports: [DocArticle, DocSection, DocPlayground, DocPreview, DocTokensTable, DocPropsTable, MBadge, MTag],
     template: `
         <doc-article
             title="MBadge & MTag"
@@ -81,6 +83,7 @@ const VARIANTS: readonly MTagVariant[] = ['solid', 'outlined', 'dot']
                 description="Opt-in since react-pro 2.9 — unset, the component looks as before. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-badge-bg-opacity (0.14) sets the tint of every colour; --mineral-badge-text-primary, -neutral, -success, -error, -warning, -info, -light, -dark and -news set the text of one colour — unset, every colour shares var(--mineral-primary-dark)."
             >
                 <doc-preview [example]="examples.badgeTokens" />
+                <doc-tokens-table [tokens]="tokens" />
             </doc-section>
 
             <doc-section title="MBadge API">
@@ -95,6 +98,7 @@ const VARIANTS: readonly MTagVariant[] = ['solid', 'outlined', 'dot']
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BadgePage {
+    protected readonly tokens = BADGE_TOKENS
     protected readonly examples = {badgeIcons, tagDot, tagRemovable, badgeTokens}
 
     protected readonly badgeColor = signal<MColor>('primary')

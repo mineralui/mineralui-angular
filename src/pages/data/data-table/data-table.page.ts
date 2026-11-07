@@ -21,6 +21,8 @@ import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, sliderControl} from '@kit/doc-playground/playground-controls'
 import {DocPreview} from '@kit/doc-preview/doc-preview'
+import {TABLE_TOKENS} from '@kit/doc-tokens-table/component-tokens'
+import {DocTokensTable} from '@kit/doc-tokens-table/doc-tokens-table'
 import {DocPropsTable} from '@kit/doc-props-table/doc-props-table'
 import {MStack} from '@banzamel/mineralui-angular/layout/stack'
 
@@ -50,6 +52,7 @@ const USERS: readonly User[] = [
         DocSection,
         DocPlayground,
         DocPreview,
+        DocTokensTable,
         DocPropsTable,
         MBadge,
         MDataTable,
@@ -199,6 +202,7 @@ const USERS: readonly User[] = [
                 description="Opt-in since react-pro 2.9 — unset, the component looks as before. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-table-head-bg paints the header row and the hover of sortable headers, --mineral-table-head-text the header text and the sort arrows, --mineral-table-body-bg the area behind the rows (both backgrounds take a gradient). Unset, each theme keeps its own colours."
             >
                 <doc-preview [example]="examples.dataTableTokens" />
+                <doc-tokens-table [tokens]="tokens" />
             </doc-section>
 
             <doc-section title="API">
@@ -225,6 +229,7 @@ const USERS: readonly User[] = [
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DataTablePage {
+    protected readonly tokens = TABLE_TOKENS
     protected readonly examples = {
         orders: dataTableOrders,
         multiSort: dataTableMultiSort,

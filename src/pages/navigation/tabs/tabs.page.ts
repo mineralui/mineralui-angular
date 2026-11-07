@@ -14,6 +14,8 @@ import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, selectControl} from '@kit/doc-playground/playground-controls'
 import {DocPreview} from '@kit/doc-preview/doc-preview'
+import {TABS_TOKENS} from '@kit/doc-tokens-table/component-tokens'
+import {DocTokensTable} from '@kit/doc-tokens-table/doc-tokens-table'
 import {DocPropsTable} from '@kit/doc-props-table/doc-props-table'
 
 const VARIANTS: readonly MTabsVariant[] = ['underline', 'pills']
@@ -23,7 +25,7 @@ const EFFECTS = ['ripple', 'none'] as const
 
 @Component({
     selector: 'doc-tabs-page',
-    imports: [DocArticle, DocSection, DocPlayground, DocPreview, DocPropsTable, MTab, MTabs, MText],
+    imports: [DocArticle, DocSection, DocPlayground, DocPreview, DocTokensTable, DocPropsTable, MTab, MTabs, MText],
     template: `
         <doc-article
             title="MTabs"
@@ -102,6 +104,7 @@ const EFFECTS = ['ripple', 'none'] as const
                 description="Opt-in since react-pro 2.9 — unset, the component looks as before. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-tabs-accent-rgb (an RGB triplet) recolours the active tab, hover, focus, the underline, the pills and the ripple; unset, they follow --mineral-primary-rgb."
             >
                 <doc-preview [example]="examples.tabsTokens" />
+                <doc-tokens-table [tokens]="tokens" />
             </doc-section>
 
             <doc-section title="API">
@@ -119,6 +122,7 @@ const EFFECTS = ['ripple', 'none'] as const
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TabsPage {
+    protected readonly tokens = TABS_TOKENS
     protected readonly examples = {tabsBadge, tabsItems, tabsLazy, tabsOverflow, tabsPanels, tabsTokens}
     protected readonly docIcon = mDocIcon
     protected readonly paletteIcon = mPaletteIcon

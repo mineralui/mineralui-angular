@@ -12,6 +12,8 @@ import {CodeBlock} from '@kit/code-block/code-block'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPreview} from '@kit/doc-preview/doc-preview'
 import {DocPropsTable} from '@kit/doc-props-table/doc-props-table'
+import {COMPONENT_TOKENS} from '@kit/doc-tokens-table/component-tokens'
+import {DocTokensTable} from '@kit/doc-tokens-table/doc-tokens-table'
 import {MText} from '@banzamel/mineralui-angular/typography/text'
 import {MCode} from '@banzamel/mineralui-angular/typography/code'
 import {MList, MListItem} from '@banzamel/mineralui-angular/typography/list'
@@ -33,16 +35,24 @@ const TOKEN_GROUPS: readonly {readonly group: string; readonly tokens: string}[]
     },
     {
         group: 'Typography',
-        tokens: '--mineral-font-family-sans, --mineral-font-family-heading, --mineral-font-family-mono, --mineral-font-size-xs..2xl',
+        tokens: '--mineral-font-family-sans, --mineral-font-family-heading, --mineral-font-family-mono, --mineral-font-size-xs..2xl, --mineral-font-size-h1..h6 (h1-h3 shrink with clamp() at 640px and below)',
     },
-    {group: 'Spacing', tokens: '--mineral-spacing-base, --mineral-spacing-xs/sm/md/lg/xl/2xl'},
+    {group: 'Spacing', tokens: '--mineral-spacing-base, --mineral-spacing-xs/sm/md/lg/xl/2xl/3xl'},
     {group: 'Radius', tokens: '--mineral-radius-base, --mineral-radius-sm/md/lg/xl/full'},
     {
         group: 'Layout',
-        tokens: '--mineral-navbar-height, --mineral-sidebar-width, --mineral-sidebar-collapsed-width, --mineral-content-max-width',
+        tokens: '--mineral-navbar-height, --mineral-sidebar-width, --mineral-sidebar-collapsed-width, --mineral-sidebar-hamburger-offset, --mineral-sidebar-hamburger-top (override only), --mineral-sidebar-item-size (override only), --mineral-sidebar-icon-size (override only), --mineral-sidebar-indicator-color (override only), --mineral-navbar-menu-bg (override only), --mineral-content-max-width, --mineral-container-wide (override only), --mineral-bottom-nav-height (written by MBottomNav)',
+    },
+    {
+        group: 'Component effects',
+        tokens: '--mineral-button-gradient (override only), --mineral-button-glow (override only), --mineral-hero-gradient (override only), --mineral-floating-panel-z (override only)',
     },
     {group: 'Motion', tokens: '--mineral-transition-fast, --mineral-transition-base'},
     {group: 'Elevation and layers', tokens: '--mineral-shadow-*, --mineral-shell-shadow, --mineral-z-*'},
+    {
+        group: 'Focus ring',
+        tokens: '--mineral-focus-ring, --mineral-focus-ring-color (theme text), --mineral-focus-ring-width (2px), --mineral-focus-ring-offset (2px)',
+    },
 ]
 
 // Exported type aliases (api.json documents classes and interfaces, not unions).
@@ -86,6 +96,7 @@ const TOUCH_TARGETS_CONFIG = `export const appConfig: ApplicationConfig = {
         DocSection,
         DocPreview,
         DocPropsTable,
+        DocTokensTable,
         MCode,
         MList,
         MListItem,
@@ -109,6 +120,7 @@ export class ThemingPage {
         {key: 'description', label: this.i18n.t('ui.propsDescription', 'Description')},
     ])
     protected readonly tokenGroups = TOKEN_GROUPS
+    protected readonly componentTokens = COMPONENT_TOKENS
     protected readonly themeTypes = THEME_TYPES
     protected readonly themeInitScript = `<script>${getMThemeInitScript({defaultMode: 'light'})}</script>`
     protected readonly touchTargetsConfig = TOUCH_TARGETS_CONFIG

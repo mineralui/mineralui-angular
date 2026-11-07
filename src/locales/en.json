@@ -38,6 +38,8 @@
         "propsOutputs": "Outputs",
         "propsShared": "Shared inputs",
         "propsSlots": "Content slots",
+        "tokensToken": "Token",
+        "tokensComponent": "Component",
         "propsRequired": "required",
         "frameworkReact": "React",
         "frameworkAngular": "Angular",

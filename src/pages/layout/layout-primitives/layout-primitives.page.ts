@@ -25,6 +25,8 @@ import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, selectControl} from '@kit/doc-playground/playground-controls'
 import {DocPreview} from '@kit/doc-preview/doc-preview'
 import {DocPropsTable} from '@kit/doc-props-table/doc-props-table'
+import {CONTAINER_TOKENS, SURFACE_BRAND_TOKENS} from '@kit/doc-tokens-table/component-tokens'
+import {DocTokensTable} from '@kit/doc-tokens-table/doc-tokens-table'
 
 const SIZES: readonly MContainerSize[] = ['content', 'wide', 'full']
 const TONES: readonly MSurfaceTone[] = ['default', 'subtle', 'raised', 'inverse', 'brand']
@@ -50,6 +52,7 @@ const SECTION_SPACINGS: readonly MSectionSpacing[] = ['sm', 'md', 'lg', 'xl']
         DocPlayground,
         DocPreview,
         DocPropsTable,
+        DocTokensTable,
         MContainer,
         MFooter,
         MHeader,
@@ -63,6 +66,8 @@ const SECTION_SPACINGS: readonly MSectionSpacing[] = ['sm', 'md', 'lg', 'xl']
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LayoutPrimitivesPage {
+    protected readonly containerTokens = CONTAINER_TOKENS
+    protected readonly brandTokens = SURFACE_BRAND_TOKENS
     protected readonly examples = {
         containerWideToken,
         stackBasics,

@@ -17,6 +17,8 @@ import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {selectControl, sliderControl} from '@kit/doc-playground/playground-controls'
 import {DocPreview} from '@kit/doc-preview/doc-preview'
+import {HERO_TOKENS} from '@kit/doc-tokens-table/component-tokens'
+import {DocTokensTable} from '@kit/doc-tokens-table/doc-tokens-table'
 import {DocPropsTable} from '@kit/doc-props-table/doc-props-table'
 
 const MODES = ['gradient', 'background', 'tilt'] as const
@@ -44,6 +46,7 @@ const SCREENSHOT = 'img/hero/zenith-dashboard.jpg'
         DocArticle,
         DocPlayground,
         DocPreview,
+        DocTokensTable,
         DocPropsTable,
         DocSection,
         MButton,
@@ -96,6 +99,7 @@ const SCREENSHOT = 'img/hero/zenith-dashboard.jpg'
                 <m-stack>
                     <doc-preview [example]="examples.heroGradient" />
                     <doc-code-block [code]="gradientTokenCode" language="css" title="landing.css" />
+                    <doc-tokens-table [tokens]="tokens" />
                 </m-stack>
             </doc-section>
 
@@ -172,6 +176,7 @@ const SCREENSHOT = 'img/hero/zenith-dashboard.jpg'
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeroPage {
+    protected readonly tokens = HERO_TOKENS
     protected readonly examples = {heroGradient, heroBackground, heroOwnImage, heroTilt}
 
     protected readonly mode = signal<(typeof MODES)[number]>('gradient')

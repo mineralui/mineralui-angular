@@ -123,6 +123,51 @@
         </m-data-table>
     </doc-section>
 
+    <doc-section
+        title="Component tokens"
+        description="Since react-pro 2.9 these override-only tokens restyle single components without a CSS override. None of them is defined on :root (except --mineral-sidebar-hamburger-offset): unset, each one falls back to the default below and the look stays the same. Set them on :root for the whole app, or on a wrapper or a component's style for one place. Background tokens take any background value, gradients included."
+    >
+        <doc-tokens-table [tokens]="componentTokens" [showComponent]="true" label="Component tokens" />
+        <p mText tone="muted" size="sm">
+            They are read inside the <code mCode>mineral</code> cascade layer, so an unlayered rule in your app that
+            sets the same property wins over the token. Each component page lists its own tokens and what they do not
+            reach.
+        </p>
+    </doc-section>
+
+    <doc-section
+        title="Brand tone"
+        description='tone="brand" on MSurface, MCard and MCardFinance fills the surface with its accent and switches everything inside to the on-colour. The token contract is shared with React; the default fill differs: Angular darkens the accent with 45% black so white text — muted and small text too — reaches 4.5 : 1 in both themes (React paints the plain accent, about 2.8 : 1 with the default primary). Popovers and dialogs opened from a brand scope keep the theme colours.'
+    >
+        <p mText tone="muted" size="sm">
+            Details and examples:
+            <a mLink tone="accent" underline="always" class="doc-prose-link" routerLink="/docs/layout-primitives"
+                >Layout primitives — Brand tone</a
+            >. With your own <code mCode>--mineral-surface-brand-bg</code>, checking the contrast of
+            <code mCode>--mineral-surface-brand-on-rgb</code> against it is up to you.
+        </p>
+    </doc-section>
+
+    <doc-section
+        title="Shell offset tokens"
+        description="Two layout tokens size the room that fixed shell controls take, so your own layout can leave space for them."
+    >
+        <ul mList>
+            <li mListItem>
+                <code mCode>--mineral-sidebar-hamburger-offset</code> (on <code mCode>:root</code>,
+                <code mCode>calc(44px + var(--mineral-spacing-sm))</code>) — the screen-edge room of the floating mobile
+                button of <code mCode>m-sidebar</code>, e.g. <code mCode>padding-inline-start</code> of a mobile header.
+                Its top is <code mCode>--mineral-sidebar-hamburger-top</code>. With a
+                <code mCode>button[mSidebarToggle]</code> in your navbar you need neither.
+            </li>
+            <li mListItem>
+                <code mCode>--mineral-bottom-nav-height</code> — written by <code mCode>nav[mBottomNav]</code> on
+                <code mCode>m-app-shell</code> (measured with a ResizeObserver) and read as the bottom padding of its
+                main column; outside the shell nothing sets it, so read it with a <code mCode>0px</code> fallback.
+            </li>
+        </ul>
+    </doc-section>
+
     <doc-section title="Theme types">
         <m-data-table
             compact
