@@ -12,11 +12,8 @@ import {MText} from '@banzamel/mineralui-angular/typography/text'
         <header mHero scrim="bottom" align="end" [minHeight]="360">
             <m-image mHeroImage skeleton>
                 <img
-                    src="https://picsum.photos/seed/mineral-office/1600/900"
-                    srcset="
-                        https://picsum.photos/seed/mineral-office/800/450   800w,
-                        https://picsum.photos/seed/mineral-office/1600/900 1600w
-                    "
+                    src="img/hero/banner-light-1200.jpg"
+                    srcset="img/hero/banner-light-800.jpg 800w, img/hero/banner-light-1200.jpg 1200w"
                     sizes="100vw"
                     alt=""
                 />

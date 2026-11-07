@@ -34,8 +34,8 @@ const COLORS = [
 const SCRIMS = ['none', 'left', 'bottom', 'both'] as const satisfies readonly MHeroScrim[]
 const FITS = ['cover', 'contain'] as const satisfies readonly MHeroImageFit[]
 const ALIGNS = ['start', 'center', 'end'] as const satisfies readonly MHeroAlign[]
-const BACKGROUND_IMAGE = 'https://picsum.photos/seed/mineral-hero/1600/900'
-const SCREENSHOT = 'https://picsum.photos/seed/mineral-dashboard/1200/800'
+const BACKGROUND_IMAGE = 'img/hero/banner-dark-1200.jpg'
+const SCREENSHOT = 'img/hero/zenith-dashboard.jpg'
 
 @Component({
     selector: 'doc-hero-page',
@@ -68,7 +68,7 @@ const SCREENSHOT = 'https://picsum.photos/seed/mineral-dashboard/1200/800'
                         mHero
                         class="demo-hero"
                         [image]="image()"
-                        [imageAlt]="mode() === 'tilt' ? 'Dashboard preview' : ''"
+                        [imageAlt]="mode() === 'tilt' ? 'Zenith dashboard preview' : ''"
                         [tilt]="mode() === 'tilt'"
                         [scrim]="scrim()"
                         [imageFit]="imageFit()"

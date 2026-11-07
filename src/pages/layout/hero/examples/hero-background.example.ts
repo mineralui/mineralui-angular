@@ -10,7 +10,7 @@ import {MText} from '@banzamel/mineralui-angular/typography/text'
     imports: [MButton, MHeading, MHero, MInline, MText],
     template: `
         <!-- Full-bleed photo; the scrim darkens it so the white text stays readable. -->
-        <section mHero image="https://picsum.photos/seed/mineral-hero/1600/900" scrim="left" [minHeight]="360">
+        <section mHero image="img/hero/banner-dark-1200.jpg" scrim="left" [minHeight]="360">
             <h3 mHeading [size]="2" tone="inherit">Build the launcher your team opens first</h3>
             <p mText tone="inherit">One framework for the landing page, the dashboard and everything in between.</p>
             <m-inline>
