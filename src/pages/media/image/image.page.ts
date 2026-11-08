@@ -106,11 +106,11 @@ export class ImagePage {
         booleanControl('skeleton', this.skeleton),
     ]
 
-    // A new seed each time skeleton turns on: a fresh download to wait for.
+    // A new query string each time skeleton turns on: a fresh request to wait for.
     private readonly reloads = signal(0)
     protected readonly src = computed(() => {
         const reload = this.reloads()
-        return `https://picsum.photos/seed/media-image${reload > 0 ? `-${reload}` : ''}/900/540`
+        return `img/media/image-editorial.jpg${reload > 0 ? `?reload=${reload}` : ''}`
     })
 
     constructor() {
@@ -139,7 +139,7 @@ export class ImagePage {
         ].filter((attr) => typeof attr === 'string')
         const open = attrs.length > 0 ? `<m-image ${attrs.join(' ')}>` : '<m-image>'
         return `${open}
-    <img src="https://picsum.photos/seed/media-image/900/540" alt="Editorial landscape" />
+    <img src="img/media/image-editorial.jpg" alt="Editorial landscape" />
 </m-image>`
     })
 }

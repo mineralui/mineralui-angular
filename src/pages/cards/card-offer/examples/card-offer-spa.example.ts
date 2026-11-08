@@ -33,7 +33,7 @@ import {MText} from '@banzamel/mineralui-angular/typography/text'
                 [rating]="4.6"
                 [reviewCount]="58"
                 color="success"
-                image="https://picsum.photos/seed/offer-yoga/640/400"
+                image="img/cards/offer-yoga.jpg"
                 actionLabel="Reserve a spot"
                 (action)="log.set('Reserved yoga')"
             />
@@ -50,7 +50,7 @@ import {MText} from '@banzamel/mineralui-angular/typography/text'
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardOfferSpaExample {
-    protected readonly gallery = [1, 2, 3].map((index) => `https://picsum.photos/seed/offer-spa-${index}/640/400`)
+    protected readonly gallery = [1, 2, 3].map((index) => `img/cards/offer-spa-${index}.jpg`)
     protected readonly menu: readonly MCardMenuItem[] = [{label: 'Share offer', icon: mShareIcon}]
     protected readonly saved = signal(false)
     protected readonly log = signal('')

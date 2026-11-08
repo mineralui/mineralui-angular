@@ -7,8 +7,6 @@ import {MMasonryItem} from '@banzamel/mineralui-angular/media/masonry-item'
 import {MHeading} from '@banzamel/mineralui-angular/typography/heading'
 import {MText} from '@banzamel/mineralui-angular/typography/text'
 
-const PHOTO = 'https://images.unsplash.com/photo-'
-
 @Component({
     selector: 'app-masonry-cards-products',
     imports: [MBadge, MButton, MHeading, MIcon, MMasonry, MMasonryItem, MText],
@@ -56,7 +54,7 @@ export class MasonryCardsProductsExample {
             tag: 'Bundle',
             price: '$79',
             text: 'Compact starter pack with the essentials for a new workspace.',
-            image: `${PHOTO}1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&h=620&q=80`,
+            image: 'img/cards/masonry-starter-set.jpg',
             tone: 'Small kit',
         },
         {
@@ -65,7 +63,7 @@ export class MasonryCardsProductsExample {
             tag: 'Furniture',
             price: '$499',
             text: 'Wide top, hidden cable tray and enough depth for a monitor arm.',
-            image: `${PHOTO}1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&h=1180&q=80`,
+            image: 'img/cards/masonry-studio-desk.jpg',
             tone: 'Deep setup',
         },
         {
@@ -74,7 +72,7 @@ export class MasonryCardsProductsExample {
             tag: 'Accessory',
             price: '$39',
             text: 'Braided USB-C and HDMI set for desks, hubs and travel kits.',
-            image: `${PHOTO}1518770660439-4636190af475?auto=format&fit=crop&w=900&h=520&q=80`,
+            image: 'img/cards/masonry-wire-set.jpg',
             tone: 'Quick add-on',
         },
         {
@@ -83,7 +81,7 @@ export class MasonryCardsProductsExample {
             tag: 'Lighting',
             price: '$119',
             text: 'Directional task light with a warmer evening mode.',
-            image: `${PHOTO}1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=900&h=940&q=80`,
+            image: 'img/cards/masonry-focus-lamp.jpg',
             tone: 'Desk lighting',
         },
         {
@@ -92,7 +90,7 @@ export class MasonryCardsProductsExample {
             tag: 'Studio',
             price: '$189',
             text: 'Wall-ready soft panels that reduce bounce in call spaces.',
-            image: `${PHOTO}1497366754035-f200968a6e72?auto=format&fit=crop&w=900&h=760&q=80`,
+            image: 'img/cards/masonry-acoustic-panels.jpg',
             tone: 'Room upgrade',
         },
         {
@@ -101,7 +99,7 @@ export class MasonryCardsProductsExample {
             tag: 'Mobile',
             price: '$89',
             text: 'Slim hub for switching between desk mode and a mobile setup.',
-            image: `${PHOTO}1527443154391-507e9dc6c5cc?auto=format&fit=crop&w=900&h=560&q=80`,
+            image: 'img/cards/masonry-travel-dock.jpg',
             tone: 'Bag ready',
         },
     ]

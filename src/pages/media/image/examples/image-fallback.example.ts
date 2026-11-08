@@ -7,17 +7,11 @@ import {MInline} from '@banzamel/mineralui-angular/layout/inline'
     imports: [MImage, MInline],
     template: `
         <m-inline wrap="wrap">
-            <m-image
-                class="app-image-tile"
-                ratio="1:1"
-                rounded
-                bordered
-                fallback="https://picsum.photos/seed/media-fallback/320/320"
-            >
+            <m-image class="app-image-tile" ratio="1:1" rounded bordered fallback="img/media/image-fallback.jpg">
                 <img src="https://example.invalid/missing.jpg" alt="Product photo (fallback)" />
             </m-image>
             <m-image class="app-image-tile" ratio="1:1" rounded bordered skeleton>
-                <img src="https://picsum.photos/seed/media-skeleton/320/320" alt="Product photo" loading="lazy" />
+                <img src="img/media/image-skeleton.jpg" alt="Product photo" loading="lazy" />
             </m-image>
         </m-inline>
     `,

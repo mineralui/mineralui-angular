@@ -11,7 +11,7 @@ import {MText} from '@banzamel/mineralui-angular/typography/text'
     template: `
         <m-masonry [columns]="3">
             <m-masonry-item
-                src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=400&fit=max&q=80"
+                src="img/media/landscapes/mountain-lake.jpg"
                 alt="Mountain lake"
                 interactive
                 imageClickEffect="zoom"
@@ -25,22 +25,14 @@ import {MText} from '@banzamel/mineralui-angular/typography/text'
                     <p mText tone="muted" size="sm">Six places our editors could not stop talking about this week.</p>
                 </m-card-body>
             </m-card>
-            <m-masonry-item
-                src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=400&fit=max&q=80"
-                alt="Forest path"
-                [height]="320"
-            />
+            <m-masonry-item src="img/media/landscapes/forest-path.jpg" alt="Forest path" [height]="320" />
             <m-card padded color="success">
                 <m-card-body>
                     <p mText>“The best trail of the season — go early, the light is unreal.”</p>
                     <p mText tone="muted" size="sm">— Ewa, trail runner</p>
                 </m-card-body>
             </m-card>
-            <m-masonry-item
-                src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=400&fit=max&q=80"
-                alt="Autumn road"
-                imageClickEffect="dim"
-            />
+            <m-masonry-item src="img/media/landscapes/autumn-road.jpg" alt="Autumn road" imageClickEffect="dim" />
         </m-masonry>
     `,
     changeDetection: ChangeDetectionStrategy.OnPush,

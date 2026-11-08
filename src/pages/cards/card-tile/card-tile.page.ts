@@ -125,7 +125,7 @@ const MENU: readonly MCardMenuItem[] = [
 export class CardTilePage {
     protected readonly tokens = CARD_TILE_TOKENS
     protected readonly examples = {links: cardTileLinks, media: cardTileMedia, cardTileTokens}
-    protected readonly cover = 'https://picsum.photos/seed/tile-cover/680/425'
+    protected readonly cover = 'img/cards/tile-cover.jpg'
     protected readonly menu = MENU
     protected readonly paletteIcon = mPaletteIcon
     protected readonly illustration = mOfficeIllustration

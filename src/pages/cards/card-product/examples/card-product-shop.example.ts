@@ -28,7 +28,7 @@ import {MText} from '@banzamel/mineralui-angular/typography/text'
                 currency="USD"
                 [available]="false"
                 color="warning"
-                image="https://picsum.photos/seed/product-keyboard/640/400"
+                image="img/cards/product-keyboard.jpg"
             />
         </div>
         <p mText tone="muted" size="sm">Items in the cart: {{ cart() }} (stepper at {{ quantity() }}).</p>
@@ -43,7 +43,7 @@ import {MText} from '@banzamel/mineralui-angular/typography/text'
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardProductShopExample {
-    protected readonly gallery = [1, 2, 3].map((index) => `https://picsum.photos/seed/product-audio-${index}/640/400`)
+    protected readonly gallery = [1, 2, 3].map((index) => `img/cards/product-audio-${index}.jpg`)
     protected readonly saved = signal(true)
     protected readonly quantity = signal(1)
     protected readonly cart = signal(0)

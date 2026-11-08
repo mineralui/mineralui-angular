@@ -15,26 +15,24 @@ import {booleanControl, selectControl, sliderControl} from '@kit/doc-playground/
 import {DocPreview} from '@kit/doc-preview/doc-preview'
 import {DocPropsTable} from '@kit/doc-props-table/doc-props-table'
 
-const UNSPLASH = 'https://images.unsplash.com/photo-'
-const SIZE = '?auto=format&fit=crop&w=1200&q=80'
 const SHOTS = [
     {
-        src: `${UNSPLASH}1462331940025-496dfbfc7564${SIZE}`,
+        src: 'img/media/showcase-nebula-cloud.jpg',
         title: 'Nebula cloud',
         note: 'Centered hero frame with soft side previews.',
     },
     {
-        src: `${UNSPLASH}1502134249126-9f3755a50d78${SIZE}`,
+        src: 'img/media/showcase-night-sky.jpg',
         title: 'Night sky',
         note: 'Wheel and drag move the active panel.',
     },
     {
-        src: `${UNSPLASH}1500530855697-b586d89ba3ee${SIZE}`,
+        src: 'img/media/showcase-cloud-layer.jpg',
         title: 'Cloud layer',
         note: 'Buttons keep the interaction explicit on desktop.',
     },
     {
-        src: `${UNSPLASH}1504384308090-c894fdcc538d${SIZE}`,
+        src: 'img/media/showcase-star-field.jpg',
         title: 'Star field',
         note: 'Works well for promos, galleries and featured cards.',
     },

@@ -80,8 +80,7 @@ const SOCIALS: readonly MCardBusinessSocial[] = [
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardBusinessPage {
-    protected readonly photo =
-        'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop&crop=face'
+    protected readonly photo = 'img/avatars/anna-kowalska.jpg'
     protected readonly socials = SOCIALS
 
     protected readonly variant = signal<MCardBusinessVariant>('user')

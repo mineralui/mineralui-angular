@@ -12,7 +12,7 @@ import {mChartIcon, mFolderIcon, MIcon} from '@banzamel/mineralui-angular/icons'
                 heading="Card docs"
                 description="Routed with routerLink through the slot."
                 color="info"
-                image="https://picsum.photos/seed/tile-docs/680/425"
+                image="img/cards/tile-docs.jpg"
                 mediaFill
             >
                 <a mCardTileLink routerLink="/docs/card">Open the card docs</a>

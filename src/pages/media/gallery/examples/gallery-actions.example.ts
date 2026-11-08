@@ -5,8 +5,8 @@ import {MGallery, MGalleryItemActions} from '@banzamel/mineralui-angular/media/g
 import type {MGalleryItem} from '@banzamel/mineralui-angular/media/gallery'
 
 const PHOTOS: readonly MGalleryItem[] = ['g', 'h', 'i', 'j'].map((seed, index) => ({
-    src: `https://picsum.photos/seed/${seed}/900/900`,
-    thumbnail: `https://picsum.photos/seed/${seed}/300/300`,
+    src: `img/media/gallery-${seed}.jpg`,
+    thumbnail: `img/media/gallery-${seed}-thumb.jpg`,
     alt: `Logo ${index + 1}`,
 }))
 

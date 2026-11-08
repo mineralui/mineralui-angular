@@ -17,9 +17,6 @@ interface Member {
     readonly avatar: string
 }
 
-const PHOTO = 'https://images.unsplash.com/photo-'
-const FACE = '?w=120&h=120&fit=crop&crop=face'
-
 @Component({
     selector: 'app-data-table-selection',
     imports: [MAvatar, MBadge, MButton, MDataTable, MDataTableCell, MText],
@@ -95,7 +92,7 @@ export class DataTableSelectionExample {
             department: 'Engineering',
             projects: 8,
             status: 'Active',
-            avatar: `${PHOTO}1494790108377-be9c29b29330${FACE}`,
+            avatar: 'img/avatars/anna-kowalska.jpg',
         },
         {
             email: 'carlos.rivera@company.com',
@@ -104,7 +101,7 @@ export class DataTableSelectionExample {
             department: 'Design',
             projects: 5,
             status: 'Active',
-            avatar: `${PHOTO}1472099645785-5658abf4ff4e${FACE}`,
+            avatar: 'img/avatars/piotr-wojcik.jpg',
         },
         {
             email: 'mei.zhang@company.com',
@@ -113,7 +110,7 @@ export class DataTableSelectionExample {
             department: 'Analytics',
             projects: 3,
             status: 'On leave',
-            avatar: `${PHOTO}1534528741775-53994a69daeb${FACE}`,
+            avatar: 'img/avatars/katarzyna-lewandowska.jpg',
         },
         {
             email: 'james.obrien@company.com',
@@ -122,7 +119,7 @@ export class DataTableSelectionExample {
             department: 'Infrastructure',
             projects: 12,
             status: 'Active',
-            avatar: `${PHOTO}1507003211169-0a1dd7228f2d${FACE}`,
+            avatar: 'img/avatars/jan-nowak.jpg',
         },
         {
             email: 'sofia.petrov@company.com',
@@ -131,7 +128,7 @@ export class DataTableSelectionExample {
             department: 'Engineering',
             projects: 2,
             status: 'Probation',
-            avatar: `${PHOTO}1438761681033-6461ffad8d80${FACE}`,
+            avatar: 'img/avatars/ewa-mazur.jpg',
         },
     ]
     protected readonly columns: readonly MDataTableColumn[] = [

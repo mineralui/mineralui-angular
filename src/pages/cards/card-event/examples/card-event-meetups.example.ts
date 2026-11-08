@@ -15,7 +15,7 @@ import {MText} from '@banzamel/mineralui-angular/typography/text'
                 duration="3 h"
                 status="12 seats left"
                 [price]="0"
-                image="https://picsum.photos/seed/event-meetup/640/400"
+                image="img/cards/event-meetup.jpg"
                 (register)="registered.set(true)"
             />
             <m-card-event
@@ -27,7 +27,7 @@ import {MText} from '@banzamel/mineralui-angular/typography/text'
                 status="Sold out"
                 [price]="350"
                 color="news"
-                image="https://picsum.photos/seed/event-workshop/640/400"
+                image="img/cards/event-workshop.jpg"
             />
         </div>
         <p mText tone="muted" size="sm">{{ registered() ? 'Registered for the meetup.' : 'Pick an event.' }}</p>

@@ -48,7 +48,7 @@ const THREAD: readonly MChatMessageData[] = [
         sender: JAN,
         timestamp: Date.now() - 12 * MINUTE,
         content: '',
-        images: ['https://picsum.photos/seed/mineral-board/480/320'],
+        images: ['img/data/chat-board.jpg'],
     },
     {id: 'm3', sender: ME, isOwn: true, status: 'read', timestamp: Date.now() - 5 * MINUTE, content: 'Thanks!'},
 ]

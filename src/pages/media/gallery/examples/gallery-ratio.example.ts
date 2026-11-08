@@ -3,15 +3,15 @@ import {MGallery} from '@banzamel/mineralui-angular/media/gallery'
 import type {MGalleryItem} from '@banzamel/mineralui-angular/media/gallery'
 
 const SHOTS: readonly MGalleryItem[] = [
-    {src: 'https://picsum.photos/seed/ratio-a/800/450', alt: 'Harbour at dawn'},
-    {src: 'https://picsum.photos/seed/ratio-b/800/450', alt: 'Mountain road'},
-    {src: 'https://picsum.photos/seed/ratio-c/800/450', alt: 'City lights'},
+    {src: 'img/media/gallery-ratio-a.jpg', alt: 'Harbour at dawn'},
+    {src: 'img/media/gallery-ratio-b.jpg', alt: 'Mountain road'},
+    {src: 'img/media/gallery-ratio-c.jpg', alt: 'City lights'},
 ]
 
 const MIXED: readonly MGalleryItem[] = [
-    {src: 'https://picsum.photos/seed/ratio-d/600/800', alt: 'Portrait of a lighthouse'},
-    {src: 'https://picsum.photos/seed/ratio-e/800/500', alt: 'Wide beach'},
-    {src: 'https://picsum.photos/seed/ratio-f/600/600', alt: 'Square window'},
+    {src: 'img/media/gallery-ratio-d.jpg', alt: 'Portrait of a lighthouse'},
+    {src: 'img/media/gallery-ratio-e.jpg', alt: 'Wide beach'},
+    {src: 'img/media/gallery-ratio-f.jpg', alt: 'Square window'},
 ]
 
 @Component({

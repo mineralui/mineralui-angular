@@ -10,7 +10,7 @@ import {MImage} from '@banzamel/mineralui-angular/media/image'
             @for (banner of banners; track banner.seed) {
                 <m-carousel-slide>
                     <m-image ratio="21:9" class="app-carousel-hero-image">
-                        <img [src]="'https://picsum.photos/seed/' + banner.seed + '/1200/514'" [alt]="banner.alt" />
+                        <img [src]="'img/media/carousel-' + banner.seed + '.jpg'" [alt]="banner.alt" />
                     </m-image>
                 </m-carousel-slide>
             }

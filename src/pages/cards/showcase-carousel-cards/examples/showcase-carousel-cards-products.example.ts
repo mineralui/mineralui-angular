@@ -7,8 +7,6 @@ import {MShowcaseCarouselItem} from '@banzamel/mineralui-angular/media/showcase-
 import {MHeading} from '@banzamel/mineralui-angular/typography/heading'
 import {MText} from '@banzamel/mineralui-angular/typography/text'
 
-const PHOTO = 'https://images.unsplash.com/photo-'
-
 @Component({
     selector: 'app-showcase-carousel-cards-products',
     imports: [MBadge, MButton, MHeading, MIcon, MShowcaseCarousel, MShowcaseCarouselItem, MText],
@@ -58,7 +56,7 @@ export class ShowcaseCarouselCardsProductsExample {
             title: 'Studio Monitor',
             price: '$349',
             tag: 'Audio',
-            src: `${PHOTO}1498049794561-7780e7231661?auto=format&fit=crop&w=900&q=80`,
+            src: 'img/cards/showcase-studio-monitor.jpg',
             text: 'Balanced sound for editing, streaming and desk setups.',
         },
         {
@@ -66,7 +64,7 @@ export class ShowcaseCarouselCardsProductsExample {
             title: 'Travel Camera',
             price: '$899',
             tag: 'Photo',
-            src: `${PHOTO}1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80`,
+            src: 'img/cards/showcase-travel-camera.jpg',
             text: 'Compact body with sharp glass and quick wireless transfer.',
         },
         {
@@ -74,7 +72,7 @@ export class ShowcaseCarouselCardsProductsExample {
             title: 'Smart Lamp',
             price: '$129',
             tag: 'Home',
-            src: `${PHOTO}1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80`,
+            src: 'img/cards/showcase-smart-lamp.jpg',
             text: 'Warm ambient light with dimming scenes and timer presets.',
         },
     ]

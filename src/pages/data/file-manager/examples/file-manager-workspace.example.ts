@@ -58,12 +58,7 @@ function withChild(nodes: readonly MFileManagerNode[], folderId: string | null, 
         >
             <ng-template mFileManagerPreview let-node>
                 @if (node.label.endsWith('.jpg')) {
-                    <img
-                        width="320"
-                        height="180"
-                        [src]="'https://picsum.photos/seed/' + node.id + '/320/180'"
-                        [alt]="node.label"
-                    />
+                    <img width="320" height="180" [src]="'img/data/file-' + node.id + '.jpg'" [alt]="node.label" />
                 } @else {
                     <span mText tone="muted">No preview for {{ node.label }}</span>
                 }

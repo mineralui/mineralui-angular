@@ -3,8 +3,6 @@ import type {MCardPerson} from '@banzamel/mineralui-angular/cards/card'
 import {MCardCourse} from '@banzamel/mineralui-angular/cards/card-course'
 import {MText} from '@banzamel/mineralui-angular/typography/text'
 
-const FACE = '?w=120&h=120&fit=crop&crop=face'
-
 @Component({
     selector: 'app-card-course-classes',
     imports: [MCardCourse, MText],
@@ -21,7 +19,7 @@ const FACE = '?w=120&h=120&fit=crop&crop=face'
                 [leader]="teacher"
                 [participants]="students"
                 [maxParticipants]="20"
-                image="https://picsum.photos/seed/course-angular/640/400"
+                image="img/cards/course-angular.jpg"
                 (action)="joined.set(true)"
             />
             <m-card-course
@@ -32,7 +30,7 @@ const FACE = '?w=120&h=120&fit=crop&crop=face'
                 duration="2 h"
                 [available]="false"
                 color="info"
-                image="https://picsum.photos/seed/course-forms/640/400"
+                image="img/cards/course-forms.jpg"
             />
         </div>
         <p mText tone="muted" size="sm">{{ joined() ? 'Joined the course.' : 'The second course is full.' }}</p>
@@ -49,11 +47,11 @@ const FACE = '?w=120&h=120&fit=crop&crop=face'
 export class CardCourseClassesExample {
     protected readonly teacher: MCardPerson = {
         name: 'Jan Nowak',
-        avatar: `https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d${FACE}`,
+        avatar: 'img/avatars/jan-nowak.jpg',
     }
     protected readonly students: readonly MCardPerson[] = [
-        {name: 'Anna Kowalska', avatar: `https://images.unsplash.com/photo-1494790108377-be9c29b29330${FACE}`},
-        {name: 'Ewa Mazur', avatar: `https://images.unsplash.com/photo-1438761681033-6461ffad8d80${FACE}`},
+        {name: 'Anna Kowalska', avatar: 'img/avatars/anna-kowalska.jpg'},
+        {name: 'Ewa Mazur', avatar: 'img/avatars/ewa-mazur.jpg'},
         {name: 'Piotr Wojcik'},
         {name: 'Marcin Kowal'},
         {name: 'Tomasz Kaczmarek'},

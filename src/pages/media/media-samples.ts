@@ -1,63 +1,58 @@
-// Sample photos of the media pages (same sources as docs-react). Unsplash free license — no attribution required
-// for UI mockups; picsum.photos for neutral placeholders.
-const UNSPLASH = 'https://images.unsplash.com/photo-'
-const FACE = '?w=120&h=120&fit=crop&crop=face'
+// Sample photos of the media pages (same photos as docs-react), stored in public/img.
 
 export const SAMPLE_PEOPLE = [
     {
         id: 'p1',
         name: 'Anna Kowalska',
         description: 'Lead designer',
-        avatar: `${UNSPLASH}1494790108377-be9c29b29330${FACE}`,
+        avatar: 'img/avatars/anna-kowalska.jpg',
     },
     {
         id: 'p2',
         name: 'Jan Nowak',
         description: 'Engineering manager',
-        avatar: `${UNSPLASH}1507003211169-0a1dd7228f2d${FACE}`,
+        avatar: 'img/avatars/jan-nowak.jpg',
     },
-    {id: 'p3', name: 'Ewa Mazur', description: 'Senior PM', avatar: `${UNSPLASH}1438761681033-6461ffad8d80${FACE}`},
+    {id: 'p3', name: 'Ewa Mazur', description: 'Senior PM', avatar: 'img/avatars/ewa-mazur.jpg'},
     {
         id: 'p4',
         name: 'Piotr Wojcik',
         description: 'Backend lead',
-        avatar: `${UNSPLASH}1472099645785-5658abf4ff4e${FACE}`,
+        avatar: 'img/avatars/piotr-wojcik.jpg',
     },
     {
         id: 'p5',
         name: 'Katarzyna Lewandowska',
         description: 'Frontend',
-        avatar: `${UNSPLASH}1534528741775-53994a69daeb${FACE}`,
+        avatar: 'img/avatars/katarzyna-lewandowska.jpg',
     },
-    {id: 'p6', name: 'Tomasz Kaczmarek', description: 'Infra', avatar: `${UNSPLASH}1633332755192-727a05c4013d${FACE}`},
+    {id: 'p6', name: 'Tomasz Kaczmarek', description: 'Infra', avatar: 'img/avatars/tomasz-kaczmarek.jpg'},
     {
         id: 'p7',
         name: 'Magdalena Zielinska',
         description: 'QA lead',
-        avatar: `${UNSPLASH}1580489944761-15a19d654956${FACE}`,
+        avatar: 'img/avatars/magdalena-zielinska.jpg',
     },
-    {id: 'p8', name: 'Marcin Kowal', description: 'Designer', avatar: `${UNSPLASH}1599566150163-29194dcabd9c${FACE}`},
+    {id: 'p8', name: 'Marcin Kowal', description: 'Designer', avatar: 'img/avatars/marcin-kowal.jpg'},
 ] as const
 
-const WALL = '?w=400&fit=max&q=80'
-
 export const SAMPLE_LANDSCAPES = [
-    {src: `${UNSPLASH}1506744038136-46273834b3fb${WALL}`, alt: 'Mountain lake'},
-    {src: `${UNSPLASH}1469474968028-56623f02e42e${WALL}`, alt: 'Ocean sunset'},
-    {src: `${UNSPLASH}1470071459604-3b5ec3a7fe05${WALL}`, alt: 'Forest path'},
-    {src: `${UNSPLASH}1441974231531-c6227db76b6e${WALL}`, alt: 'Dense woodland'},
-    {src: `${UNSPLASH}1501854140801-50d01698950b${WALL}`, alt: 'Autumn road'},
-    {src: `${UNSPLASH}1475924156734-496f6cac6ec1${WALL}`, alt: 'Misty hills'},
-    {src: `${UNSPLASH}1507525428034-b723cf961d3e${WALL}`, alt: 'Tropical beach'},
-    {src: `${UNSPLASH}1433086966358-54859d0ed716${WALL}`, alt: 'Green valley'},
-    {src: `${UNSPLASH}1482938289607-e9573fc25ebb${WALL}`, alt: 'River canyon'},
-    {src: `${UNSPLASH}1446776811953-b23d57bd21aa${WALL}`, alt: 'Snowy peaks'},
-    {src: `${UNSPLASH}1472214103451-9374bd1c798e${WALL}`, alt: 'Lavender field'},
-    {src: `${UNSPLASH}1500534314209-a25ddb2bd429${WALL}`, alt: 'Calm waters'},
-    {src: `${UNSPLASH}1447752875215-b2761acb3c5d${WALL}`, alt: 'Pine forest'},
-    {src: `${UNSPLASH}1504567961542-e24d9439a724${WALL}`, alt: 'Golden hour'},
-    {src: `${UNSPLASH}1490682143684-14369e18dce8${WALL}`, alt: 'Mountain trail'},
-    {src: `${UNSPLASH}1465146344425-f00d5f5c8f07${WALL}`, alt: 'Wildflower meadow'},
-    {src: `${UNSPLASH}1470252649378-9c29740c9fa8${WALL}`, alt: 'Desert dunes'},
-    {src: `${UNSPLASH}1542202229-7d93c33f5d07${WALL}`, alt: 'Northern lights'},
+    {src: 'img/media/landscapes/mountain-lake.jpg', alt: 'Mountain lake'},
+    {src: 'img/media/landscapes/ocean-sunset.jpg', alt: 'Ocean sunset'},
+    {src: 'img/media/landscapes/forest-path.jpg', alt: 'Forest path'},
+    {src: 'img/media/landscapes/dense-woodland.jpg', alt: 'Dense woodland'},
+    {src: 'img/media/landscapes/autumn-road.jpg', alt: 'Autumn road'},
+    {src: 'img/media/landscapes/misty-hills.jpg', alt: 'Misty hills'},
+    {src: 'img/media/landscapes/tropical-beach.jpg', alt: 'Tropical beach'},
+    {src: 'img/media/landscapes/green-valley.jpg', alt: 'Green valley'},
+    {src: 'img/media/landscapes/river-canyon.jpg', alt: 'River canyon'},
+    {src: 'img/media/landscapes/snowy-peaks.jpg', alt: 'Snowy peaks'},
+    {src: 'img/media/landscapes/lavender-field.jpg', alt: 'Lavender field'},
+    {src: 'img/media/landscapes/calm-waters.jpg', alt: 'Calm waters'},
+    {src: 'img/media/landscapes/pine-forest.jpg', alt: 'Pine forest'},
+    {src: 'img/media/landscapes/golden-hour.jpg', alt: 'Golden hour'},
+    {src: 'img/media/landscapes/mountain-trail.jpg', alt: 'Mountain trail'},
+    {src: 'img/media/landscapes/wildflower-meadow.jpg', alt: 'Wildflower meadow'},
+    {src: 'img/media/landscapes/desert-dunes.jpg', alt: 'Desert dunes'},
+    {src: 'img/media/landscapes/northern-lights.jpg', alt: 'Northern lights'},
 ] as const

@@ -27,17 +27,17 @@ const BACKGROUNDS: readonly MGalleryTileBackground[] = ['none', 'surface', 'chec
 const MIN_WIDTHS = ['none', '8rem', '12rem'] as const
 
 const PHOTOS: readonly MGalleryItem[] = [
-    {src: 'https://picsum.photos/seed/a/900/900', thumbnail: 'https://picsum.photos/seed/a/300/300', alt: 'Image 1'},
+    {src: 'img/media/gallery-a.jpg', thumbnail: 'img/media/gallery-a-thumb.jpg', alt: 'Image 1'},
     {
-        src: 'https://picsum.photos/seed/b/900/900',
-        thumbnail: 'https://picsum.photos/seed/b/300/300',
+        src: 'img/media/gallery-b.jpg',
+        thumbnail: 'img/media/gallery-b-thumb.jpg',
         alt: 'Image 2',
         caption: 'With caption',
     },
-    {src: 'https://picsum.photos/seed/c/900/900', thumbnail: 'https://picsum.photos/seed/c/300/300', alt: 'Image 3'},
-    {src: 'https://picsum.photos/seed/d/900/900', thumbnail: 'https://picsum.photos/seed/d/300/300', alt: 'Image 4'},
-    {src: 'https://picsum.photos/seed/e/900/900', thumbnail: 'https://picsum.photos/seed/e/300/300', alt: 'Image 5'},
-    {src: 'https://picsum.photos/seed/f/900/900', thumbnail: 'https://picsum.photos/seed/f/300/300', alt: 'Image 6'},
+    {src: 'img/media/gallery-c.jpg', thumbnail: 'img/media/gallery-c-thumb.jpg', alt: 'Image 3'},
+    {src: 'img/media/gallery-d.jpg', thumbnail: 'img/media/gallery-d-thumb.jpg', alt: 'Image 4'},
+    {src: 'img/media/gallery-e.jpg', thumbnail: 'img/media/gallery-e-thumb.jpg', alt: 'Image 5'},
+    {src: 'img/media/gallery-f.jpg', thumbnail: 'img/media/gallery-f-thumb.jpg', alt: 'Image 6'},
 ]
 
 @Component({

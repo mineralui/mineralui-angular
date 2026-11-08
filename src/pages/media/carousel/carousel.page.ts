@@ -26,7 +26,7 @@ const PRODUCTS: readonly {
     price: string
 }[] = [
     {
-        image: 'https://picsum.photos/seed/prod1/600/300',
+        image: 'img/media/carousel-headphones.jpg',
         badge: 'New',
         badgeColor: 'success',
         title: 'Wireless Headphones',
@@ -34,7 +34,7 @@ const PRODUCTS: readonly {
         price: '$129',
     },
     {
-        image: 'https://picsum.photos/seed/prod2/600/300',
+        image: 'img/media/carousel-keyboard.jpg',
         badge: 'Sale',
         badgeColor: 'error',
         title: 'Mechanical Keyboard',
@@ -42,7 +42,7 @@ const PRODUCTS: readonly {
         price: '$89',
     },
     {
-        image: 'https://picsum.photos/seed/prod3/600/300',
+        image: 'img/media/carousel-monitor.jpg',
         badge: 'Popular',
         badgeColor: 'warning',
         title: '4K Monitor 27"',
@@ -51,7 +51,7 @@ const PRODUCTS: readonly {
     },
 ]
 const GALLERY = [1, 2, 3].map((index) => ({
-    src: `https://picsum.photos/seed/g${index}/900/520`,
+    src: `img/media/carousel-gallery-${index}.jpg`,
     alt: `Gallery slide ${index}`,
 }))
 const PRESETS = ['cards', 'gallery'] as const

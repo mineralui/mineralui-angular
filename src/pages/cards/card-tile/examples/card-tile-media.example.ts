@@ -14,7 +14,7 @@ import {MBadge} from '@banzamel/mineralui-angular/feedback/badge'
                 heading="Lisbon"
                 description="Five days by the ocean"
                 href="#lisbon"
-                image="https://picsum.photos/seed/tile-lisbon/640/480"
+                image="img/cards/tile-lisbon.jpg"
                 badge="12 photos"
                 ribbon="New"
             />
@@ -25,7 +25,7 @@ import {MBadge} from '@banzamel/mineralui-angular/feedback/badge'
                 description="Old town weekend"
                 color="error"
                 href="#krakow"
-                image="https://picsum.photos/seed/tile-krakow/640/480"
+                image="img/cards/tile-krakow.jpg"
                 [ribbon]="{label: 'Sale', color: 'warning'}"
             >
                 <m-badge mCardTileBadge class="app-card-tile-discount" color="success" rounded>-20%</m-badge>
@@ -36,7 +36,7 @@ import {MBadge} from '@banzamel/mineralui-angular/feedback/badge'
                 heading="Reykjavík"
                 description="Square frame, default variant"
                 color="info"
-                image="https://picsum.photos/seed/tile-reykjavik/480/480"
+                image="img/cards/tile-reykjavik.jpg"
                 [badge]="3"
             />
             <m-card-tile heading="Draft trip" description="No media yet" color="neutral" badge="Soon" />
