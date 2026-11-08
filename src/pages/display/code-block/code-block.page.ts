@@ -92,7 +92,7 @@ const LANGUAGES: readonly Language[] = ['ts', 'js', 'php', 'html', 'css', 'json'
 
             <doc-section
                 title="Printing"
-                description="In print the code always uses the light-theme syntax colours on a light background, also from the dark theme — the dark palette would print pale on white paper. The block prints as a thin frame like every card (see MCard). Angular-only."
+                description='In print the code always uses the light-theme syntax colours on a light background, also from the dark theme — the dark palette would print pale on white paper. The block prints as a thin frame like every card (see MCard). Angular-only. With tone="brand" (or inside a brand surface) the header sits on the brand fill and the code on the fill darkened further, with the dark syntax colours in both themes — every colour at least 4.7 : 1 (in MineralUI for React the light theme keeps its near-white header under white text).'
             />
 
             <doc-section

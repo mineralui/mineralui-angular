@@ -245,8 +245,9 @@ export const BOTTOM_NAV_TOKENS: readonly DocToken[] = [
     {
         name: '--mineral-bottom-nav-text',
         component: 'MBottomNav',
-        default: 'var(--mineral-text-secondary)',
-        description: 'Colour of the inactive items.',
+        default: 'color-mix(in srgb, var(--mineral-text-secondary) 80%, var(--mineral-text))',
+        description:
+            'Colour of the inactive items. The default reaches 4.5 : 1 in both themes (Angular only, ADR 0057).',
     },
     {
         name: '--mineral-bottom-nav-item-active-bg',
@@ -257,8 +258,8 @@ export const BOTTOM_NAV_TOKENS: readonly DocToken[] = [
     {
         name: '--mineral-bottom-nav-item-active-text',
         component: 'MBottomNav',
-        default: 'var(--mineral-primary)',
-        description: 'Colour of the current item.',
+        default: 'color-mix(in srgb, var(--mineral-primary) 60%, var(--mineral-text))',
+        description: 'Colour of the current item. The default reaches 4.5 : 1 in both themes (Angular only, ADR 0057).',
     },
     {
         name: '--mineral-bottom-nav-border',

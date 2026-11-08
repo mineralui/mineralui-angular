@@ -57,7 +57,7 @@ const COLORS: readonly MColor[] = ['primary', 'neutral', 'success', 'error', 'wa
 
             <doc-section
                 title="Slots and states"
-                description="mStart / mEnd take any element — an m-icon, a unit or a short text. loading swaps the end slot for a spinner; clearable shows a clear button while the field has content."
+                description="mStart / mEnd take any element — an m-icon, a unit or a short text. loading swaps the end slot for a spinner; clearable shows a clear button while the field has content. The placeholder mixes the secondary text with the text colour (no opacity), so it reaches 4.5 : 1 on every field variant in both themes and in a brand surface — the same for the select, input group, chat and ghost text hints. MineralUI for React: about 2.3 : 1. Angular only (ADR 0057)."
             >
                 <doc-preview [example]="examples.inputSlots" />
             </doc-section>

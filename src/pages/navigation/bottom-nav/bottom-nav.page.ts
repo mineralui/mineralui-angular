@@ -90,7 +90,7 @@ const INITIAL = ['home', 'alerts', 'none'] as const
 
             <doc-section
                 title="Usage"
-                description='A navigation landmark, not a tablist: a nav with a list of links (href) and buttons, the current one with aria-current="page". Tab moves through the entries.'
+                description='A navigation landmark, not a tablist: a nav with a list of links (href) and buttons, the current one with aria-current="page". Tab moves through the entries. The inactive and current labels mix the secondary text and the primary colour with the text colour, so both reach 4.5 : 1 in the light and the dark theme (MineralUI for React: 3.5 : 1 inactive in the dark theme, 2.5 : 1 current in the light one). Angular only (ADR 0057).'
             >
                 <doc-code-block [code]="usageCode" language="typescript" title="app.ts" />
             </doc-section>
