@@ -4,7 +4,7 @@ Modern Angular UI framework with a sharp admin aesthetic, theming system, and pr
 
 - status: in development, not published yet
 - npm: `@banzamel/mineralui-angular`
-- React edition: `@banzamel/mineralui` (`https://github.com/Banzamel/mineralui-react`)
+- React edition: `@banzamel/mineralui` (`https://github.com/mineralui/mineralui-react`)
 - homepage: `https://mineralui.io`
 
 ## Basic vs Pro
