@@ -357,8 +357,9 @@ export const BUTTON_TOKENS: readonly DocToken[] = [
     {
         name: '--mineral-filled-text',
         component: 'MButton, MCardTile',
-        default: 'rgba(255, 255, 255, 1)',
-        description: 'Text and icon colour of variant="filled" (also the MCardTile ribbon text).',
+        default: 'MButton: the colour’s --mineral-*-contrast (dark: --mineral-text); MCardTile: rgba(255, 255, 255, 1)',
+        description:
+            'Text and icon colour of variant="filled" (also the MCardTile ribbon text). Overrides the readable default for every colour — the contrast with the fill is then yours.',
     },
     {
         name: '--mineral-button-gradient',

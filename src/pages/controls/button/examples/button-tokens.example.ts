@@ -6,25 +6,26 @@ import {MButton} from '@banzamel/mineralui-angular/controls/button'
     imports: [MButton],
     template: `
         <div class="app-button-row">
-            <button mButton color="warning">Default text</button>
-            <button mButton color="light">Default text</button>
+            <button mButton>Default text</button>
+            <button mButton color="success">Default text</button>
             <!-- The token is inherited: set it on a wrapper, a page section or :root. -->
-            <span class="app-button-dark-text">
-                <button mButton color="warning">Dark text</button>
-                <button mButton color="light">Dark text</button>
+            <span class="app-button-brand-text">
+                <button mButton>Custom text</button>
+                <button mButton color="success">Custom text</button>
             </span>
         </div>
     `,
     styles: `
         .app-button-row,
-        .app-button-dark-text {
+        .app-button-brand-text {
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
         }
 
-        .app-button-dark-text {
-            --mineral-filled-text: rgba(15, 23, 42, 1);
+        /* Overrides the readable default of every colour: check the contrast with each fill you use. */
+        .app-button-brand-text {
+            --mineral-filled-text: rgba(254, 243, 199, 1);
         }
     `,
     changeDetection: ChangeDetectionStrategy.OnPush,

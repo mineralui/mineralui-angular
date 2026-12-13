@@ -69,6 +69,11 @@ const COLORS: readonly MColor[] = ['primary', 'success', 'warning', 'error', 'in
                 <doc-preview [example]="examples.inputOtpInvite" />
             </doc-section>
 
+            <doc-section
+                title="Accessibility"
+                description="The cells form a role=group named by the visible label (without one: 'Verification code', mineralui.input.otpGroup); each cell keeps its positional name ('Digit 1 of 6'). ariaLabel names the group — in variant='single' the field — and wins over the label while the label stays visible."
+            />
+
             <doc-section title="API">
                 <doc-props-table api="MInputOTP" />
             </doc-section>

@@ -48,6 +48,11 @@ const MARKS: readonly MSliderMark[] = [
                 <doc-preview [example]="examples.sliderBudget" />
             </doc-section>
 
+            <doc-section
+                title="Accessibility"
+                description="The thumb is named by the visible label. ariaLabel wins over it while the label stays visible — give each of several sliders under one shared label its own name (e.g. ariaLabel='Volume of track 2'); without a label it is the only name."
+            />
+
             <doc-section title="API">
                 <doc-props-table api="MSlider" />
             </doc-section>

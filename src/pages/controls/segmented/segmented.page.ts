@@ -79,6 +79,11 @@ const COLORS: readonly MColor[] = ['primary', 'neutral', 'success', 'error', 'wa
                 description="Tab enters the group on the selected option (or the first enabled one). Arrow keys move and select, wrapping at the ends and mirrored in a right-to-left layout; Home / End jump to the first / last option; Space selects the focused option. A disabled option still takes focus from the arrow keys — its hint shows and is read out — but is not selected: the value stays."
             />
 
+            <doc-section
+                title="Accessibility"
+                description="The options form a WAI-ARIA radiogroup named by the visible label. ariaLabel wins over it while the label stays visible — give each of several groups under one shared label its own name; without a label it is the only name."
+            />
+
             <doc-section title="MSegmented API">
                 <doc-props-table api="MSegmented" />
             </doc-section>

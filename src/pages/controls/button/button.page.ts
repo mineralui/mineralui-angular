@@ -134,11 +134,21 @@ type Hidden = (typeof HIDDEN)[number]
 
             <doc-section
                 title="CSS tokens"
-                description='Opt-in since react-pro 2.9 — unset, the component looks as before. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-filled-text is the text and icon colour of variant="filled" (white when unset) — dark text for light fills such as warning or light.'
+                description='Opt-in since react-pro 2.9 — unset, the component keeps its defaults. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-filled-text is the text and icon colour of variant="filled" for every colour; unset, each colour writes in its readable default (see Accessibility). With the token set, the contrast with the fill is yours.'
             >
                 <doc-preview [example]="examples.buttonTokens" />
                 <doc-tokens-table [tokens]="tokens" />
             </doc-section>
+
+            <doc-section
+                title="Accessibility"
+                description="Filled text reads at least 4.5 : 1 for every color in both themes, at rest, on the gleam and on hover: each color writes in its --mineral-*-contrast color (dark text on warning and light, the text color on dark) and the fill is that color darkened just enough for it — primary, for example, fills with rgb(0, 107, 144) instead of rgb(0, 165, 222). A focused disabled button (focusableWhenDisabled, a disabled anchor) keeps the focus ring at full contrast: only the button itself fades. The focus ring also shows on an active button."
+            />
+
+            <doc-section
+                title="Differences from MineralUI for React"
+                description="React paints white text on the plain palette color (primary 2.82 : 1, white on white for dark in the light theme), fades the focus ring of a disabled button together with it and lets the active ring hide the focus ring. Angular-only: focusableWhenDisabled."
+            />
 
             <doc-section title="API">
                 <doc-props-table api="MButton" />

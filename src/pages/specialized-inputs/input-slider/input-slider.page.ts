@@ -50,6 +50,11 @@ const MARKS = [
                 <doc-preview [example]="examples.inputSliderForm" />
             </doc-section>
 
+            <doc-section
+                title="Accessibility"
+                description="The slider and the text field are named after the visible label ('Opacity', 'Opacity value'). ariaLabel wins over it while the label stays visible — e.g. several sliders under one shared label; without either the name is 'Slider value'."
+            />
+
             <doc-section title="API">
                 <doc-props-table api="MInputSlider" />
             </doc-section>

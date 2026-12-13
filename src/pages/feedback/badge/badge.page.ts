@@ -49,7 +49,7 @@ const VARIANTS: readonly MTagVariant[] = ['solid', 'outlined', 'dot']
 
             <doc-section
                 title="MTag playground"
-                description="Toggle inputs to preview outlined, rounded and closable tags."
+                description="Toggle inputs to preview outlined, rounded and closable tags. The solid and outlined text mixes the palette colour with the text colour like MBadge — at least 4.7 : 1 in both themes (React: the plain palette colour, 2.0–4.4 : 1)."
             >
                 <doc-playground [controls]="tagControls" [code]="tagCode()">
                     <m-tag

@@ -94,6 +94,11 @@ const COLORS: readonly MColor[] = ['primary', 'neutral', 'success', 'error', 'wa
                 <doc-preview [example]="examples.inputCopyable" />
             </doc-section>
 
+            <doc-section
+                title="Accessibility"
+                description="The native field is named by its visible label (label for). ariaLabel wins over it while the label stays visible — give each of several fields under one shared label its own name (e.g. ariaLabel='Email of guest 2'); without a label it is the only name. The same holds for every field built on MInput (MInputEmail, MDatePicker, …). Helper and error texts are linked with aria-describedby; an error sets aria-invalid."
+            />
+
             <doc-section title="API">
                 <doc-props-table api="MInput" />
             </doc-section>

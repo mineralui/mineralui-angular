@@ -46,6 +46,11 @@ const SIZES: readonly MSize[] = ['xs', 'sm', 'md', 'lg', 'xl']
                 <doc-preview [example]="examples.inputExpDateForm" />
             </doc-section>
 
+            <doc-section
+                title="Accessibility"
+                description="The month and year list buttons sit in a role=group named by the visible label (without one: 'Expiration date', mineralui.common.expirationDate). ariaLabel wins over the label while the label stays visible — e.g. several cards under one shared label."
+            />
+
             <doc-section title="API">
                 <doc-props-table api="MInputExpDate" />
             </doc-section>
