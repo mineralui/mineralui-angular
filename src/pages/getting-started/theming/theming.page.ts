@@ -5,7 +5,9 @@ import {RouterLink} from '@angular/router'
 import {MI18nService, MTranslatePipe} from '@banzamel/mineralui-angular/i18n'
 import {MIcon, mDownloadIcon} from '@banzamel/mineralui-angular/icons'
 import {getMThemeInitScript} from '@banzamel/mineralui-angular/theme'
+import cardContrast from '@generated/examples/getting-started/theming/card-contrast'
 import themeMode from '@generated/examples/getting-started/theming/theme-mode'
+import themeModes from '@generated/examples/getting-started/theming/theme-modes'
 import themeScope from '@generated/examples/getting-started/theming/theme-scope'
 import * as snippets from '@generated/snippets/getting-started/theming'
 import {CodeBlock} from '@kit/code-block/code-block'
@@ -64,6 +66,11 @@ const THEME_TYPES: readonly {readonly name: string; readonly type: string; reado
         type: "'primary' | 'neutral' | 'success' | 'error' | 'warning' | 'info' | 'light' | 'dark' | 'news'",
         description: 'Semantic palette used by components.',
     },
+    {
+        name: 'MThemeTokens',
+        type: "Omit<MTheme, 'modes'>",
+        description: 'Token overrides of one mode, the values of MTheme.modes.light / .dark.',
+    },
     {name: 'MSize', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'", description: 'Shared component size scale.'},
     {
         name: 'MUtilityScale',
@@ -107,7 +114,7 @@ const TOUCH_TARGETS_CONFIG = `export const appConfig: ApplicationConfig = {
 })
 export class ThemingPage {
     protected readonly snippets = snippets
-    protected readonly examples = {themeMode, themeScope}
+    protected readonly examples = {cardContrast, themeMode, themeModes, themeScope}
     protected readonly download = mDownloadIcon
     private readonly i18n = inject(MI18nService)
     protected readonly tokenColumns: readonly MDataTableColumn[] = [

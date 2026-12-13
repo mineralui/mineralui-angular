@@ -105,6 +105,19 @@
     </doc-section>
 
     <doc-section
+        title="Per-mode overrides"
+        description="A colour picked for the light page is often too dark on the dark one. MTheme.modes holds overrides for one resolved mode, merged over the base overrides while that mode is active and swapped on every mode switch — in provideMineralUI({theme}), MThemeService.setTheme() and [mTheme]. Without modes nothing changes. The key is modes because dark already names the --mineral-dark token. Angular only."
+    >
+        <doc-preview [example]="examples.themeModes" />
+        <p mText tone="muted" size="sm">
+            On prerendered pages pass the same theme to <code mCode>getMThemeInitScript(&#123;theme&#125;)</code>: the
+            script then applies the overrides of the stored mode before the first paint (without
+            <code mCode>modes</code> it adds nothing).
+        </p>
+        <doc-props-table api="MThemeModes" />
+    </doc-section>
+
+    <doc-section
         title="Printing"
         description="Paper is white, so in @media print styles.css switches the tokens to the light palette in every theme and every [mTheme] scope: dark text and borders, white surfaces and page, no shadows and no gleam; native controls print with color-scheme light. Backgrounds print only when the reader enables them in the print dialog — set print-color-adjust: exact on elements whose colour carries meaning. Token overrides from provideMineralUI({theme}) or [mTheme] are inline styles and also apply in print. MDataTable, MCard and MCodeBlock add print rules of their own (see their pages); app CSS outside the mineral layer overrides all of it. Angular-only."
     />
@@ -133,6 +146,13 @@
             sets the same property wins over the token. Each component page lists its own tokens and what they do not
             reach.
         </p>
+    </doc-section>
+
+    <doc-section
+        title="Higher-contrast cards"
+        description="The default card border and the light page under a white card stay below 3 : 1 (as in MineralUI for React). Where cards must stand out (WCAG 1.4.11), raise --mineral-card-border (and flatten --mineral-card-bg) on a wrapper or :root — field borders keep --mineral-border. Interactive cards keep their hover border colour."
+    >
+        <doc-preview [example]="examples.cardContrast" />
     </doc-section>
 
     <doc-section

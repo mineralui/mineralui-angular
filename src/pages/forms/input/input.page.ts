@@ -6,12 +6,15 @@ import type {MColor, MSize} from '@banzamel/mineralui-angular/theme'
 import inputCombobox from '@generated/examples/forms/input/input-combobox'
 import inputCopyable from '@generated/examples/forms/input/input-copyable'
 import inputForm from '@generated/examples/forms/input/input-form'
+import inputPlaceholder from '@generated/examples/forms/input/input-placeholder'
 import inputSlots from '@generated/examples/forms/input/input-slots'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, selectControl, sliderControl} from '@kit/doc-playground/playground-controls'
 import {DocPreview} from '@kit/doc-preview/doc-preview'
 import {DocPropsTable} from '@kit/doc-props-table/doc-props-table'
+import {FIELD_TOKENS} from '@kit/doc-tokens-table/component-tokens'
+import {DocTokensTable} from '@kit/doc-tokens-table/doc-tokens-table'
 
 const VARIANTS: readonly MInputVariant[] = ['outlined', 'filled', 'underlined']
 const SIZES: readonly MSize[] = ['xs', 'sm', 'md', 'lg', 'xl']
@@ -19,7 +22,7 @@ const COLORS: readonly MColor[] = ['primary', 'neutral', 'success', 'error', 'wa
 
 @Component({
     selector: 'doc-input-page',
-    imports: [DocArticle, DocSection, DocPlayground, DocPreview, DocPropsTable, MIcon, MInput],
+    imports: [DocArticle, DocSection, DocPlayground, DocPreview, DocPropsTable, DocTokensTable, MIcon, MInput],
     template: `
         <doc-article
             title="MInput"
@@ -63,6 +66,14 @@ const COLORS: readonly MColor[] = ['primary', 'neutral', 'success', 'error', 'wa
             </doc-section>
 
             <doc-section
+                title="Placeholder colour"
+                description="--mineral-field-placeholder replaces the placeholder colour of every field — also the empty select and expiry-date trigger, the input group, the chat input and the ghost text hint. Unset, nothing changes. Angular only."
+            >
+                <doc-preview [example]="examples.inputPlaceholder" />
+                <doc-tokens-table [tokens]="fieldTokens" />
+            </doc-section>
+
+            <doc-section
                 title="Forms and validation"
                 description="MInput is a ControlValueAccessor. The control's first error shows by itself once the field is touched or the form submitted; Validators.required marks the field required. errorMessages replaces a message per error key, MValidators adds the MineralUI rules."
             >
@@ -91,7 +102,8 @@ const COLORS: readonly MColor[] = ['primary', 'neutral', 'success', 'error', 'wa
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InputPage {
-    protected readonly examples = {inputCombobox, inputCopyable, inputForm, inputSlots}
+    protected readonly examples = {inputCombobox, inputCopyable, inputForm, inputPlaceholder, inputSlots}
+    protected readonly fieldTokens = FIELD_TOKENS
     protected readonly searchIcon = mSearchIcon
     protected readonly mailIcon = mMailIcon
 

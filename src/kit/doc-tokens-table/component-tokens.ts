@@ -336,8 +336,20 @@ export const BADGE_TOKENS: readonly DocToken[] = [
     {
         name: '--mineral-badge-text-{primary, neutral, success, error, warning, info, light, dark, news}',
         component: 'MBadge',
-        default: 'var(--mineral-primary-dark)',
+        default:
+            'var(--mineral-primary-dark); warning: color-mix(in srgb, var(--mineral-warning) 50%, var(--mineral-text)) — at least 4.9 : 1 in both themes (Angular first; React has no warning fallback)',
         description: 'Text colour of the badges in that color, one token per MColor. Ignored in the brand scope.',
+    },
+]
+
+export const FIELD_TOKENS: readonly DocToken[] = [
+    {
+        name: '--mineral-field-placeholder',
+        component: 'MInput and the text fields, MSelect, MInputExpDate, MInputGroup, MChat, [mGhostText]',
+        default:
+            'color-mix(in srgb, var(--mineral-text-secondary) 65%, var(--mineral-text)); MInputGroup: the field colour 40% with the text; MChat: the muted text 65% with the text',
+        description:
+            'Placeholder colour of the fields, also the empty select and expiry-date trigger and the ghost text hint. Angular only; with your own colour, checking 4.5 : 1 against the field fill is up to you.',
     },
 ]
 
@@ -395,6 +407,7 @@ export const COMPONENT_TOKENS: readonly DocToken[] = [
     ...TABLE_TOKENS,
     ...CONTAINER_TOKENS,
     ...BADGE_TOKENS,
+    ...FIELD_TOKENS,
     ...BUTTON_TOKENS,
     ...HERO_TOKENS,
     ...FLOATING_PANEL_TOKENS,
