@@ -13,6 +13,7 @@ import type {MPopoverPlacement} from '@banzamel/mineralui-angular/primitives/pop
 import {MCode} from '@banzamel/mineralui-angular/typography/code'
 import {MList, MListItem} from '@banzamel/mineralui-angular/typography/list'
 import dropdownCloseOnCancel from '@generated/examples/overlays/dropdown-menu/dropdown-close-on-cancel'
+import dropdownContextMenu from '@generated/examples/overlays/dropdown-menu/dropdown-context-menu'
 import dropdownCheckable from '@generated/examples/overlays/dropdown-menu/dropdown-checkable'
 import dropdownIsolated from '@generated/examples/overlays/dropdown-menu/dropdown-isolated'
 import dropdownLong from '@generated/examples/overlays/dropdown-menu/dropdown-long'
@@ -98,6 +99,13 @@ const PLACEMENTS: readonly MPopoverPlacement[] = ['bottom-start', 'bottom-end', 
             </doc-section>
 
             <doc-section
+                title="Context menu"
+                description="[mContextMenu]='menu' on any element opens the same m-dropdown-menu as its context menu: at the pointer on a right click (a long press on a touch screen fires the same event), below the element with the Menu key or Shift+F10 while focus is on it or inside it. Focus moves to the first item; Escape returns it to the element that had it, a click anywhere else closes the menu. Shift+right click, text fields (input, textarea, contenteditable) and links keep the browser's own menu. mContextMenuData travels with the opening: (contextMenuOpened) gets it typed together with the event, and menu.contextData() holds it for the items. One menu serves many elements, and can keep a [mPopoverTrigger] button too. mContextMenuLabel names the menu (default: the element). Angular-only."
+            >
+                <doc-preview [example]="examples.dropdownContextMenu" />
+            </doc-section>
+
+            <doc-section
                 title="Inside a clickable card"
                 description="isolateClick keeps item clicks from reaching a clickable parent; stop the trigger's own click with $event.stopPropagation()."
             >
@@ -135,6 +143,14 @@ const PLACEMENTS: readonly MPopoverPlacement[] = ['bottom-start', 'bottom-end', 
                     <li mListItem>
                         The trigger gets <code mCode>aria-haspopup="menu"</code>, <code mCode>aria-expanded</code> and
                         names the menu (<code mCode>aria-labelledby</code>).
+                    </li>
+                    <li mListItem>
+                        Context menu (<code mCode>[mContextMenu]</code>): the menu is named by the element it opened
+                        from (<code mCode>aria-labelledby</code>, or <code mCode>mContextMenuLabel</code>). The element
+                        gets <code mCode>aria-haspopup="menu"</code> only when its role allows the attribute (a button,
+                        a grid cell, a tree item…) and never <code mCode>aria-expanded</code> — a context menu is not a
+                        menu button. Make the element focusable so the Menu key and Shift+F10 reach it, and mention the
+                        menu in its description when nothing else hints at it.
                     </li>
                     <li mListItem>
                         Submenus (WAI-ARIA APG menu): the item has <code mCode>aria-haspopup="menu"</code> and
@@ -186,7 +202,8 @@ const PLACEMENTS: readonly MPopoverPlacement[] = ['bottom-start', 'bottom-end', 
                     </li>
                     <li mListItem>
                         Angular only: submenus, the <code mCode>[mEnd]</code> value slot and items that open a
-                        confirmation without closing the menu, and <code mCode>closeOnCancel</code>.
+                        confirmation without closing the menu, <code mCode>closeOnCancel</code> and the context menu
+                        (<code mCode>[mContextMenu]</code>).
                     </li>
                     <li mListItem>
                         Disabled items are reached by the arrows (WAI-ARIA APG); React skips them, so a screen reader
@@ -197,6 +214,10 @@ const PLACEMENTS: readonly MPopoverPlacement[] = ['bottom-start', 'bottom-end', 
 
             <doc-section title="MDropdownMenu API">
                 <doc-props-table api="MDropdownMenu" />
+            </doc-section>
+
+            <doc-section title="MContextMenu API">
+                <doc-props-table api="MContextMenu" />
             </doc-section>
 
             <doc-section title="Items, groups and dividers">
@@ -212,6 +233,7 @@ export class DropdownMenuPage {
     protected readonly examples = {
         dropdownCheckable,
         dropdownCloseOnCancel,
+        dropdownContextMenu,
         dropdownIsolated,
         dropdownLong,
         dropdownSubmenu,

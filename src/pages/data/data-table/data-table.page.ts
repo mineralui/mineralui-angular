@@ -6,6 +6,7 @@ import {MBadge} from '@banzamel/mineralui-angular/feedback/badge'
 import dataTableActivate from '@generated/examples/data/data-table/data-table-activate'
 import dataTableCard from '@generated/examples/data/data-table/data-table-card'
 import dataTableCards from '@generated/examples/data/data-table/data-table-cards'
+import dataTableContextMenu from '@generated/examples/data/data-table/data-table-context-menu'
 import dataTableDetail from '@generated/examples/data/data-table/data-table-detail'
 import dataTableMultiSort from '@generated/examples/data/data-table/data-table-multi-sort'
 import dataTableHints from '@generated/examples/data/data-table/data-table-hints'
@@ -120,6 +121,13 @@ const USERS: readonly User[] = [
             </doc-section>
 
             <doc-section
+                title="Row context menu"
+                description="rowContextMenu takes an m-dropdown-menu and opens it as the context menu of every row (and row card) through [mContextMenu]: at the pointer on a right click or a long press, below the row with the Menu key or Shift+F10 while focus is in the row (rowClick='activate' makes the rows focusable). (rowContextMenuOpened) gives the row and the event; the menu's contextData() holds the row too. Links and text fields in the cells, and Shift+right click, keep the browser's menu. Angular-only."
+            >
+                <doc-preview [example]="examples.contextMenu" />
+            </doc-section>
+
+            <doc-section
                 title="Row groups"
                 description="groupBy (a field, or a function of the row) puts a header row above each run of consecutive rows sharing a key on the current page — a tbody per group headed by a th scope='rowgroup' spanning every column. The header shows the key, or a ng-template mRowGroup (let-group is the key, rows and count the group's rows on the page). With [data] the rows are sorted by the group first — ascending, or in the direction of a sort key on the grouped field — then by [(sort)] within each group; with [source] the server's order stays. Selection, details and row activation work per row; the arrows skip the group headers."
             >
@@ -194,7 +202,7 @@ const USERS: readonly User[] = [
 
             <doc-section
                 title="Differences from MineralUI for React"
-                description="Columns have no render function — cells are ng-template mCell. filterable (search field) is searchable, filterPlaceholder is searchPlaceholder, a column's filterable: false is searchable: false; the filter and sort popovers show when filterKeys / sortKeys are given. useMTable + manual* flags become [source] (injectMDataSource): all server-side or all in memory. The sort is a list of MSort {key, direction} keys (React: one {key, dir} or null). The search is applied after a short pause (at once on Enter). New: label, rowHeader, the mixed header checkbox, externalMDataSource, expandable rows, Shift range selection, rowClick, data-key, maxHeight, a header that stays visible while the page scrolls, multi-key sort (Shift+click), rowClick='activate' with (rowActivate), rowClass, bordered, pageSizeOptions and paginationRange, groupBy with mRowGroup, cardsBelow with mRowCard, toolbarCollapseBelow, a column hint and sortFirst. The toolbar is the public MDataToolbar."
+                description="Columns have no render function — cells are ng-template mCell. filterable (search field) is searchable, filterPlaceholder is searchPlaceholder, a column's filterable: false is searchable: false; the filter and sort popovers show when filterKeys / sortKeys are given. useMTable + manual* flags become [source] (injectMDataSource): all server-side or all in memory. The sort is a list of MSort {key, direction} keys (React: one {key, dir} or null). The search is applied after a short pause (at once on Enter). New: label, rowHeader, the mixed header checkbox, externalMDataSource, expandable rows, Shift range selection, rowClick, data-key, maxHeight, a header that stays visible while the page scrolls, multi-key sort (Shift+click), rowClick='activate' with (rowActivate), rowClass, bordered, pageSizeOptions and paginationRange, groupBy with mRowGroup, cardsBelow with mRowCard, rowContextMenu, toolbarCollapseBelow, a column hint and sortFirst. The toolbar is the public MDataToolbar."
             />
 
             <doc-section
@@ -235,6 +243,7 @@ export class DataTablePage {
         multiSort: dataTableMultiSort,
         hints: dataTableHints,
         activate: dataTableActivate,
+        contextMenu: dataTableContextMenu,
         card: dataTableCard,
         groups: dataTableGroups,
         cards: dataTableCards,
