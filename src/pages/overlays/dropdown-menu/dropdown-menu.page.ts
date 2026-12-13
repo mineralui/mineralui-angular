@@ -14,6 +14,7 @@ import {MCode} from '@banzamel/mineralui-angular/typography/code'
 import {MList, MListItem} from '@banzamel/mineralui-angular/typography/list'
 import dropdownCloseOnCancel from '@generated/examples/overlays/dropdown-menu/dropdown-close-on-cancel'
 import dropdownContextMenu from '@generated/examples/overlays/dropdown-menu/dropdown-context-menu'
+import dropdownContextMenuCustom from '@generated/examples/overlays/dropdown-menu/dropdown-context-menu-custom'
 import dropdownCheckable from '@generated/examples/overlays/dropdown-menu/dropdown-checkable'
 import dropdownIsolated from '@generated/examples/overlays/dropdown-menu/dropdown-isolated'
 import dropdownLong from '@generated/examples/overlays/dropdown-menu/dropdown-long'
@@ -100,9 +101,16 @@ const PLACEMENTS: readonly MPopoverPlacement[] = ['bottom-start', 'bottom-end', 
 
             <doc-section
                 title="Context menu"
-                description="[mContextMenu]='menu' on any element opens the same m-dropdown-menu as its context menu: at the pointer on a right click (a long press on a touch screen fires the same event), below the element with the Menu key or Shift+F10 while focus is on it or inside it. Focus moves to the first item; Escape returns it to the element that had it, a click anywhere else closes the menu. Shift+right click, text fields (input, textarea, contenteditable) and links keep the browser's own menu. mContextMenuData travels with the opening: (contextMenuOpened) gets it typed together with the event, and menu.contextData() holds it for the items. One menu serves many elements, and can keep a [mPopoverTrigger] button too. mContextMenuLabel names the menu (default: the element). Angular-only."
+                description="[mContextMenu]='menu' on any element opens the same m-dropdown-menu as its context menu: at the pointer on a right click (its top-left corner there, whatever placement says) (a long press on a touch screen fires the same event), below the element with the Menu key or Shift+F10 while focus is on it or inside it. Focus moves to the first item; Escape returns it to the element that had it, a click anywhere else closes the menu. Shift+right click, text fields (input, textarea, contenteditable) and links keep the browser's own menu. mContextMenuData travels with the opening: (contextMenuOpened) gets it typed together with the event, and menu.contextData() holds it for the items. One menu serves many elements, and can keep a [mPopoverTrigger] button too. mContextMenuLabel names the menu (default: the element). Angular-only."
             >
                 <doc-preview [example]="examples.dropdownContextMenu" />
+            </doc-section>
+
+            <doc-section
+                title="Context menu from your own event"
+                description="menu.openAsContextMenu(opening) opens the menu at a point of an element from any event — here only a mouse right click, while a long press on a touch screen keeps the browser's behaviour and the More button serves the keyboard and touch. opening.point is in pixels from the top-left corner of opening.anchor (clientX − rect.left, clientY − rect.top); label or labelledBy name the menu, data becomes menu.contextData(), restoreFocus returns focus to the anchor on close (pass whether it had focus). At a point the menu ignores placement: its top-left corner goes to the point and it flips to the left of it and above it when there is no room, like a native context menu; the next opening from a trigger uses placement again. [mContextMenu] calls the same method. Angular-only."
+            >
+                <doc-preview [example]="examples.dropdownContextMenuCustom" />
             </doc-section>
 
             <doc-section
@@ -220,6 +228,13 @@ const PLACEMENTS: readonly MPopoverPlacement[] = ['bottom-start', 'bottom-end', 
                 <doc-props-table api="MContextMenu" />
             </doc-section>
 
+            <doc-section
+                title="openAsContextMenu() argument"
+                description="menu.openAsContextMenu(opening: MDropdownMenuContextOpening): void — opens the menu at a point of an element; an open menu moves there. A submenu ignores the call."
+            >
+                <doc-props-table api="MDropdownMenuContextOpening" />
+            </doc-section>
+
             <doc-section title="Items, groups and dividers">
                 <doc-props-table api="MDropdownItem" />
                 <doc-props-table api="MDropdownGroup" />
@@ -234,6 +249,7 @@ export class DropdownMenuPage {
         dropdownCheckable,
         dropdownCloseOnCancel,
         dropdownContextMenu,
+        dropdownContextMenuCustom,
         dropdownIsolated,
         dropdownLong,
         dropdownSubmenu,
