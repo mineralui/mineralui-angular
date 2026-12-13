@@ -383,6 +383,29 @@ export const HERO_TOKENS: readonly DocToken[] = [
     },
 ]
 
+export const MODAL_TOKENS: readonly DocToken[] = [
+    {
+        name: '--mineral-modal-width-{sm, md, lg, xl}',
+        component: 'MModal',
+        default: '420px, 560px, 760px, 960px',
+        description: 'Maximum width of the panel for each size preset. Angular only (React has fixed widths).',
+    },
+    {
+        name: '--mineral-modal-shell-max',
+        component: 'MModal',
+        default: '960px',
+        description:
+            'Maximum width of the frame around the panel — raise it together with a wider preset. With fluid the frame takes at least the fluid xl cap. Angular only.',
+    },
+    {
+        name: '--mineral-modal-fluid-max-{md, lg, xl}',
+        component: 'MModal',
+        default: '720px, 1200px, 1440px',
+        description:
+            'With fluid: the width each preset grows to above 1280 px (lg: its preset width + 70 % of the viewport past 1280 px, md 25 %, xl 75 %). Angular only.',
+    },
+]
+
 export const FLOATING_PANEL_TOKENS: readonly DocToken[] = [
     {
         name: '--mineral-floating-panel-z',
@@ -410,5 +433,6 @@ export const COMPONENT_TOKENS: readonly DocToken[] = [
     ...FIELD_TOKENS,
     ...BUTTON_TOKENS,
     ...HERO_TOKENS,
+    ...MODAL_TOKENS,
     ...FLOATING_PANEL_TOKENS,
 ]

@@ -6,6 +6,7 @@ import type {MModalSize} from '@banzamel/mineralui-angular/overlays/modal'
 import {MCode} from '@banzamel/mineralui-angular/typography/code'
 import {MList, MListItem} from '@banzamel/mineralui-angular/typography/list'
 import {MText} from '@banzamel/mineralui-angular/typography/text'
+import modalFluid from '@generated/examples/overlays/modal/modal-fluid'
 import modalForm from '@generated/examples/overlays/modal/modal-form'
 import modalPhone from '@generated/examples/overlays/modal/modal-phone'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
@@ -13,6 +14,8 @@ import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, selectControl} from '@kit/doc-playground/playground-controls'
 import {DocPreview} from '@kit/doc-preview/doc-preview'
 import {DocPropsTable} from '@kit/doc-props-table/doc-props-table'
+import {MODAL_TOKENS} from '@kit/doc-tokens-table/component-tokens'
+import {DocTokensTable} from '@kit/doc-tokens-table/doc-tokens-table'
 
 const SIZES: readonly MModalSize[] = ['sm', 'md', 'lg', 'xl']
 
@@ -24,6 +27,7 @@ const SIZES: readonly MModalSize[] = ['sm', 'md', 'lg', 'xl']
         DocPlayground,
         DocPreview,
         DocPropsTable,
+        DocTokensTable,
         MButton,
         MCode,
         MList,
@@ -49,6 +53,7 @@ const SIZES: readonly MModalSize[] = ['sm', 'md', 'lg', 'xl']
                         "
                         ariaLabel="Release checklist"
                         [size]="size()"
+                        [fluid]="fluid()"
                         [closeOnBackdrop]="closeOnBackdrop()"
                         [closeOnEscape]="closeOnEscape()"
                     >
@@ -76,6 +81,20 @@ const SIZES: readonly MModalSize[] = ['sm', 'md', 'lg', 'xl']
                 description="fullscreenBelow='md' fills the viewport at 768 px and below: no margins, the header and footer stay in place and the body scrolls (pure CSS, right on a prerendered page). mModalFooter='actions' aligns the actions to the end; at 640 px and below they take the full width and stack with the last one — the primary action — on top. Without these inputs the modal looks as in MineralUI for React."
             >
                 <doc-preview [example]="examples.modalPhone" />
+            </doc-section>
+
+            <doc-section
+                title="Wide screens"
+                description="fluid lets the md, lg and xl presets grow with the viewport above 1280 px — lg up to 1200 px, xl up to 1440 px, md up to 720 px — so two-column details are not squeezed on a large monitor. At 1280 px and below, and without fluid, the presets keep their widths. Open both modals on a wide screen to compare."
+            >
+                <doc-preview [example]="examples.modalFluid" />
+            </doc-section>
+
+            <doc-section
+                title="CSS tokens"
+                description="Angular only — unset, the modal looks as before. The preset widths, the frame and the fluid caps are custom properties: set them on :root or on any ancestor of the modal (they inherit into the top layer)."
+            >
+                <doc-tokens-table [tokens]="tokens" />
             </doc-section>
 
             <doc-section title="Behaviour">
@@ -119,8 +138,8 @@ const SIZES: readonly MModalSize[] = ['sm', 'md', 'lg', 'xl']
                         The body and footer have the same horizontal padding as the header (React: a smaller one).
                     </li>
                     <li mListItem>
-                        Angular only: <code mCode>fullscreenBelow</code> and the <code mCode>actions</code> footer
-                        layout (<code mCode>mModalFooter="actions"</code>).
+                        Angular only: <code mCode>fullscreenBelow</code>, <code mCode>fluid</code>, the width tokens and
+                        the <code mCode>actions</code> footer layout (<code mCode>mModalFooter="actions"</code>).
                     </li>
                 </ul>
             </doc-section>
@@ -134,13 +153,15 @@ const SIZES: readonly MModalSize[] = ['sm', 'md', 'lg', 'xl']
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ModalPage {
-    protected readonly examples = {modalForm, modalPhone}
+    protected readonly examples = {modalFluid, modalForm, modalPhone}
+    protected readonly tokens = MODAL_TOKENS
 
     protected readonly open = signal(false)
     protected readonly size = signal<MModalSize>('md')
     protected readonly withHeading = signal(true)
     protected readonly withDescription = signal(true)
     protected readonly withFooter = signal(true)
+    protected readonly fluid = signal(false)
     protected readonly closeOnBackdrop = signal(true)
     protected readonly closeOnEscape = signal(true)
     protected readonly controls = [
@@ -148,6 +169,7 @@ export class ModalPage {
         booleanControl('heading', this.withHeading),
         booleanControl('description', this.withDescription),
         booleanControl('footer', this.withFooter),
+        booleanControl('fluid', this.fluid),
         booleanControl('closeOnBackdrop', this.closeOnBackdrop),
         booleanControl('closeOnEscape', this.closeOnEscape),
     ]
@@ -158,6 +180,7 @@ export class ModalPage {
             this.withHeading() ? 'heading="Release checklist"' : 'ariaLabel="Release checklist"',
             this.withDescription() && 'description="Confirm the visual pass before publishing."',
             this.size() !== 'md' && `size="${this.size()}"`,
+            this.fluid() && 'fluid',
             !this.closeOnBackdrop() && '[closeOnBackdrop]="false"',
             !this.closeOnEscape() && '[closeOnEscape]="false"',
         ].filter((attr) => attr !== false)

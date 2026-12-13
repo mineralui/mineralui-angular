@@ -2,11 +2,13 @@ import {ChangeDetectionStrategy, Component, computed, signal} from '@angular/cor
 import {MFileManager} from '@banzamel/mineralui-angular/data/file-manager'
 import type {
     MFileManagerNode,
+    MFileManagerPreviewPosition,
     MFileManagerSelectionMode,
     MFileManagerView,
 } from '@banzamel/mineralui-angular/data/file-manager'
 import {MStack} from '@banzamel/mineralui-angular/layout/stack'
 import fileManagerMultiple from '@generated/examples/data/file-manager/file-manager-multiple'
+import fileManagerThumbnails from '@generated/examples/data/file-manager/file-manager-thumbnails'
 import fileManagerWorkspace from '@generated/examples/data/file-manager/file-manager-workspace'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocProNotice} from '@kit/doc-pro-notice/doc-pro-notice'
@@ -17,6 +19,7 @@ import {DocPropsTable} from '@kit/doc-props-table/doc-props-table'
 
 const VIEWS: readonly MFileManagerView[] = ['list', 'grid']
 const SELECTION_MODES: readonly MFileManagerSelectionMode[] = ['single', 'multiple']
+const PREVIEW_POSITIONS: readonly MFileManagerPreviewPosition[] = ['auto', 'below', 'side']
 
 const FILES: readonly MFileManagerNode[] = [
     {
@@ -25,7 +28,13 @@ const FILES: readonly MFileManagerNode[] = [
         kind: 'folder',
         children: [
             {id: 'brief', label: 'campaign-brief.pdf', size: 482_000, modifiedAt: '2026-09-18T09:30:00Z'},
-            {id: 'moodboard', label: 'moodboard.png', size: 2_410_000, description: 'Selected references'},
+            {
+                id: 'moodboard',
+                label: 'moodboard.png',
+                size: 2_410_000,
+                description: 'Selected references',
+                thumbnail: 'img/cards/tile-cover.jpg',
+            },
             {
                 id: 'contracts',
                 label: 'Contracts',
@@ -61,6 +70,8 @@ const FILES: readonly MFileManagerNode[] = [
                         [actions]="actions()"
                         [draggable]="draggable()"
                         [selectionMode]="selectionMode()"
+                        [previewPosition]="previewPosition()"
+                        [thumbnails]="thumbnails()"
                         [(view)]="view"
                         [(checked)]="checked"
                         [(expanded)]="expanded"
@@ -83,13 +94,20 @@ const FILES: readonly MFileManagerNode[] = [
             </doc-section>
 
             <doc-section
+                title="Thumbnails and the preview beside the list"
+                description="thumbnails shows the image at node.thumbnail in place of the file icon — a square in the list, 4 : 3 in the grid — loaded lazily, decorative (the file name is the item's text) and replaced by the icon when it fails to load (missing.jpg below). previewPosition='side' puts the preview next to the list from 640 px of component width (under it when narrower; the folder tree, if shown, takes the row above them); 'below' keeps it under the list at every width; the default 'auto' is the React layout — under the list, on the right from 1000 px."
+            >
+                <doc-preview [example]="examples.thumbnails" />
+            </doc-section>
+
+            <doc-section
                 title="Accessibility"
                 description="Breadcrumbs are MBreadcrumb — a nav named 'Breadcrumbs' with an ordered trail of link-styled buttons (button[mLink]) and aria-current='location' on the open folder; the view switch is MSegmented — a radio group named 'View' with one Tab stop, the arrow keys move and select; in touch mode (provideMineralUI({touchTargets: 'coarse'})) the crumbs, the search field and the switch are 44 px tall; the panels are named regions. Every item is a tile — an MCard whose clickable area is a button[mCardActionArea] (the checkbox and the item menu sit next to it in the card, never inside the button): a click or Enter selects a file or opens a folder, files are toggle buttons (aria-pressed), files outside accept are aria-disabled, Enter on the selected file opens it (the keyboard's double click). In multiple mode every file has a checkbox named 'Select <file>', Space on an item toggles it, the select-all is a tri-state checkbox (mixed while some files are checked) and the count is a status region. The folder tree is a full MTreeView (keyboard, context menu with Shift+F10, moves with Ctrl+X / Ctrl+V). Texts: mineralui.fileManager.*."
             />
 
             <doc-section
                 title="Differences from MineralUI for React"
-                description="Controlled / uncontrolled pairs become models: [(folderId)], [(selected)], [(view)], [(search)], [(expanded)]. onSelectionChange is [(selected)]; onItemAction and onContextMenuAction are one (itemAction); onOpenItem is (itemOpen), also on Enter. Menus and moves need explicit actions / draggable (an output does not tell whether it is listened to). renderPreview and node.preview are one mFileManagerPreview template; description is text, icons are MIconDef. The one-column layout follows the component width, not the viewport. Sizes follow the locale (1,5 MB in Polish) and the search field shrinks below 220px in a narrow container. The breadcrumbs and the list / grid switch are the library's MBreadcrumb and MSegmented (React: own buttons with aria-pressed). Items are the library's MCard tiles with an MCardActionArea button (React: own item markup). Angular-only: selectionMode / [(checked)] / accept and the mFileManagerDetails template."
+                description="Controlled / uncontrolled pairs become models: [(folderId)], [(selected)], [(view)], [(search)], [(expanded)]. onSelectionChange is [(selected)]; onItemAction and onContextMenuAction are one (itemAction); onOpenItem is (itemOpen), also on Enter. Menus and moves need explicit actions / draggable (an output does not tell whether it is listened to). renderPreview and node.preview are one mFileManagerPreview template; description is text, icons are MIconDef. The one-column layout follows the component width, not the viewport. Sizes follow the locale (1,5 MB in Polish) and the search field shrinks below 220px in a narrow container. The breadcrumbs and the list / grid switch are the library's MBreadcrumb and MSegmented (React: own buttons with aria-pressed). Items are the library's MCard tiles with an MCardActionArea button (React: own item markup). Angular-only: selectionMode / [(checked)] / accept, the mFileManagerDetails template, previewPosition and thumbnails (node.thumbnail)."
             />
 
             <doc-section title="API">
@@ -110,7 +128,11 @@ const FILES: readonly MFileManagerNode[] = [
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FileManagerPage {
-    protected readonly examples = {workspace: fileManagerWorkspace, multiple: fileManagerMultiple}
+    protected readonly examples = {
+        workspace: fileManagerWorkspace,
+        multiple: fileManagerMultiple,
+        thumbnails: fileManagerThumbnails,
+    }
     protected readonly files = FILES
 
     protected readonly view = signal<MFileManagerView>('list')
@@ -122,9 +144,13 @@ export class FileManagerPage {
     protected readonly draggable = signal(false)
     protected readonly selectionMode = signal<MFileManagerSelectionMode>('single')
     protected readonly checked = signal<readonly string[]>([])
+    protected readonly previewPosition = signal<MFileManagerPreviewPosition>('auto')
+    protected readonly thumbnails = signal(false)
     protected readonly controls = [
         selectControl('selectionMode', this.selectionMode, SELECTION_MODES),
         selectControl('view', this.view, VIEWS),
+        selectControl('previewPosition', this.previewPosition, PREVIEW_POSITIONS),
+        booleanControl('thumbnails', this.thumbnails),
         booleanControl('searchable', this.searchable),
         booleanControl('showSidebar', this.showSidebar),
         booleanControl('showPreview', this.showPreview),
@@ -141,6 +167,8 @@ export class FileManagerPage {
             this.actions() && 'actions',
             this.draggable() && 'draggable',
             this.selectionMode() === 'multiple' && 'selectionMode="multiple"',
+            this.previewPosition() !== 'auto' && `previewPosition="${this.previewPosition()}"`,
+            this.thumbnails() && 'thumbnails',
             `[(view)]="view"`,
             this.selectionMode() === 'multiple' && '[(checked)]="checked"',
             '[(expanded)]="expanded"',
