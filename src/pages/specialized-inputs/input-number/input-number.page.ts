@@ -3,6 +3,7 @@ import type {MInputVariant} from '@banzamel/mineralui-angular/inputs/input'
 import {MInputNumber} from '@banzamel/mineralui-angular/inputs/input-number'
 import type {MSize} from '@banzamel/mineralui-angular/theme'
 import inputNumberForm from '@generated/examples/specialized-inputs/input-number/input-number-form'
+import inputNumberLocale from '@generated/examples/specialized-inputs/input-number/input-number-locale'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, selectControl, sliderControl} from '@kit/doc-playground/playground-controls'
@@ -50,6 +51,13 @@ const SIZES: readonly MSize[] = ['xs', 'sm', 'md', 'lg', 'xl']
                 <doc-preview [example]="examples.inputNumberForm" />
             </doc-section>
 
+            <doc-section
+                title="Decimal separator"
+                description="The field shows the decimal separator of the locale — the locale input, else the MI18nService language, else LOCALE_ID: 280,5 in pl, 280.5 in en-US, without grouping. Typing accepts both a comma and a dot; on blur the text takes the locale separator. The value is always a number."
+            >
+                <doc-preview [example]="examples.inputNumberLocale" />
+            </doc-section>
+
             <doc-section title="API">
                 <doc-props-table api="MInputNumber" />
             </doc-section>
@@ -58,7 +66,7 @@ const SIZES: readonly MSize[] = ['xs', 'sm', 'md', 'lg', 'xl']
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InputNumberPage {
-    protected readonly examples = {inputNumberForm}
+    protected readonly examples = {inputNumberForm, inputNumberLocale}
 
     protected readonly variant = signal<MInputVariant>('outlined')
     protected readonly size = signal<MSize>('md')

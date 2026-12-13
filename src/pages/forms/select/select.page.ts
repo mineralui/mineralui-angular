@@ -6,7 +6,9 @@ import {MCode} from '@banzamel/mineralui-angular/typography/code'
 import {MList, MListItem} from '@banzamel/mineralui-angular/typography/list'
 import selectForm from '@generated/examples/forms/select/select-form'
 import selectGroups from '@generated/examples/forms/select/select-groups'
+import selectPanelWidth from '@generated/examples/forms/select/select-panel-width'
 import selectTemplates from '@generated/examples/forms/select/select-templates'
+import selectWrapTags from '@generated/examples/forms/select/select-wrap-tags'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, selectControl, sliderControl} from '@kit/doc-playground/playground-controls'
@@ -60,6 +62,20 @@ const COLORS: readonly MColor[] = ['primary', 'neutral', 'success', 'error', 'wa
             </doc-section>
 
             <doc-section
+                title="Wrapping tags"
+                description="With multiple, the tags stay on one line and the ones beyond the field width are cut off. wrapTags wraps them to new lines — the field grows in height."
+            >
+                <doc-preview [example]="examples.selectWrapTags" />
+            </doc-section>
+
+            <doc-section
+                title="Panel width"
+                description="The list is as wide as the field (panelWidth='trigger', the default). panelWidth='content' sizes it to the longest option — at least the field width, at most the viewport — so a narrow field keeps full option names on one line."
+            >
+                <doc-preview [example]="examples.selectPanelWidth" />
+            </doc-section>
+
+            <doc-section
                 title="Custom options and value"
                 description="ng-template mSelectOption replaces the label of each option, mSelectValue the content of the field. [mSelectOptionOf] types the context."
             >
@@ -90,6 +106,11 @@ const COLORS: readonly MColor[] = ['primary', 'neutral', 'success', 'error', 'wa
                         <code mCode>multiple</code> sets <code mCode>aria-multiselectable</code>; the list stays open
                         while you pick.
                     </li>
+                    <li mListItem>
+                        The field and the list are named by <code mCode>label</code>. <code mCode>ariaLabel</code> wins
+                        over it while the label stays visible — give each of several selects under one shared label its
+                        own name (e.g. <code mCode>ariaLabel="Weapon of player 2"</code>).
+                    </li>
                 </ul>
             </doc-section>
 
@@ -103,7 +124,7 @@ const COLORS: readonly MColor[] = ['primary', 'neutral', 'success', 'error', 'wa
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SelectPage {
-    protected readonly examples = {selectForm, selectGroups, selectTemplates}
+    protected readonly examples = {selectForm, selectGroups, selectPanelWidth, selectTemplates, selectWrapTags}
     protected readonly frameworks: readonly MSelectOption[] = [
         {value: 'react', label: 'React'},
         {value: 'vue', label: 'Vue'},

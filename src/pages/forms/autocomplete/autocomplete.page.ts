@@ -7,6 +7,7 @@ import {MList, MListItem} from '@banzamel/mineralui-angular/typography/list'
 import autocompleteAsync from '@generated/examples/forms/autocomplete/autocomplete-async'
 import autocompleteGroups from '@generated/examples/forms/autocomplete/autocomplete-groups'
 import autocompleteObjects from '@generated/examples/forms/autocomplete/autocomplete-objects'
+import autocompletePanelWidth from '@generated/examples/forms/autocomplete/autocomplete-panel-width'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, selectControl} from '@kit/doc-playground/playground-controls'
@@ -71,6 +72,13 @@ const COLORS: readonly MColor[] = ['primary', 'neutral', 'success', 'error', 'wa
                 <doc-preview [example]="examples.autocompleteGroups" />
             </doc-section>
 
+            <doc-section
+                title="Panel width"
+                description="The list is as wide as the field (panelWidth='trigger', the default). panelWidth='content' sizes it to the longest suggestion — at least the field width, at most the viewport."
+            >
+                <doc-preview [example]="examples.autocompletePanelWidth" />
+            </doc-section>
+
             <doc-section title="Accessibility">
                 <ul mList>
                     <li mListItem>
@@ -90,6 +98,10 @@ const COLORS: readonly MColor[] = ['primary', 'neutral', 'success', 'error', 'wa
                         With <code mCode>optionGroup</code> each group is a <code mCode>role="group"</code> labelled by
                         its header; the header is not an option, so the arrows skip it.
                     </li>
+                    <li mListItem>
+                        <code mCode>ariaLabel</code> wins over the visible <code mCode>label</code> as the name of the
+                        field and the list — for several fields under one shared label.
+                    </li>
                 </ul>
             </doc-section>
 
@@ -103,7 +115,7 @@ const COLORS: readonly MColor[] = ['primary', 'neutral', 'success', 'error', 'wa
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AutocompletePage {
-    protected readonly examples = {autocompleteAsync, autocompleteGroups, autocompleteObjects}
+    protected readonly examples = {autocompleteAsync, autocompleteGroups, autocompleteObjects, autocompletePanelWidth}
     protected readonly countries = [
         'Austria',
         'Belgium',

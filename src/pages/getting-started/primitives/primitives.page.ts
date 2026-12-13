@@ -60,6 +60,7 @@ export class PrimitivesPage {
 
     protected readonly placement = signal<MPopoverPlacement>('bottom-start')
     protected readonly matchWidth = signal(false)
+    protected readonly minMatchWidth = signal(false)
     protected readonly offset = signal(4)
     protected readonly restoreFocus = signal(true)
     protected readonly closeOnTabOut = signal(true)
@@ -67,6 +68,7 @@ export class PrimitivesPage {
     protected readonly controls = [
         selectControl('placement', this.placement, PLACEMENTS),
         booleanControl('matchWidth', this.matchWidth),
+        booleanControl('minMatchWidth', this.minMatchWidth),
         sliderControl('offset', this.offset, {min: 0, max: 24, step: 2}),
         booleanControl('restoreFocus', this.restoreFocus),
         booleanControl('closeOnTabOut', this.closeOnTabOut),
@@ -80,6 +82,7 @@ export class PrimitivesPage {
             'initialFocus="first"',
             this.placement() !== 'bottom-start' && `placement="${this.placement()}"`,
             this.matchWidth() && 'matchWidth',
+            this.minMatchWidth() && 'minMatchWidth',
             this.offset() !== 4 && `[offset]="${this.offset()}"`,
             !this.restoreFocus() && '[restoreFocus]="false"',
             !this.closeOnTabOut() && '[closeOnTabOut]="false"',
