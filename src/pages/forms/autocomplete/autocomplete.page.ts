@@ -5,6 +5,7 @@ import type {MColor, MSize} from '@banzamel/mineralui-angular/theme'
 import {MCode} from '@banzamel/mineralui-angular/typography/code'
 import {MList, MListItem} from '@banzamel/mineralui-angular/typography/list'
 import autocompleteAsync from '@generated/examples/forms/autocomplete/autocomplete-async'
+import autocompleteGroups from '@generated/examples/forms/autocomplete/autocomplete-groups'
 import autocompleteObjects from '@generated/examples/forms/autocomplete/autocomplete-objects'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
@@ -63,6 +64,13 @@ const COLORS: readonly MColor[] = ['primary', 'neutral', 'success', 'error', 'wa
                 <doc-preview [example]="examples.autocompleteObjects" />
             </doc-section>
 
+            <doc-section
+                title="Option groups"
+                description="optionGroup returns the group of an option, like group of MSelect options. Groups keep the order of their first option, ungrouped options are listed together without a header, and groups the filter empties are hidden."
+            >
+                <doc-preview [example]="examples.autocompleteGroups" />
+            </doc-section>
+
             <doc-section title="Accessibility">
                 <ul mList>
                     <li mListItem>
@@ -78,6 +86,10 @@ const COLORS: readonly MColor[] = ['primary', 'neutral', 'success', 'error', 'wa
                         Tags have remove buttons named after their value; the list is
                         <code mCode>aria-busy</code> while <code mCode>loading</code>.
                     </li>
+                    <li mListItem>
+                        With <code mCode>optionGroup</code> each group is a <code mCode>role="group"</code> labelled by
+                        its header; the header is not an option, so the arrows skip it.
+                    </li>
                 </ul>
             </doc-section>
 
@@ -91,7 +103,7 @@ const COLORS: readonly MColor[] = ['primary', 'neutral', 'success', 'error', 'wa
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AutocompletePage {
-    protected readonly examples = {autocompleteAsync, autocompleteObjects}
+    protected readonly examples = {autocompleteAsync, autocompleteGroups, autocompleteObjects}
     protected readonly countries = [
         'Austria',
         'Belgium',
