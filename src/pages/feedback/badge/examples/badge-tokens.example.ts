@@ -26,10 +26,11 @@ import {MBadge} from '@banzamel/mineralui-angular/feedback/badge'
         }
 
         .app-badge-themed {
+            /* Mixed with --mineral-text, which follows the mode: at least 5.4 : 1 on the stronger tint in both modes. */
             --mineral-badge-bg-opacity: 0.28;
-            --mineral-badge-text-success: rgba(21, 128, 61, 1);
-            --mineral-badge-text-error: rgba(185, 28, 28, 1);
-            --mineral-badge-text-warning: rgba(180, 83, 9, 1);
+            --mineral-badge-text-success: color-mix(in srgb, var(--mineral-success) 40%, var(--mineral-text));
+            --mineral-badge-text-error: color-mix(in srgb, var(--mineral-error) 40%, var(--mineral-text));
+            --mineral-badge-text-warning: color-mix(in srgb, var(--mineral-warning) 40%, var(--mineral-text));
         }
     `,
     changeDetection: ChangeDetectionStrategy.OnPush,

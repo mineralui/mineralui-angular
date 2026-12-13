@@ -51,11 +51,20 @@ export class ThemeModesExample {
     protected readonly lightPrimary = '0, 116, 158'
     protected readonly darkPrimary = '56, 189, 248'
     // A primary picked for the light page is too dark on the dark one (3.4 : 1); each mode gets its own.
+    // primaryDark (badge text) is set too: the default is computed once from the global primary, not this one.
     protected readonly brand: MTheme = {
         radiusMd: '10px',
         modes: {
-            light: {primaryRgb: this.lightPrimary, primary: `rgba(${this.lightPrimary}, 1)`},
-            dark: {primaryRgb: this.darkPrimary, primary: `rgba(${this.darkPrimary}, 1)`},
+            light: {
+                primaryRgb: this.lightPrimary,
+                primary: `rgba(${this.lightPrimary}, 1)`,
+                primaryDark: 'rgba(0, 92, 126, 1)',
+            },
+            dark: {
+                primaryRgb: this.darkPrimary,
+                primary: `rgba(${this.darkPrimary}, 1)`,
+                primaryDark: 'rgba(125, 211, 252, 1)',
+            },
         },
     }
     protected readonly mode = signal<MMode>('light')
