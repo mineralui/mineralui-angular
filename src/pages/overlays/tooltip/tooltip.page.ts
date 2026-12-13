@@ -5,6 +5,7 @@ import type {MTooltipPlacement} from '@banzamel/mineralui-angular/overlays/toolt
 import {MCode} from '@banzamel/mineralui-angular/typography/code'
 import {MList, MListItem} from '@banzamel/mineralui-angular/typography/list'
 import tooltipIcons from '@generated/examples/overlays/tooltip/tooltip-icons'
+import tooltipTouch from '@generated/examples/overlays/tooltip/tooltip-touch'
 import tooltipWrap from '@generated/examples/overlays/tooltip/tooltip-wrap'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
@@ -61,6 +62,13 @@ const PLACEMENTS: readonly MTooltipPlacement[] = ['top', 'bottom', 'left', 'righ
                 <doc-preview [example]="examples.tooltipWrap" />
             </doc-section>
 
+            <doc-section
+                title="Touch screens"
+                description='tooltipTouch makes a tap (touch or pen) toggle the bubble; a tap elsewhere, Escape or scrolling closes it. Mouse and keyboard work as before, and without the input a tap shows the bubble through the emulated hover only. Make the element focusable — a button, a link or tabindex="0" — so keyboard users reach the same hint; a disabled button that explains itself needs focusableWhenDisabled.'
+            >
+                <doc-preview [example]="examples.tooltipTouch" />
+            </doc-section>
+
             <doc-section title="Behaviour">
                 <ul mList>
                     <li mListItem>
@@ -90,8 +98,8 @@ const PLACEMENTS: readonly MTooltipPlacement[] = ['top', 'bottom', 'left', 'righ
                     </li>
                     <li mListItem>
                         Angular-only: <code mCode>tooltipWrap</code> (several lines within a bounded width, line feeds
-                        kept); in React the bubble is always one line. React links the description only while the bubble
-                        is shown.
+                        kept) and <code mCode>tooltipTouch</code> (tap to toggle); in React the bubble is always one
+                        line. React links the description only while the bubble is shown.
                     </li>
                 </ul>
             </doc-section>
@@ -104,7 +112,7 @@ const PLACEMENTS: readonly MTooltipPlacement[] = ['top', 'bottom', 'left', 'righ
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TooltipPage {
-    protected readonly examples = {tooltipIcons, tooltipWrap}
+    protected readonly examples = {tooltipIcons, tooltipTouch, tooltipWrap}
 
     protected readonly placement = signal<MTooltipPlacement>('top')
     protected readonly delay = signal(0)

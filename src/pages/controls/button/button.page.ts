@@ -8,6 +8,7 @@ import type {
 } from '@banzamel/mineralui-angular/controls/button'
 import {MIcon, mSearchIcon} from '@banzamel/mineralui-angular/icons'
 import type {MBreakpoint, MColor} from '@banzamel/mineralui-angular/theme'
+import buttonFocusableDisabled from '@generated/examples/controls/button/button-focusable-disabled'
 import buttonGradient from '@generated/examples/controls/button/button-gradient'
 import buttonIconTop from '@generated/examples/controls/button/button-icon-top'
 import buttonIcons from '@generated/examples/controls/button/button-icons'
@@ -118,6 +119,13 @@ type Hidden = (typeof HIDDEN)[number]
             </doc-section>
 
             <doc-section
+                title="Disabled, but focusable"
+                description='A natively disabled button drops out of the Tab order, so a tooltip or aria-describedby explaining why is out of reach for keyboard and screen reader users. focusableWhenDisabled (with disabled or loading) keeps the button focusable with aria-disabled="true" instead: clicks, Enter / Space and form submission are cancelled before your (click) or routerLink, the ripple stays off and the look is that of disabled. Angular-only.'
+            >
+                <doc-preview [example]="examples.buttonFocusableDisabled" />
+            </doc-section>
+
+            <doc-section
                 title="Links"
                 description="The selector works on button and a elements, so navigation stays a real link — routerLink, href, target and rel go straight on the anchor."
             >
@@ -142,6 +150,7 @@ type Hidden = (typeof HIDDEN)[number]
 export class ButtonPage {
     protected readonly tokens = BUTTON_TOKENS
     protected readonly examples = {
+        buttonFocusableDisabled,
         buttonGradient,
         buttonIconTop,
         buttonIcons,
