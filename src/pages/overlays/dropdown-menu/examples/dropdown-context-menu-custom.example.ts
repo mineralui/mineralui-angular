@@ -2,6 +2,7 @@ import {ChangeDetectionStrategy, Component, signal} from '@angular/core'
 import {MButton} from '@banzamel/mineralui-angular/controls/button'
 import {MCard, MCardBody} from '@banzamel/mineralui-angular/cards/card'
 import {MIcon, mCopyIcon, mEditIcon, mTrashIcon} from '@banzamel/mineralui-angular/icons'
+import {MInline} from '@banzamel/mineralui-angular/layout/inline'
 import {MStack} from '@banzamel/mineralui-angular/layout/stack'
 import {MDropdownDivider, MDropdownItem, MDropdownMenu} from '@banzamel/mineralui-angular/overlays/dropdown-menu'
 import {MPopoverTrigger} from '@banzamel/mineralui-angular/primitives/popover'
@@ -24,6 +25,7 @@ interface Row {
         MDropdownItem,
         MDropdownMenu,
         MIcon,
+        MInline,
         MPopoverTrigger,
         MStack,
         MText,
@@ -32,9 +34,11 @@ interface Row {
         <m-stack spacing="sm" class="app-context-rows">
             @for (row of rows; track row.id) {
                 <m-card (pointerdown)="pointerType = $event.pointerType" (contextmenu)="openAt($event, menu, row)">
-                    <m-card-body class="app-context-row">
-                        <span mText weight="semibold">{{ row.name }}</span>
-                        <button mButton size="sm" variant="ghost" [mPopoverTrigger]="menu">More</button>
+                    <m-card-body>
+                        <m-inline justify="between" wrap="nowrap">
+                            <span mText weight="semibold">{{ row.name }}</span>
+                            <button mButton size="sm" variant="ghost" [mPopoverTrigger]="menu">More</button>
+                        </m-inline>
                         <!-- placement serves the button; at the pointer the menu always opens like a native one. -->
                         <m-dropdown-menu #menu placement="bottom-end">
                             <button mDropdownItem (click)="run('Rename', row)">
@@ -57,13 +61,6 @@ interface Row {
     styles: `
         .app-context-rows {
             max-width: 360px;
-        }
-
-        .app-context-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: var(--mineral-spacing-sm);
         }
     `,
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -90,7 +87,7 @@ export class DropdownContextMenuCustomExample {
             anchor,
             // In pixels from the anchor's top-left corner.
             point: {x: event.clientX - box.left, y: event.clientY - box.top},
-            // The row is not focusable: on close focus is not sent back to it.
+            // The row is no tab stop (the keyboard has "More"): on close focus is not sent back to it.
             restoreFocus: false,
             labelledBy: null,
             label: `Actions for ${row.name}`,

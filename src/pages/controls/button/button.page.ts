@@ -142,12 +142,12 @@ type Hidden = (typeof HIDDEN)[number]
 
             <doc-section
                 title="Accessibility"
-                description="Filled text reads at least 4.5 : 1 for every color in both themes, at rest, on the gleam and on hover: each color writes in its --mineral-*-contrast color (dark text on warning and light, the text color on dark) and the fill is that color darkened just enough for it — primary, for example, fills with rgb(0, 107, 144) instead of rgb(0, 165, 222). A focused disabled button (focusableWhenDisabled, a disabled anchor) keeps the focus ring at full contrast: only the button itself fades. The focus ring also shows on an active button."
+                description="Filled text reads at least 4.5 : 1 for every color in both themes, at rest, on the gleam and on hover: each color writes in its --mineral-*-contrast color (dark text on warning and light, the text color on dark) and the fill is that color darkened just enough for it — primary, for example, fills with rgb(0, 107, 144) instead of rgb(0, 165, 222). Neutral outlined, ghost, link and active buttons write in the neutral color mixed half-and-half with the text color (at least 6 : 1 on the page and the surface in both themes) and the outlined border reads at least 3 : 1. A focused disabled button (focusableWhenDisabled, a disabled anchor) keeps the focus ring at full contrast: only the button itself fades. The focus ring also shows on an active button."
             />
 
             <doc-section
                 title="Differences from MineralUI for React"
-                description="React paints white text on the plain palette color (primary 2.82 : 1, white on white for dark in the light theme), fades the focus ring of a disabled button together with it and lets the active ring hide the focus ring. Angular-only: focusableWhenDisabled."
+                description="React paints white text on the plain palette color (primary 2.82 : 1, white on white for dark in the light theme), writes neutral outlined, ghost and link text in the plain slate (2.88 : 1 on an active button in the dark theme), fades the focus ring of a disabled button together with it and lets the active ring hide the focus ring. Angular-only: focusableWhenDisabled."
             />
 
             <doc-section title="API">
