@@ -122,7 +122,9 @@ const SIZES: readonly MSheetSize[] = ['md', 'lg', 'full']
                     </li>
                     <li mListItem>
                         Angular only: <code mCode>variant="dialog"</code> (React: always a bottom sheet) and the search
-                        field pinned above the scrolling cards on a phone (React: sticky inside the scrolling body).
+                        field pinned above the scrolling cards on a phone (React: sticky inside the scrolling body); on
+                        a phone the shortcuts stay a grid of three with a label under each icon (React: one bare icon
+                        per row).
                     </li>
                 </ul>
             </doc-section>

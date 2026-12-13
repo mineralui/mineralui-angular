@@ -9,6 +9,7 @@ import tabsItems from '@generated/examples/navigation/tabs/tabs-items'
 import tabsLazy from '@generated/examples/navigation/tabs/tabs-lazy'
 import tabsOverflow from '@generated/examples/navigation/tabs/tabs-overflow'
 import tabsPanels from '@generated/examples/navigation/tabs/tabs-panels'
+import tabsScrollHint from '@generated/examples/navigation/tabs/tabs-scroll-hint'
 import tabsTokens from '@generated/examples/navigation/tabs/tabs-tokens'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
@@ -89,9 +90,16 @@ const EFFECTS = ['ripple', 'none'] as const
 
             <doc-section
                 title="Many tabs in a narrow space"
-                description="Horizontal tabs keep their width and stay on one line; the tab list scrolls sideways instead of squeezing the labels (MineralUI for React shrinks them). The active tab is scrolled into view inside the list on first render and whenever value changes — a tab opened from the URL is never off screen. Only the tab list scrolls, never the page; the scroll is instant on first render and under prefers-reduced-motion. With fullWidth the tabs share the width equally."
+                description="Horizontal tabs keep their width and stay on one line; the tab list scrolls sideways instead of squeezing the labels (MineralUI for React shrinks them). The active tab is scrolled into view inside the list on first render, whenever value changes and when a list hidden at first (a closed dialog or panel) gets its width — a tab opened from the URL is never off screen. A sliver of the next (or previous) tab stays in view next to it, so the list visibly goes on. Only the tab list scrolls, never the page; the scroll is instant on first render and under prefers-reduced-motion. With fullWidth the tabs share the width equally."
             >
                 <doc-preview [example]="examples.tabsOverflow" />
+            </doc-section>
+
+            <doc-section
+                title="Scroll hint"
+                description="scrollHint fades the edges of a horizontal list that hide more tabs, and follows the scrolling — a cue that does not rely on the system scrollbar, which touch devices hide. A mask on the list: it works on any background and adds nothing for screen readers (the tab list already tells how many tabs there are). Off by default — without it the list looks as before. Not in MineralUI for React."
+            >
+                <doc-preview [example]="examples.tabsScrollHint" />
             </doc-section>
 
             <doc-section
@@ -123,7 +131,7 @@ const EFFECTS = ['ripple', 'none'] as const
 })
 export class TabsPage {
     protected readonly tokens = TABS_TOKENS
-    protected readonly examples = {tabsBadge, tabsItems, tabsLazy, tabsOverflow, tabsPanels, tabsTokens}
+    protected readonly examples = {tabsBadge, tabsItems, tabsLazy, tabsOverflow, tabsPanels, tabsScrollHint, tabsTokens}
     protected readonly docIcon = mDocIcon
     protected readonly paletteIcon = mPaletteIcon
     protected readonly dashboardIcon = mDashboardIcon
