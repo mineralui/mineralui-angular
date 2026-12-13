@@ -337,7 +337,7 @@ export const BADGE_TOKENS: readonly DocToken[] = [
         name: '--mineral-badge-text-{primary, neutral, success, error, warning, info, light, dark, news}',
         component: 'MBadge',
         default:
-            'var(--mineral-primary-dark); warning: color-mix(in srgb, var(--mineral-warning) 50%, var(--mineral-text)) — at least 4.9 : 1 in both themes (Angular first; React has no warning fallback)',
+            'color-mix(in srgb, var(--mineral-<color>) 50%, var(--mineral-text)); light: 45%; dark: var(--mineral-dark-color) 40% — at least 4.7 : 1 on the tint in both themes (Angular first; React falls back to var(--mineral-primary-dark) for every colour)',
         description: 'Text colour of the badges in that color, one token per MColor. Ignored in the brand scope.',
     },
 ]

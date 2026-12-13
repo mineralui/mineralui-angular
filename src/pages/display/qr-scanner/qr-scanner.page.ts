@@ -30,7 +30,7 @@ import {DocPropsTable} from '@kit/doc-props-table/doc-props-table'
 
             <doc-section
                 title="Decoder adapter (ponyfill)"
-                description="[detector] takes any object with BarcodeDetector's detect(), or a loader returning one — here the barcode-detector ponyfill (ZXing in WebAssembly, MIT), imported on demand. The scanner calls the loader once, in the browser, when the camera first starts, so the ponyfill stays out of the server render and of the main bundle. provideMQrScanner({detector}) sets the decoder for the whole app; the input wins. MineralUI itself has no decoder dependency."
+                description="[detector] takes any object with BarcodeDetector's detect(), or a loader returning one — here the barcode-detector ponyfill (ZXing in WebAssembly, MIT), imported on demand. The scanner calls the loader once, in the browser, when the camera first starts, so the ponyfill stays out of the server render and of the main bundle. Its .wasm module is hosted with the docs (prepareZXingModule with a local locateFile), so nothing is fetched from a CDN. provideMQrScanner({detector}) sets the decoder for the whole app; the input wins. MineralUI itself has no decoder dependency."
             >
                 <doc-preview [example]="examples.ponyfill" />
             </doc-section>

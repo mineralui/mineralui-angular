@@ -80,7 +80,7 @@ const VARIANTS: readonly MTagVariant[] = ['solid', 'outlined', 'dot']
 
             <doc-section
                 title="CSS tokens"
-                description="Opt-in since react-pro 2.9 — unset, the component looks as before. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-badge-bg-opacity (0.14) sets the tint of every colour; --mineral-badge-text-primary, -neutral, -success, -error, -warning, -info, -light, -dark and -news set the text of one colour — unset, every colour shares var(--mineral-primary-dark)."
+                description="Opt-in since react-pro 2.9 — unset, the component looks as before. Set the tokens on :root, a page section or any wrapper (they inherit). --mineral-badge-bg-opacity (0.14) sets the tint of every colour; --mineral-badge-text-primary, -neutral, -success, -error, -warning, -info, -light, -dark and -news set the text of one colour — unset, each colour mixes its own palette colour with the text colour (at least 4.7 : 1 on the tint in both themes)."
             >
                 <doc-preview [example]="examples.badgeTokens" />
                 <doc-tokens-table [tokens]="tokens" />

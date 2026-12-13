@@ -6,13 +6,23 @@ import {MStack} from '@banzamel/mineralui-angular/layout/stack'
 import {MText} from '@banzamel/mineralui-angular/typography/text'
 
 /**
+ * Serves the ZXing .wasm from this app (copied from `node_modules/zxing-wasm/dist/reader` to `/wasm/` by an `assets`
+ * entry in angular.json) instead of the package's default CDN. Kept as one constant: `prepareZXingModule` compares
+ * overrides by reference, and a new function on every call would drop the compiled module.
+ */
+const zxingOverrides = {
+    locateFile: (path: string, prefix: string): string =>
+        path.endsWith('.wasm') ? new URL(`wasm/${path}`, document.baseURI).href : prefix + path,
+}
+
+/**
  * The `barcode-detector` ponyfill (ZXing compiled to WebAssembly) reads QR codes in every browser, Safari and Firefox
  * included. The scanner calls the loader in the browser only, when the camera starts, so the ponyfill stays out of
- * the server render and of the main bundle. The .wasm file comes from a CDN by default — see `prepareZXingModule` in
- * the package README to serve it yourself.
+ * the server render and of the main bundle. The .wasm file is hosted locally — no request leaves the site.
  */
 const loadDetector: MQrDetectorLoader = async () => {
-    const {BarcodeDetector} = await import('barcode-detector/ponyfill')
+    const {BarcodeDetector, prepareZXingModule} = await import('barcode-detector/ponyfill')
+    prepareZXingModule({overrides: zxingOverrides})
     const detector: MQrDetector = new BarcodeDetector({formats: ['qr_code']})
     return detector
 }
