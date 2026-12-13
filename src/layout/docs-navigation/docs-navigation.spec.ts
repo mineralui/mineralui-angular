@@ -84,6 +84,7 @@ describe('DocsNavigation', () => {
             'Illustrations',
             'Progress',
             'QR Code',
+            'QR Scanner',
             'Rating',
             'Reveal',
             'Stepper',
