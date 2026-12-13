@@ -145,6 +145,7 @@ export const DOC_PAGES: Readonly<Record<string, () => Promise<Type<unknown>>>> =
     illustrations: () => import('@pages/display/illustrations/illustrations.page').then((m) => m.IllustrationsPage),
     'progress-bar': () => import('@pages/display/progress-bar/progress-bar.page').then((m) => m.ProgressBarPage),
     'qr-code': () => import('@pages/display/qr-code/qr-code.page').then((m) => m.QrCodePage),
+    'qr-scanner': () => import('@pages/display/qr-scanner/qr-scanner.page').then((m) => m.QrScannerPage),
     rating: () => import('@pages/display/rating/rating.page').then((m) => m.RatingPage),
     reveal: () => import('@pages/display/reveal/reveal.page').then((m) => m.RevealPage),
     stepper: () => import('@pages/display/stepper/stepper.page').then((m) => m.StepperPage),

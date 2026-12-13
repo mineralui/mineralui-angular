@@ -662,6 +662,11 @@
                     "description": "Local SVG QR code with status overlay (Pro)."
                 },
                 {
+                    "id": "qr-scanner",
+                    "title": "QR Scanner",
+                    "description": "Camera QR code reader with a decoder adapter (Pro)."
+                },
+                {
                     "id": "rating",
                     "title": "Rating",
                     "description": "Star rating input with read-only mode."

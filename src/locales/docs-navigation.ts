@@ -71,6 +71,7 @@ export const DOCS_PRO_COMPONENTS: Readonly<Record<string, readonly string[]>> = 
     'showcase-carousel': ['MShowcaseCarousel'],
     masonry: ['MMasonry'],
     'qr-code': ['MQrCode'],
+    'qr-scanner': ['MQrScanner'],
     'language-switch': ['MLanguageSwitch'],
     chat: ['MChat'],
     'avatar-stack': ['MAvatarStack'],
