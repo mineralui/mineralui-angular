@@ -39,7 +39,7 @@ const STEPS = 4
         >
             <doc-section
                 title="Playground"
-                description="Move through the steps with the buttons; with clickable, the step headings select the step too."
+                description="Move through the steps with the buttons; with clickable, the step headings select the step too. skipped marks the optional Profile step as skipped (not while it is the active step)."
             >
                 <doc-playground [controls]="controls" [code]="code()">
                     <m-stack class="doc-stepper-stage">
@@ -53,7 +53,13 @@ const STEPS = 4
                             [clickable]="clickable()"
                         >
                             <li mStep heading="Account" description="Create your account"></li>
-                            <li mStep heading="Profile" description="Fill in your details" optional></li>
+                            <li
+                                mStep
+                                heading="Profile"
+                                description="Fill in your details"
+                                optional
+                                [skipped]="skipped()"
+                            ></li>
                             <li mStep heading="Review" description="Confirm your data"></li>
                             <li mStep heading="Done" description="All set!"></li>
                         </ol>
@@ -84,7 +90,7 @@ const STEPS = 4
 
             <doc-section
                 title="States and icons"
-                description="error replaces the indicator with !, disabled dims a step (and disables its heading button), an icon in [mStart] replaces the number and the check mark."
+                description='error replaces the indicator with !, skipped with a neutral dash in a dashed circle (a step before the active one is then not completed; read as "Skipped" — mineralui.stepper.skipped; ignored on the active step, error wins; Angular-only), disabled dims a step (and disables its heading button), an icon in [mStart] replaces the number and the check mark.'
             >
                 <doc-preview [example]="examples.states" />
             </doc-section>
@@ -98,7 +104,7 @@ const STEPS = 4
 
             <doc-section
                 title="Accessibility"
-                description='The stepper is an ordered list and the current step is aria-current="step". Completed and failed steps are announced after the heading ("Account, Completed" — mineralui.stepper.completed / .error), because the check mark and ! are decorative. With clickable, headings are native buttons — reachable with Tab and operated with Enter or Space; give the list an aria-label.'
+                description='The stepper is an ordered list and the current step is aria-current="step". Completed, skipped and failed steps are announced after the heading ("Account, Completed" — mineralui.stepper.completed / .skipped / .error), because the check mark and ! are decorative. With clickable, headings are native buttons — reachable with Tab and operated with Enter or Space; give the list an aria-label.'
             />
 
             <doc-section
@@ -131,11 +137,13 @@ export class StepperPage {
     protected readonly size = signal<MSize>('md')
     protected readonly color = signal<MColor>('primary')
     protected readonly clickable = signal(false)
+    protected readonly skipped = signal(false)
     protected readonly controls = [
         selectControl('variant', this.variant, VARIANTS),
         selectControl('size', this.size, SIZES),
         selectControl('color', this.color, COLORS),
         booleanControl('clickable', this.clickable),
+        booleanControl('skipped', this.skipped),
     ]
 
     protected next(): void {
@@ -154,7 +162,7 @@ export class StepperPage {
         return [
             `<ol mStepper ${attrs.join(' ')}>`,
             '    <li mStep heading="Account" description="Create your account"></li>',
-            '    <li mStep heading="Profile" description="Fill in your details" optional></li>',
+            `    <li mStep heading="Profile" description="Fill in your details" optional${this.skipped() ? ' skipped' : ''}></li>`,
             '    <li mStep heading="Review" description="Confirm your data"></li>',
             '    <li mStep heading="Done" description="All set!"></li>',
             '</ol>',

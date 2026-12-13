@@ -18,6 +18,7 @@ import dataTableSelection from '@generated/examples/data/data-table/data-table-s
 import dataTableServer from '@generated/examples/data/data-table/data-table-server'
 import dataTableSticky from '@generated/examples/data/data-table/data-table-sticky'
 import dataTableTokens from '@generated/examples/data/data-table/data-table-tokens'
+import dataTableTruncate from '@generated/examples/data/data-table/data-table-truncate'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
 import {booleanControl, sliderControl} from '@kit/doc-playground/playground-controls'
@@ -114,6 +115,13 @@ const USERS: readonly User[] = [
             </doc-section>
 
             <doc-section
+                title="Truncated and capped columns"
+                description="A column's maxWidth (a number means pixels) caps how wide its cells grow; a longer value wraps. truncate keeps each cell on one line cut with an ellipsis at maxWidth (else the column width, else 16rem), and only a cell that is actually cut shows its full text in a tooltip — on hover, on keyboard focus (the cut text becomes a tab stop) or on a tap — and is described by it. The cut is measured in the browser and again when the cell resizes or its text changes (cell templates too). Cards (cardsBelow) show the full text; in the Pro grid the cell keeps the focus, so the tooltip shows on hover only. Angular-only."
+            >
+                <doc-preview [example]="examples.truncate" />
+            </doc-section>
+
+            <doc-section
                 title="Row activation and row classes"
                 description="rowClick='activate' emits (rowActivate) with the row — on a click in the empty row area (links, buttons and inputs inside keep their own click) and on Enter. The rows become one tab stop (roving tabindex: the first row, then the last focused one); ↑ / ↓ / Home / End move between rows and Tab still reaches the controls in the cells. The rows keep native table semantics and show a focus ring. rowClass returns extra classes for a row's tr, e.g. to dim archived rows."
             >
@@ -202,7 +210,7 @@ const USERS: readonly User[] = [
 
             <doc-section
                 title="Differences from MineralUI for React"
-                description="Columns have no render function — cells are ng-template mCell. filterable (search field) is searchable, filterPlaceholder is searchPlaceholder, a column's filterable: false is searchable: false; the filter and sort popovers show when filterKeys / sortKeys are given. useMTable + manual* flags become [source] (injectMDataSource): all server-side or all in memory. The sort is a list of MSort {key, direction} keys (React: one {key, dir} or null). The search is applied after a short pause (at once on Enter). New: label, rowHeader, the mixed header checkbox, externalMDataSource, expandable rows, Shift range selection, rowClick, data-key, maxHeight, a header that stays visible while the page scrolls, multi-key sort (Shift+click), rowClick='activate' with (rowActivate), rowClass, bordered, pageSizeOptions and paginationRange, groupBy with mRowGroup, cardsBelow with mRowCard, rowContextMenu, toolbarCollapseBelow, a column hint and sortFirst. The toolbar is the public MDataToolbar."
+                description="Columns have no render function — cells are ng-template mCell. filterable (search field) is searchable, filterPlaceholder is searchPlaceholder, a column's filterable: false is searchable: false; the filter and sort popovers show when filterKeys / sortKeys are given. useMTable + manual* flags become [source] (injectMDataSource): all server-side or all in memory. The sort is a list of MSort {key, direction} keys (React: one {key, dir} or null). The search is applied after a short pause (at once on Enter). New: label, rowHeader, the mixed header checkbox, externalMDataSource, expandable rows, Shift range selection, rowClick, data-key, maxHeight, a header that stays visible while the page scrolls, multi-key sort (Shift+click), rowClick='activate' with (rowActivate), rowClass, bordered, pageSizeOptions and paginationRange, groupBy with mRowGroup, cardsBelow with mRowCard, rowContextMenu, toolbarCollapseBelow, a column hint and sortFirst, a column maxWidth and truncate. The toolbar is the public MDataToolbar."
             />
 
             <doc-section
@@ -242,6 +250,7 @@ export class DataTablePage {
         orders: dataTableOrders,
         multiSort: dataTableMultiSort,
         hints: dataTableHints,
+        truncate: dataTableTruncate,
         activate: dataTableActivate,
         contextMenu: dataTableContextMenu,
         card: dataTableCard,

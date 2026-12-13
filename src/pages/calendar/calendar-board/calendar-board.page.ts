@@ -1,7 +1,10 @@
 import {ChangeDetectionStrategy, Component, computed, signal} from '@angular/core'
 import {RouterLink} from '@angular/router'
 import {MCalendarBoard} from '@banzamel/mineralui-angular/calendar/calendar-board'
-import type {MCalendarBoardCellContent} from '@banzamel/mineralui-angular/calendar/calendar-board'
+import type {
+    MCalendarBoardCellContent,
+    MCalendarBoardViewLabel,
+} from '@banzamel/mineralui-angular/calendar/calendar-board'
 import type {
     MCalendarAddEvent,
     MCalendarBoardView,
@@ -19,6 +22,7 @@ import calendarBoardAgenda from '@generated/examples/calendar/calendar-board/cal
 import calendarBoardHeader from '@generated/examples/calendar/calendar-board/calendar-board-header'
 import calendarBoardLabels from '@generated/examples/calendar/calendar-board/calendar-board-labels'
 import calendarBoardTemplates from '@generated/examples/calendar/calendar-board/calendar-board-templates'
+import calendarBoardViewLabel from '@generated/examples/calendar/calendar-board/calendar-board-view-label'
 import {DocArticle, DocSection} from '@kit/doc-article/doc-article'
 import {DocProNotice} from '@kit/doc-pro-notice/doc-pro-notice'
 import {DocPlayground} from '@kit/doc-playground/doc-playground'
@@ -30,6 +34,7 @@ import {CALENDAR_AVATARS} from '../calendar-samples'
 const VIEWS: readonly MCalendarBoardView[] = ['month', 'week']
 const MODES: readonly MCalendarDetailsMode[] = ['auto', 'popover', 'modal', 'none']
 const CELL_CONTENTS: readonly MCalendarBoardCellContent[] = ['count', 'labels']
+const VIEW_LABELS: readonly MCalendarBoardViewLabel[] = ['visible', 'sr-only']
 
 const today = new Date()
 const day = (date: number) => new Date(today.getFullYear(), today.getMonth(), date)
@@ -153,6 +158,7 @@ const EVENTS: readonly MCalendarEvent[] = SAMPLES.map(([date, time, title, type,
                             [events]="events()"
                             [filters]="shownFilters()"
                             [(view)]="view"
+                            [viewLabel]="viewLabel()"
                             [(activeFilters)]="activeFilters"
                             [detailsMode]="detailsMode()"
                             [showTimeline]="showTimeline()"
@@ -184,6 +190,13 @@ const EVENTS: readonly MCalendarEvent[] = SAMPLES.map(([date, time, title, type,
                 description="showToday adds a Today button (todayText) between the previous and next buttons: it shows the period of today and moves the grid's Tab stop to it. Elements with the mCalendarBoardActions attribute are projected into the header above the period navigation — here an MSegmented that switches between a list and the calendar."
             >
                 <doc-preview [example]="examples.header" />
+            </doc-section>
+
+            <doc-section
+                title="View subtitle for screen readers only"
+                description="Under the period title the board names the current view (Month / Week, mineralui.calendarBoard.monthView / weekView). viewLabel='sr-only' keeps that subtitle for screen readers and hides it on screen (the shared .m-sr-only utility) — e.g. for a board with a single view, where the visible word adds nothing. The default 'visible' shows it as before."
+            >
+                <doc-preview [example]="examples.viewLabel" />
             </doc-section>
 
             <doc-section
@@ -236,7 +249,7 @@ const EVENTS: readonly MCalendarEvent[] = SAMPLES.map(([date, time, title, type,
 
             <doc-section
                 title="Differences from MineralUI for React"
-                description="Handlers become outputs: onDayClick → (dayClick) {date, events}, onAddEvent → (addEvent) {date, hour?}, renderDayMenu with onSelect → dayMenuItems + (dayAction), onEventEdit / onEventDelete → eventActions + (eventAction). month, view, selectedDate and activeFilters are models ([(month)]…) instead of value + default + onChange. renderDayCell / dayBadge / renderEventItem become ng-template mCalendarDay / mCalendarDayBadge / mCalendarEvent. weekStartsOn → firstDayOfWeek (as MCalendar), addEventLabel / dayMenuLabel → the translation dictionary, fullWidth dropped (the board always fills its container). The week view is the same keyboard grid as the month and keeps seven columns on narrow screens (React: a plain week list, 2 or 1 columns). Hour bar tooltips are native (title). The details popover closes on a click outside instead of a transparent shield over the page. Angular-only: endDate (multi-day events), cellContent='labels' with maxEventLabels / moreText, showToday / todayText and the mCalendarBoardActions slot."
+                description="Handlers become outputs: onDayClick → (dayClick) {date, events}, onAddEvent → (addEvent) {date, hour?}, renderDayMenu with onSelect → dayMenuItems + (dayAction), onEventEdit / onEventDelete → eventActions + (eventAction). month, view, selectedDate and activeFilters are models ([(month)]…) instead of value + default + onChange. renderDayCell / dayBadge / renderEventItem become ng-template mCalendarDay / mCalendarDayBadge / mCalendarEvent. weekStartsOn → firstDayOfWeek (as MCalendar), addEventLabel / dayMenuLabel → the translation dictionary, fullWidth dropped (the board always fills its container). The week view is the same keyboard grid as the month and keeps seven columns on narrow screens (React: a plain week list, 2 or 1 columns). Hour bar tooltips are native (title). The details popover closes on a click outside instead of a transparent shield over the page. Angular-only: endDate (multi-day events), cellContent='labels' with maxEventLabels / moreText, showToday / todayText, the mCalendarBoardActions slot and viewLabel."
             />
 
             <doc-section title="API">
@@ -259,6 +272,7 @@ export class CalendarBoardPage {
         templates: calendarBoardTemplates,
         labels: calendarBoardLabels,
         header: calendarBoardHeader,
+        viewLabel: calendarBoardViewLabel,
     }
 
     protected readonly events = signal<readonly MCalendarEvent[]>(EVENTS)
@@ -271,6 +285,7 @@ export class CalendarBoardPage {
     ]
 
     protected readonly view = signal<MCalendarBoardView>('month')
+    protected readonly viewLabel = signal<MCalendarBoardViewLabel>('visible')
     protected readonly detailsMode = signal<MCalendarDetailsMode>('auto')
     protected readonly showTimeline = signal(true)
     protected readonly showHourBar = signal(true)
@@ -284,6 +299,7 @@ export class CalendarBoardPage {
     protected readonly overlapWarning = signal(true)
     protected readonly controls = [
         selectControl('view', this.view, VIEWS),
+        selectControl('viewLabel', this.viewLabel, VIEW_LABELS),
         selectControl('detailsMode', this.detailsMode, MODES),
         booleanControl('showTimeline', this.showTimeline),
         sliderControl('timelineStartHour', this.startHour, {min: 0, max: 12}),
@@ -303,6 +319,7 @@ export class CalendarBoardPage {
             this.withFilters() && '[filters]="filters"',
             this.withFilters() && '[(activeFilters)]="activeFilters"',
             '[(view)]="view"',
+            this.viewLabel() !== 'visible' && `viewLabel="${this.viewLabel()}"`,
             this.detailsMode() !== 'auto' && `detailsMode="${this.detailsMode()}"`,
             !this.showTimeline() && '[showTimeline]="false"',
             !this.showHourBar() && '[showHourBar]="false"',

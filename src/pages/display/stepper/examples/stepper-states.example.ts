@@ -13,7 +13,7 @@ import {mCreditCardIcon, MIcon, mUserIcon} from '@banzamel/mineralui-angular/ico
             <li mStep heading="Payment" description="The card was declined" error>
                 <m-icon mStart [icon]="cardIcon" />
             </li>
-            <li mStep heading="Gift wrap" description="Not available for this order" disabled></li>
+            <li mStep heading="Gift wrap" description="Not available for this order" disabled skipped></li>
             <li mStep heading="Confirmation"></li>
         </ol>
     `,
